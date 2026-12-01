@@ -1,0 +1,97 @@
+import type { Columnar, EleccionMeta, Nivel } from './data'
+import { getElec, getElecMeta, getSocio } from './data'
+
+export interface Variable {
+  key: string
+  label: string
+  grupo: string
+  unidad: string
+  fuente: string
+  denominador?: string
+  digits?: number
+  categorica?: boolean
+}
+
+const ADRH = 'INE · Atlas de Distribución de Renta de los Hogares (ingresos 2022)'
+export const SOCIO_VARS: Variable[] = [
+  { key: 'renta_neta_persona', label: 'Renta neta media por persona', grupo: 'Renta', unidad: '€', fuente: ADRH, denominador: 'Población', digits: 0 },
+  { key: 'renta_neta_hogar', label: 'Renta neta media por hogar', grupo: 'Renta', unidad: '€', fuente: ADRH, denominador: 'Hogares', digits: 0 },
+  { key: 'renta_bruta_persona', label: 'Renta bruta media por persona', grupo: 'Renta', unidad: '€', fuente: ADRH, denominador: 'Población', digits: 0 },
+  { key: 'renta_bruta_hogar', label: 'Renta bruta media por hogar', grupo: 'Renta', unidad: '€', fuente: ADRH, denominador: 'Hogares', digits: 0 },
+  { key: 'renta_uc_media', label: 'Renta media por unidad de consumo', grupo: 'Renta', unidad: '€', fuente: ADRH, denominador: 'Unidades de consumo', digits: 0 },
+  { key: 'renta_uc_mediana', label: 'Mediana de renta por unidad de consumo', grupo: 'Renta', unidad: '€', fuente: ADRH + ' · no agregable: solo sección y municipio', digits: 0 },
+  { key: 'fi_salario', label: 'Ingresos por salarios', grupo: 'Fuentes de ingreso', unidad: '% renta', fuente: ADRH, denominador: 'Renta bruta total' },
+  { key: 'fi_pensiones', label: 'Ingresos por pensiones', grupo: 'Fuentes de ingreso', unidad: '% renta', fuente: ADRH, denominador: 'Renta bruta total' },
+  { key: 'fi_desempleo', label: 'Ingresos por prestaciones por desempleo', grupo: 'Fuentes de ingreso', unidad: '% renta', fuente: ADRH, denominador: 'Renta bruta total' },
+  { key: 'fi_otras_prest', label: 'Ingresos por otras prestaciones', grupo: 'Fuentes de ingreso', unidad: '% renta', fuente: ADRH, denominador: 'Renta bruta total' },
+  { key: 'fi_otros', label: 'Otros ingresos (capital, actividades…)', grupo: 'Fuentes de ingreso', unidad: '% renta', fuente: ADRH, denominador: 'Renta bruta total' },
+  { key: 'poblacion', label: 'Población residente', grupo: 'Demografía', unidad: 'hab.', fuente: ADRH + ' (indicadores demográficos)', digits: 0 },
+  { key: 'densidad', label: 'Densidad de población', grupo: 'Demografía', unidad: 'hab./km²', fuente: 'Población ADRH / superficie de la cartografía INE 2023', digits: 0 },
+  { key: 'edad_media', label: 'Edad media', grupo: 'Demografía', unidad: 'años', fuente: ADRH, denominador: 'Población' },
+  { key: 'pct_menor18', label: 'Población menor de 18 años', grupo: 'Demografía', unidad: '%', fuente: ADRH, denominador: 'Población' },
+  { key: 'pct_65mas', label: 'Población de 65 y más años', grupo: 'Demografía', unidad: '%', fuente: ADRH, denominador: 'Población' },
+  { key: 'pct_espanola', label: 'Población de nacionalidad española', grupo: 'Demografía', unidad: '%', fuente: ADRH, denominador: 'Población' },
+  { key: 'tam_hogar', label: 'Tamaño medio del hogar', grupo: 'Hogares', unidad: 'personas', fuente: ADRH, digits: 2 },
+  { key: 'pct_unipersonal', label: 'Hogares unipersonales', grupo: 'Hogares', unidad: '%', fuente: ADRH, denominador: 'Hogares' },
+]
+
+export function elecVars(meta: EleccionMeta): Variable[] {
+  const f = 'Ministerio del Interior · resultados por mesa'
+  const v: Variable[] = [
+    { key: 'e:participacion', label: 'Participación', grupo: 'Electoral', unidad: '%', fuente: f, denominador: 'Censo de escrutinio (residentes)' },
+    { key: 'e:abstencion', label: 'Abstención', grupo: 'Electoral', unidad: '%', fuente: f, denominador: 'Censo de escrutinio (residentes)' },
+    { key: 'e:blancos', label: 'Voto en blanco', grupo: 'Electoral', unidad: '% válidos', fuente: f, denominador: 'Votos válidos' },
+    { key: 'e:nulos', label: 'Voto nulo', grupo: 'Electoral', unidad: '% votantes', fuente: f, denominador: 'Votantes' },
+    { key: 'e:censo', label: 'Electores (censo)', grupo: 'Electoral', unidad: 'electores', fuente: f, digits: 0 },
+    { key: 'e:ganador', label: 'Candidatura más votada', grupo: 'Electoral', unidad: '', fuente: f, categorica: true },
+  ]
+  for (const p of meta.partidos) {
+    v.push({ key: `e:p:${p.id}`, label: `Voto a ${p.siglas}`, grupo: 'Voto por candidatura', unidad: '% válidos', fuente: f, denominador: 'Votos válidos (candidaturas + blancos)' })
+  }
+  return v
+}
+
+export interface Serie { ids: string[]; values: (number | null)[]; pesos: (number | null)[] }
+
+/** Devuelve la serie de una variable para un nivel, alineada con `ids`. */
+export async function serie(key: string, nivel: Nivel, eid: string | null): Promise<Serie> {
+  const socio = await getSocio(nivel)
+  if (!key.startsWith('e:')) {
+    return { ids: socio.ids, values: socio.cols[key] ?? socio.ids.map(() => null), pesos: socio.cols.poblacion }
+  }
+  if (!eid) throw new Error('Sin elección cargada')
+  const e = await getElec(eid, nivel)
+  return { ids: e.ids, values: elecValues(e, key, await getElecMeta(eid)), pesos: e.cols.censo }
+}
+
+export function elecValues(e: Columnar, key: string, meta: EleccionMeta): (number | null)[] {
+  const c = e.cols
+  const n = e.ids.length
+  const out: (number | null)[] = new Array(n)
+  const pct = (a: number | null, b: number | null) => (a == null || !b ? null : (100 * a) / b)
+  for (let i = 0; i < n; i++) {
+    switch (key) {
+      case 'e:participacion': out[i] = pct(c.votantes[i], c.censo[i]); break
+      case 'e:abstencion': { const p = pct(c.votantes[i], c.censo[i]); out[i] = p == null ? null : 100 - p; break }
+      case 'e:blancos': out[i] = pct(c.blancos[i], c.validos[i]); break
+      case 'e:nulos': out[i] = pct(c.nulos[i], c.votantes[i]); break
+      case 'e:censo': out[i] = c.censo[i]; break
+      case 'e:ganador': {
+        let best = -1, bi = -1
+        meta.partidos.forEach((p, j) => { if (p.id !== 'OTROS') { const v = c[p.id]?.[i] ?? 0; if (v > best) { best = v; bi = j } } })
+        out[i] = best > 0 ? bi : null
+        break
+      }
+      default: {
+        const pid = key.slice(4)
+        out[i] = pct(c[pid]?.[i] ?? 0, c.validos[i])
+      }
+    }
+  }
+  return out
+}
+
+export function fmt(v: number | null | undefined, digits = 1): string {
+  if (v == null || !Number.isFinite(v)) return '—'
+  return v.toLocaleString('es-ES', { maximumFractionDigits: digits, minimumFractionDigits: digits })
+}
