@@ -7,6 +7,7 @@ import { fmt, serie, type Serie } from '../lib/vars'
 const sig = (v: number) => (Number.isFinite(v) ? Number(v.toPrecision(4)).toLocaleString('es-ES', { maximumSignificantDigits: 4 }) : '—')
 import { deciles, emparejar, icPearson, knn, moran, ols, pearson, pValor, spearman } from '../lib/stats'
 import { Chart } from '../components/Chart'
+import { Hallazgos } from '../components/Hallazgos'
 
 type NivelC = Extract<Nivel, 'seccion' | 'municipio' | 'provincia'>
 
@@ -88,6 +89,8 @@ export function Correlaciones() {
   return (
     <div className="space-y-3 p-3">
       <h1 className="text-lg font-semibold">Correlaciones estadísticas</h1>
+      <Hallazgos onExplorar={(y, x) => { setKy(y); setKx(x); setNivel('seccion'); setTimeout(() => document.getElementById('explorar')?.scrollIntoView({ behavior: 'smooth' }), 50) }} />
+      <h2 id="explorar" className="pt-2 font-semibold">Explora tus propias variables</h2>
       <div className="panel grid gap-2 p-3 md:grid-cols-4">
         <label className="text-xs">Variable dependiente (Y)<SelectorVariable value={yKey} onChange={setKy} vars={vars} /></label>
         <label className="text-xs">Variable explicativa (X)<SelectorVariable value={kx} onChange={setKx} vars={vars} /></label>
