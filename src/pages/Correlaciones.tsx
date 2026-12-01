@@ -2,6 +2,9 @@ import { useEffect, useMemo, useState } from 'react'
 import { SelectorVariable, useAtlas } from '../estado'
 import { getCentroides, type Nivel } from '../lib/data'
 import { fmt, serie, type Serie } from '../lib/vars'
+
+// Cifras significativas: los coeficientes de variables en euros son muy pequeños.
+const sig = (v: number) => (Number.isFinite(v) ? Number(v.toPrecision(4)).toLocaleString('es-ES', { maximumSignificantDigits: 4 }) : '—')
 import { deciles, emparejar, icPearson, knn, moran, ols, pearson, pValor, spearman } from '../lib/stats'
 import { Chart } from '../components/Chart'
 
@@ -141,8 +144,8 @@ export function Correlaciones() {
               <table className="tabla w-full font-mono">
                 <thead><tr><th>Término</th><th className="!text-right">Coef.</th><th className="!text-right">E. típico</th><th className="!text-right">t</th><th className="!text-right">IC 95 %</th></tr></thead>
                 <tbody>{res.reg.nombres.map((n, i) => (
-                  <tr key={n}><td className="font-sans">{n}</td><td className="text-right">{fmt(res.reg!.coef[i], 4)}</td><td className="text-right">{fmt(res.reg!.se[i], 4)}</td>
-                    <td className="text-right">{fmt(res.reg!.t[i], 2)}</td><td className="text-right">{fmt(res.reg!.ic[i][0], 4)} – {fmt(res.reg!.ic[i][1], 4)}</td></tr>
+                  <tr key={n}><td className="font-sans">{n}</td><td className="text-right">{sig(res.reg!.coef[i])}</td><td className="text-right">{sig(res.reg!.se[i])}</td>
+                    <td className="text-right">{fmt(res.reg!.t[i], 2)}</td><td className="text-right">{sig(res.reg!.ic[i][0])} – {sig(res.reg!.ic[i][1])}</td></tr>
                 ))}</tbody>
                 <tfoot><tr><td colSpan={5} className="font-sans text-xs text-zinc-500">R² = {fmt(res.reg.r2, 3)} · R² ajustado = {fmt(res.reg.r2adj, 3)} · n = {fmt(res.reg.n, 0)} · {ponderar ? 'MCP ponderados por población' : 'MCO'}</td></tr></tfoot>
               </table>
