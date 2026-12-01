@@ -65,27 +65,29 @@ def main() -> int:
         t = meta["totales_con_cera"]
         check(t["votantes"] == t["validos"] + t["nulos"], f"[{eid}] votantes = válidos + nulos")
         check(t["votantes"] <= t["censo"], f"[{eid}] votantes ≤ censo")
-        sim = load(f"elecciones/{eid}/simulador.json")
-        tot_v = sum(sum(p["votos"].values()) for p in sim["provincias"].values())
-        check(tot_v + t["blancos"] == t["validos"], f"[{eid}] suma de votos a candidaturas + blancos = válidos ({tot_v:,})")
         sec_ids = set(es["ids"])
         fuera = sec_ids - set(ids)
-        check(len(fuera) / max(1, len(sec_ids)) < 0.005, f"[{eid}] secciones electorales sin cartografía: {len(fuera)}", critico=False)
-        res = load(f"elecciones/{eid}/seccion.json")["cols"]
+        check(len(fuera) / max(1, len(sec_ids)) < 0.02, f"[{eid}] secciones electorales sin cartografía 2023: {len(fuera)}", critico=False)
+        res = es["cols"]
         check(all((a or 0) <= (b or 0) for a, b in zip(res["votantes"], res["censo"])), f"[{eid}] votantes ≤ censo en todas las secciones", critico=False)
-        esc = {p["siglas"]: p["escanos"] for p in meta["partidos"] if p["escanos"]}
-        check(sum(esc.values()) == sum(ESCANOS_2023.values()), f"[{eid}] total de escaños = 350")
+        tot_p = sum(p["votos"] for p in meta["partidos"])
+        desv = abs(tot_p + t["blancos"] - t["validos"])
+        check(desv / t["validos"] < 0.0025, f"[{eid}] votos oficiales por candidatura + blancos ≈ válidos por mesa (desviación {desv:,} votos)")
+        check(desv == 0, f"[{eid}] cuadre exacto entre ficheros 08/10 y 09 (inconsistencia de origen: {desv:,})", critico=False)
         ec = load(f"elecciones/{eid}/ccaa.json")
         check(set(ec["ids"]) <= set(geo["ccaa"]), f"[{eid}] códigos de CCAA en codificación INE")
+        if meta.get("tipo", "02") == "02":
+            sim = load(f"elecciones/{eid}/simulador.json")
+            check(sum(sim["escanos"].values()) == 350, f"[{eid}] 350 escaños en el fichero oficial")
+            dif = [p for p in sim["oficial"] if sim["oficial"][p] != sim["calculado"].get(p)]
+            check(not dif, f"[{eid}] D'Hondt reproduce los escaños oficiales en las {len(sim['oficial'])} circunscripciones (diferencias: {dif})")
         if eid == "02202307":
-            # Ganador por CCAA (INE): Madrid (13) PP, Cataluña (09) PSOE/PSC
+            esc = {p["siglas"]: p["escanos"] for p in meta["partidos"] if p["escanos"]}
+            check(sorted(esc.values(), reverse=True) == sorted(OFICIAL_2023.values(), reverse=True), f"[{eid}] reparto oficial 137/121/33/31/7/7/6/5/1/1/1")
             pid = {p["id"]: p["siglas"] for p in meta["partidos"]}
             def gana(cc):
                 i = ec["ids"].index(cc); return max((k for k in pid if k != "OTROS"), key=lambda k: ec["cols"].get(k, [0]*99)[i] or 0)
             check(pid[gana("13")] == "PP" and pid[gana("09")] == "PSOE", f"[{eid}] ganador en Madrid = PP y en Cataluña = PSOE")
-            perfil = sorted(esc.values(), reverse=True)
-            check(perfil == sorted(OFICIAL_2023.values(), reverse=True), f"[{eid}] D'Hondt reproduce el reparto oficial 137/121/33/31/7/7/6/5/1/1/1: {esc}")
-            check(esc == OFICIAL_2023, f"[{eid}] siglas idénticas a la proclamación", critico=False)
 
     print(f"\n{len(fallos)} fallos críticos, {len(avisos)} avisos")
     return 1 if fallos else 0

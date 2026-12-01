@@ -1,0 +1,197 @@
+{
+ "id": "07202406",
+ "tipo": "07",
+ "partidos": [
+  {
+   "id": "000022",
+   "siglas": "PP",
+   "nombre": "PARTIDO POPULAR",
+   "votos": 5996627,
+   "escanos": 22
+  },
+  {
+   "id": "000017",
+   "siglas": "PSOE",
+   "nombre": "PARTIDO SOCIALISTA OBRERO ESPAÑOL",
+   "votos": 5291102,
+   "escanos": 20
+  },
+  {
+   "id": "000021",
+   "siglas": "VOX",
+   "nombre": "VOX",
+   "votos": 1688255,
+   "escanos": 6
+  },
+  {
+   "id": "000010",
+   "siglas": "ERC-ARA REPÚBLIQUES",
+   "nombre": "ESQUERRA REPUBLICANA DE CATALUNYA-ARA REPÚBLIQUES",
+   "votos": 860660,
+   "escanos": 3
+  },
+  {
+   "id": "000032",
+   "siglas": "SUMAR",
+   "nombre": "SUMAR",
+   "votos": 818015,
+   "escanos": 3
+  },
+  {
+   "id": "000042",
+   "siglas": "AGRUPACIÓN DE ELECTORES \"SE ACABÓ LA FIESTA\"",
+   "nombre": "AGRUPACIÓN DE ELECTORES \"SE ACABÓ LA FIESTA\"",
+   "votos": 803545,
+   "escanos": 3
+  },
+  {
+   "id": "000025",
+   "siglas": "PODEMOS",
+   "nombre": "PODEMOS",
+   "votos": 578007,
+   "escanos": 2
+  },
+  {
+   "id": "000060",
+   "siglas": "JUNTS UE",
+   "nombre": "JUNTS I LLIURES PER EUROPA",
+   "votos": 442140,
+   "escanos": 1
+  },
+  {
+   "id": "000002",
+   "siglas": "EAJ-PNV",
+   "nombre": "EUZKO ALDERDI JELTZALEA-PARTIDO NACIONALISTA VASCO-EUROPA SOLIDARIOAREN ALDEKO KOALIZIOA-COALICIÓN POR UNA EUROPA SOLIDARIA",
+   "votos": 284888,
+   "escanos": 1
+  },
+  {
+   "id": "000039",
+   "siglas": "PACMA",
+   "nombre": "PARTIDO ANIMALISTA CON EL MEDIO AMBIENTE",
+   "votos": 135691,
+   "escanos": 0
+  },
+  {
+   "id": "000046",
+   "siglas": "Cs",
+   "nombre": "CIUDADANOS-PARTIDO DE LA CIUDADANÍA",
+   "votos": 122292,
+   "escanos": 0
+  },
+  {
+   "id": "000009",
+   "siglas": "FO",
+   "nombre": "FRENTE OBRERO",
+   "votos": 66039,
+   "escanos": 0
+  },
+  {
+   "id": "000072",
+   "siglas": "EXISTE",
+   "nombre": "LA ESPAÑA OLVIDADA EXISTE - MUNICIPALISTAS - MUNDO JUSTO",
+   "votos": 40292,
+   "escanos": 0
+  },
+  {
+   "id": "000001",
+   "siglas": "IZQESP",
+   "nombre": "IZQUIERDA ESPAÑOLA",
+   "votos": 32766,
+   "escanos": 0
+  },
+  {
+   "id": "000026",
+   "siglas": "PFAC",
+   "nombre": "FEMINISTAS AL CONGRESO",
+   "votos": 29236,
+   "escanos": 0
+  },
+  {
+   "id": "000020",
+   "siglas": "IE",
+   "nombre": "IUSTITIA EUROPA",
+   "votos": 26611,
+   "escanos": 0
+  },
+  {
+   "id": "000019",
+   "siglas": "ANDALUCISTAS",
+   "nombre": "AHORA ANDALUCÍA",
+   "votos": 22965,
+   "escanos": 0
+  },
+  {
+   "id": "000051",
+   "siglas": "VOLT",
+   "nombre": "VOLT ESPAÑA",
+   "votos": 22020,
+   "escanos": 0
+  },
+  {
+   "id": "000023",
+   "siglas": "ESCAÑOS EN BLANCO",
+   "nombre": "ESCAÑOS EN BLANCO PARA DEJAR ESCAÑOS VACÍOS",
+   "votos": 19586,
+   "escanos": 0
+  },
+  {
+   "id": "000027",
+   "siglas": "PCTE",
+   "nombre": "PARTIDO COMUNISTA DE LOS TRABAJADORES DE ESPAÑA",
+   "votos": 15281,
+   "escanos": 0
+  },
+  {
+   "id": "000065",
+   "siglas": "PIRATES.CAT / REBELS",
+   "nombre": "PIRATES DE CATALUNYA - EUROPEAN PIRATES - ALIANÇA REBEL",
+   "votos": 14484,
+   "escanos": 0
+  },
+  {
+   "id": "000029",
+   "siglas": "PCPE/PCPC",
+   "nombre": "COALICIÓN PARTIDO COMUNISTA DE LOS PUEBLOS DE ESPAÑA / PARTIT COMUNISTA DEL POBLE DE CATALUNYA",
+   "votos": 11177,
+   "escanos": 0
+  },
+  {
+   "id": "000047",
+   "siglas": "FE de las JONS",
+   "nombre": "FALANGE ESPAÑOLA DE LAS J.O.N.S.",
+   "votos": 9677,
+   "escanos": 0
+  },
+  {
+   "id": "000048",
+   "siglas": "SAE",
+   "nombre": "SOBERANÍA ALIMENTARIA ESPAÑOLA",
+   "votos": 9311,
+   "escanos": 0
+  },
+  {
+   "id": "OTROS",
+   "siglas": "Otros",
+   "nombre": "Resto de candidaturas",
+   "votos": 62116,
+   "escanos": 0
+  }
+ ],
+ "totales_con_cera": {
+  "censo": 38050286,
+  "votantes": 17652007,
+  "validos": 17527438,
+  "blancos": 124655,
+  "nulos": 124569,
+  "mesas": 58608
+ },
+ "totales_residentes": {
+  "censo": 35664036,
+  "votantes": 17557215,
+  "validos": 17433958,
+  "blancos": 123695,
+  "nulos": 123257,
+  "mesas": 58556
+ }
+}

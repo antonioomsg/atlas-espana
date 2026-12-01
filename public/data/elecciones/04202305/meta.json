@@ -1,0 +1,197 @@
+{
+ "id": "04202305",
+ "tipo": "04",
+ "partidos": [
+  {
+   "id": "000006",
+   "siglas": "PP",
+   "nombre": "PARTIDO POPULAR",
+   "votos": 6971528,
+   "escanos": 18057
+  },
+  {
+   "id": "000030",
+   "siglas": "PSOE",
+   "nombre": "PARTIDO SOCIALISTA OBRERO ESPAÑOL",
+   "votos": 6230914,
+   "escanos": 17727
+  },
+  {
+   "id": "000007",
+   "siglas": "VOX",
+   "nombre": "VOX",
+   "votos": 1601667,
+   "escanos": 1548
+  },
+  {
+   "id": "001277",
+   "siglas": "TRIASXBCN-CM",
+   "nombre": "TRIAS PER BARCELONA-COMPROMÍS MUNICIPAL",
+   "votos": 547457,
+   "escanos": 2356
+  },
+  {
+   "id": "005783",
+   "siglas": "ERC - AM",
+   "nombre": "ESQUERRA REPUBLICANA DE CATALUNYA - ACORD MUNICIPAL",
+   "votos": 519439,
+   "escanos": 2564
+  },
+  {
+   "id": "003414",
+   "siglas": "MM-VQ",
+   "nombre": "MÁS MADRID-VERDES EQUO",
+   "votos": 389359,
+   "escanos": 67
+  },
+  {
+   "id": "000002",
+   "siglas": "EH BILDU",
+   "nombre": "EUSKAL HERRIA BILDU",
+   "votos": 365098,
+   "escanos": 1351
+  },
+  {
+   "id": "006063",
+   "siglas": "ACORD PER GUANYAR",
+   "nombre": "COMPROMÍS PER VALÈNCIA: ACORD PER GUANYAR",
+   "votos": 332002,
+   "escanos": 648
+  },
+  {
+   "id": "000001",
+   "siglas": "EAJ-PNV",
+   "nombre": "EUZKO ALDERDI JELTZALEA- PARTIDO NACIONALISTA VASCO",
+   "votos": 322647,
+   "escanos": 953
+  },
+  {
+   "id": "000027",
+   "siglas": "CS",
+   "nombre": "CIUDADANOS-PARTIDO DE LA CIUDADANIA",
+   "votos": 299351,
+   "escanos": 305
+  },
+  {
+   "id": "005782",
+   "siglas": "BARCELONA EN COMÚ - C",
+   "nombre": "BARCELONA EN COMÚ - CONFLUÈNCIA",
+   "votos": 266615,
+   "escanos": 242
+  },
+  {
+   "id": "005774",
+   "siglas": "CON ANDALUCÍA",
+   "nombre": "CON ANDALUCIA: PODEMOS-IZQUIERDA UNIDA-MAS PAIS ANDALUCIA-VERDE EQUO-INICIATIVA DEL PUEBLO ANDALUZ-",
+   "votos": 253807,
+   "escanos": 549
+  },
+  {
+   "id": "001839",
+   "siglas": "B.N.G.",
+   "nombre": "BLOQUE NACIONALISTA GALEGO",
+   "votos": 249092,
+   "escanos": 591
+  },
+  {
+   "id": "001455",
+   "siglas": "PODEMOS-IU-AV",
+   "nombre": "PODEMOS - IZQUIERDA UNIDA - ALIANZA VERDE",
+   "votos": 222081,
+   "escanos": 117
+  },
+  {
+   "id": "004118",
+   "siglas": "CCA",
+   "nombre": "COALICION CANARIA",
+   "votos": 167624,
+   "escanos": 303
+  },
+  {
+   "id": "000369",
+   "siglas": "PODEM-EUPV:UNIDAS",
+   "nombre": "UNIDES PODEM-ESQUERRA UNIDA",
+   "votos": 134502,
+   "escanos": 190
+  },
+  {
+   "id": "006060",
+   "siglas": "CUP-L'A-AMUNT",
+   "nombre": "CUP-L'ALTERNATIVA-ALTERNATIVA MUNICIPALISTA",
+   "votos": 134097,
+   "escanos": 294
+  },
+  {
+   "id": "000040",
+   "siglas": "IU ANDALUCÍA",
+   "nombre": "IZQUIERDA UNIDA ANDALUCIA",
+   "votos": 84909,
+   "escanos": 192
+  },
+  {
+   "id": "003697",
+   "siglas": "UPN",
+   "nombre": "UNION DEL PUEBLO NAVARRO",
+   "votos": 81926,
+   "escanos": 247
+  },
+  {
+   "id": "004143",
+   "siglas": "NC-FAC",
+   "nombre": "NUEVA CANARIAS-FRENTE AMPLIO CANARISTA",
+   "votos": 75098,
+   "escanos": 118
+  },
+  {
+   "id": "006046",
+   "siglas": "IU-MÁS PAÍS-IAS",
+   "nombre": "CONVOCATORIA POR XIXÓN IU-MÁS PAÍS-IAS",
+   "votos": 64643,
+   "escanos": 119
+  },
+  {
+   "id": "005844",
+   "siglas": "PARA LA GENTE",
+   "nombre": "IZQUIERDA UNIDA PARA LA GENTE",
+   "votos": 62383,
+   "escanos": 184
+  },
+  {
+   "id": "004294",
+   "siglas": "P.R.C.",
+   "nombre": "PARTIDO REGIONALISTA DE CANTABRIA",
+   "votos": 59846,
+   "escanos": 290
+  },
+  {
+   "id": "006005",
+   "siglas": "UA",
+   "nombre": "ANDALUCÍA POR SI- UNIÓN ANDALUCISTA",
+   "votos": 59707,
+   "escanos": 119
+  },
+  {
+   "id": "OTROS",
+   "siglas": "Otros",
+   "nombre": "Resto de candidaturas",
+   "votos": 2359620,
+   "escanos": 0
+  }
+ ],
+ "totales_con_cera": {
+  "censo": 35244008,
+  "votantes": 22483807,
+  "validos": 22157608,
+  "blancos": 302187,
+  "nulos": 326199,
+  "mesas": 57681
+ },
+ "totales_residentes": {
+  "censo": 35244008,
+  "votantes": 22483807,
+  "validos": 22157608,
+  "blancos": 302187,
+  "nulos": 326199,
+  "mesas": 57681
+ }
+}

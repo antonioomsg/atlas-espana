@@ -1,0 +1,197 @@
+{
+ "id": "04201505",
+ "tipo": "04",
+ "partidos": [
+  {
+   "id": "004253",
+   "siglas": "P.P.",
+   "nombre": "PARTIDO POPULAR",
+   "votos": 5977941,
+   "escanos": 17370
+  },
+  {
+   "id": "004319",
+   "siglas": "P.S.O.E.",
+   "nombre": "PARTIDO SOCIALISTA OBRERO ESPAÑOL",
+   "votos": 5548507,
+   "escanos": 17945
+  },
+  {
+   "id": "001456",
+   "siglas": "C's",
+   "nombre": "CIUDADANOS-PARTIDO DE LA CIUDADANIA",
+   "votos": 1466090,
+   "escanos": 1348
+  },
+  {
+   "id": "003201",
+   "siglas": "IULV-CA",
+   "nombre": "IZQUIERDA UNIDA LOS VERDES-CONVOCATORIA POR ANDALU",
+   "votos": 998688,
+   "escanos": 1970
+  },
+  {
+   "id": "001883",
+   "siglas": "CiU",
+   "nombre": "CONVERGÈNCIA I UNIÓ",
+   "votos": 661365,
+   "escanos": 2878
+  },
+  {
+   "id": "000806",
+   "siglas": "AhoraMadrid",
+   "nombre": "AHORA MADRID",
+   "votos": 519210,
+   "escanos": 20
+  },
+  {
+   "id": "002115",
+   "siglas": "ERC-AM",
+   "nombre": "ESQUERRA REPUBLICANA DE CATALUNYA-ACORD MUNICIPAL",
+   "votos": 507740,
+   "escanos": 2149
+  },
+  {
+   "id": "001551",
+   "siglas": "COMPROMÍS",
+   "nombre": "COMPROMÍS PER VALÈNCIA: COMPROMÍS",
+   "votos": 382703,
+   "escanos": 717
+  },
+  {
+   "id": "005426",
+   "siglas": "BARCELONA E",
+   "nombre": "BARCELONA EN COMÚ (GUANYEM BARCELONA)-ENTESA",
+   "votos": 366793,
+   "escanos": 354
+  },
+  {
+   "id": "002243",
+   "siglas": "EAJ-PNV",
+   "nombre": "EUZKO ALDERDI JELTZALEA-PARTIDO NACIONALISTA VASCO",
+   "votos": 359728,
+   "escanos": 990
+  },
+  {
+   "id": "002240",
+   "siglas": "EH BILDU",
+   "nombre": "EUSKAL HERRIA BILDU",
+   "votos": 308626,
+   "escanos": 1156
+  },
+  {
+   "id": "005163",
+   "siglas": "UPyD",
+   "nombre": "UNIÓN PROGRESO Y DEMOCRACIA",
+   "votos": 232863,
+   "escanos": 115
+  },
+  {
+   "id": "001294",
+   "siglas": "CUP Capgire",
+   "nombre": "CANDIDATURA D'UNITAT POPULAR CAPGIREM BARCELONA-PO",
+   "votos": 221736,
+   "escanos": 358
+  },
+  {
+   "id": "001182",
+   "siglas": "B.N.G.",
+   "nombre": "BLOQUE NACIONALISTA GALEGO-ASEMBLEAS ABERTAS",
+   "votos": 190051,
+   "escanos": 468
+  },
+  {
+   "id": "001508",
+   "siglas": "CCa-PNC",
+   "nombre": "COALICION CANARIA-PARTIDO NACIONALISTA CANARIO",
+   "votos": 151387,
+   "escanos": 300
+  },
+  {
+   "id": "004100",
+   "siglas": "PA",
+   "nombre": "PARTIDO ANDALUCISTA",
+   "votos": 151110,
+   "escanos": 317
+  },
+  {
+   "id": "003648",
+   "siglas": "ZGZ",
+   "nombre": "ZARAGOZA EN COMUN - ZGZ",
+   "votos": 87326,
+   "escanos": 39
+  },
+  {
+   "id": "005109",
+   "siglas": "UPN",
+   "nombre": "UNIÓN DEL PUEBLO NAVARRO",
+   "votos": 81055,
+   "escanos": 261
+  },
+  {
+   "id": "004036",
+   "siglas": "NC-FA",
+   "nombre": "NUEVA CANARIAS-FRENTE AMPLIO",
+   "votos": 75010,
+   "escanos": 90
+  },
+  {
+   "id": "004277",
+   "siglas": "P.R.C.",
+   "nombre": "PARTIDO REGIONALISTA DE CANTABRIA",
+   "votos": 71732,
+   "escanos": 314
+  },
+  {
+   "id": "002305",
+   "siglas": "FAC",
+   "nombre": "Foro de Ciudadanos",
+   "votos": 65557,
+   "escanos": 83
+  },
+  {
+   "id": "005373",
+   "siglas": "VOX",
+   "nombre": "VOX",
+   "votos": 60668,
+   "escanos": 14
+  },
+  {
+   "id": "003302",
+   "siglas": "TOMA LA PAL",
+   "nombre": "VALLADOLID TOMA LA PALABRA",
+   "votos": 55840,
+   "escanos": 66
+  },
+  {
+   "id": "004103",
+   "siglas": "PACMA",
+   "nombre": "PARTIDO ANIMALISTA CONTRA EL MALTRATO ANIMAL",
+   "votos": 55707,
+   "escanos": 0
+  },
+  {
+   "id": "OTROS",
+   "siglas": "Otros",
+   "nombre": "Resto de candidaturas",
+   "votos": 3251900,
+   "escanos": 0
+  }
+ ],
+ "totales_con_cera": {
+  "censo": 34811588,
+  "votantes": 22556168,
+  "validos": 22212896,
+  "blancos": 363492,
+  "nulos": 343272,
+  "mesas": 54985
+ },
+ "totales_residentes": {
+  "censo": 34811588,
+  "votantes": 22556168,
+  "validos": 22212896,
+  "blancos": 363492,
+  "nulos": 343272,
+  "mesas": 54985
+ }
+}

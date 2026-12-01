@@ -1,0 +1,197 @@
+{
+ "id": "02201512",
+ "tipo": "02",
+ "partidos": [
+  {
+   "id": "903316",
+   "siglas": "PP",
+   "nombre": "PARTIDO POPULAR",
+   "votos": 7236965,
+   "escanos": 123
+  },
+  {
+   "id": "903484",
+   "siglas": "PSOE",
+   "nombre": "PARTIDO SOCIALISTA OBRERO ESPAÑOL",
+   "votos": 5545315,
+   "escanos": 90
+  },
+  {
+   "id": "901079",
+   "siglas": "C's",
+   "nombre": "CIUDADANOS-PARTIDO DE LA CIUDADANÍA",
+   "votos": 3514528,
+   "escanos": 40
+  },
+  {
+   "id": "903736",
+   "siglas": "PODEMOS",
+   "nombre": "PODEMOS",
+   "votos": 3198584,
+   "escanos": 42
+  },
+  {
+   "id": "905033",
+   "siglas": "EN COMÚ",
+   "nombre": "\"EN COMÚ PODEM\"",
+   "votos": 929880,
+   "escanos": 12
+  },
+  {
+   "id": "904850",
+   "siglas": "IU-UPeC",
+   "nombre": "UNIDAD POPULAR: IZQUIERDA UNIDA, UNIDAD POPULAR EN",
+   "votos": 926783,
+   "escanos": 2
+  },
+  {
+   "id": "905008",
+   "siglas": "PODEMOS-COM",
+   "nombre": "COMPROMÍS-PODEMOS-ÉS EL MOMENT",
+   "votos": 673549,
+   "escanos": 9
+  },
+  {
+   "id": "905063",
+   "siglas": "ERC-CATSÍ",
+   "nombre": "ESQUERRA REPUBLICANA DE CATALUNYA-CATALUNYA SÍ",
+   "votos": 601782,
+   "escanos": 9
+  },
+  {
+   "id": "904991",
+   "siglas": "DL",
+   "nombre": "DEMOCRÀCIA I LLIBERTAT. CONVERGÈNCIA. DEMÒCRATES.",
+   "votos": 567253,
+   "escanos": 8
+  },
+  {
+   "id": "905041",
+   "siglas": "PODEMOS-En",
+   "nombre": "EN MAREA",
+   "votos": 410698,
+   "escanos": 6
+  },
+  {
+   "id": "901533",
+   "siglas": "EAJ-PNV",
+   "nombre": "EUZKO ALDERDI JELTZALEA-PARTIDO NACIONALISTA VASCO",
+   "votos": 302316,
+   "escanos": 6
+  },
+  {
+   "id": "902744",
+   "siglas": "PACMA",
+   "nombre": "PARTIDO ANIMALISTA CONTRA EL MALTRATO ANIMAL",
+   "votos": 220369,
+   "escanos": 0
+  },
+  {
+   "id": "901528",
+   "siglas": "EH Bildu",
+   "nombre": "EUSKAL HERRIA BILDU",
+   "votos": 219125,
+   "escanos": 2
+  },
+  {
+   "id": "904475",
+   "siglas": "UPYD",
+   "nombre": "UNIÓN PROGRESO Y DEMOCRACIA",
+   "votos": 155153,
+   "escanos": 0
+  },
+  {
+   "id": "904744",
+   "siglas": "CCa-PNC",
+   "nombre": "COALICIÓN CANARIA-PARTIDO NACIONALISTA CANARIO",
+   "votos": 81917,
+   "escanos": 1
+  },
+  {
+   "id": "905026",
+   "siglas": "NÓS",
+   "nombre": "NÓS-CANDIDATURA GALEGA (BNG-CG-FOGA-PCPG-PG)",
+   "votos": 70863,
+   "escanos": 0
+  },
+  {
+   "id": "904223",
+   "siglas": "unio.cat",
+   "nombre": "UNIÓ DEMOCRÀTICA DE CATALUNYA",
+   "votos": 65388,
+   "escanos": 0
+  },
+  {
+   "id": "904688",
+   "siglas": "VOX",
+   "nombre": "VOX",
+   "votos": 58114,
+   "escanos": 0
+  },
+  {
+   "id": "904911",
+   "siglas": "RECORTES CE",
+   "nombre": "RECORTES CERO-GRUPO VERDE",
+   "votos": 48675,
+   "escanos": 0
+  },
+  {
+   "id": "904976",
+   "siglas": "MÉS",
+   "nombre": "MÉS",
+   "votos": 33877,
+   "escanos": 0
+  },
+  {
+   "id": "902816",
+   "siglas": "PCPE",
+   "nombre": "PARTIDO COMUNISTA DE LOS PUEBLOS DE ESPAÑA",
+   "votos": 31179,
+   "escanos": 0
+  },
+  {
+   "id": "904720",
+   "siglas": "GBAI",
+   "nombre": "GEROA BAI",
+   "votos": 30642,
+   "escanos": 0
+  },
+  {
+   "id": "901412",
+   "siglas": "EL PI",
+   "nombre": "EL PI - PROPOSTA PER LES ILLES",
+   "votos": 12910,
+   "escanos": 0
+  },
+  {
+   "id": "900993",
+   "siglas": "CCD",
+   "nombre": "CIUDADANOS DE CENTRO DEMOCRÁTICO",
+   "votos": 10827,
+   "escanos": 0
+  },
+  {
+   "id": "OTROS",
+   "siglas": "Otros",
+   "nombre": "Resto de candidaturas",
+   "votos": 76489,
+   "escanos": 0
+  }
+ ],
+ "totales_con_cera": {
+  "censo": 36510490,
+  "votantes": 25395247,
+  "validos": 25168022,
+  "blancos": 188133,
+  "nulos": 227225,
+  "mesas": 57563
+ },
+ "totales_residentes": {
+  "censo": 34630426,
+  "votantes": 25306347,
+  "validos": 25079606,
+  "blancos": 187695,
+  "nulos": 226741,
+  "mesas": 57511
+ }
+}

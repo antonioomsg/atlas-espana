@@ -1,32 +1,33 @@
 {
  "id": "02202307",
+ "tipo": "02",
  "partidos": [
   {
    "id": "000005",
    "siglas": "PP",
    "nombre": "PARTIDO POPULAR",
-   "votos": 8161117,
+   "votos": 8160837,
    "escanos": 137
   },
   {
    "id": "000002",
    "siglas": "PSOE",
    "nombre": "PARTIDO SOCIALISTA OBRERO ESPAÑOL",
-   "votos": 7821777,
+   "votos": 7821718,
    "escanos": 121
   },
   {
    "id": "000006",
    "siglas": "VOX",
    "nombre": "VOX",
-   "votos": 3057068,
+   "votos": 3057000,
    "escanos": 33
   },
   {
    "id": "000010",
    "siglas": "SUMAR",
    "nombre": "SUMAR",
-   "votos": 3044983,
+   "votos": 3044996,
    "escanos": 31
   },
   {
@@ -61,7 +62,7 @@
    "id": "000007",
    "siglas": "PACMA",
    "nombre": "PARTIDO ANIMALISTA CON EL MEDIO AMBIENTE",
-   "votos": 169240,
+   "votos": 169237,
    "escanos": 0
   },
   {
@@ -96,7 +97,7 @@
    "id": "000001",
    "siglas": "FO",
    "nombre": "FRENTE OBRERO",
-   "votos": 46053,
+   "votos": 46274,
    "escanos": 0
   },
   {
@@ -124,7 +125,7 @@
    "id": "000003",
    "siglas": "PUM+J",
    "nombre": "POR UN MUNDO MÁS JUSTO",
-   "votos": 23289,
+   "votos": 23290,
    "escanos": 0
   },
   {

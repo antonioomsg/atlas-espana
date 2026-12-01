@@ -1,0 +1,197 @@
+{
+ "id": "02201911",
+ "tipo": "02",
+ "partidos": [
+  {
+   "id": "000094",
+   "siglas": "PSOE",
+   "nombre": "PARTIDO SOCIALISTA OBRERO ESPAÑOL",
+   "votos": 6792199,
+   "escanos": 120
+  },
+  {
+   "id": "000083",
+   "siglas": "PP",
+   "nombre": "PARTIDO POPULAR",
+   "votos": 5047040,
+   "escanos": 89
+  },
+  {
+   "id": "000116",
+   "siglas": "VOX",
+   "nombre": "VOX",
+   "votos": 3656979,
+   "escanos": 52
+  },
+  {
+   "id": "000078",
+   "siglas": "PODEMOS-IU",
+   "nombre": "UNIDAS PODEMOS",
+   "votos": 2381960,
+   "escanos": 26
+  },
+  {
+   "id": "000018",
+   "siglas": "Cs",
+   "nombre": "CIUDADANOS-PARTIDO DE LA CIUDADANÍA",
+   "votos": 1650318,
+   "escanos": 10
+  },
+  {
+   "id": "000031",
+   "siglas": "ERC-SOBIRANISTES",
+   "nombre": "ESQUERRA REPUBLICANA DE CATALUNYA-SOBIRANISTES",
+   "votos": 874859,
+   "escanos": 13
+  },
+  {
+   "id": "000028",
+   "siglas": "ECP-GUANYEM",
+   "nombre": "EN COMÚ PODEM-GUANYEM EL CANVI",
+   "votos": 549173,
+   "escanos": 7
+  },
+  {
+   "id": "000041",
+   "siglas": "JxCAT-JUNTS",
+   "nombre": "JUNTS PER CATALUNYA-JUNTS",
+   "votos": 530225,
+   "escanos": 8
+  },
+  {
+   "id": "000022",
+   "siglas": "EAJ-PNV",
+   "nombre": "EUZKO ALDERDI JELTZALEA-PARTIDO NACIONALISTA VASCO",
+   "votos": 379002,
+   "escanos": 6
+  },
+  {
+   "id": "000046",
+   "siglas": "MÁS PAÍS-EQ",
+   "nombre": "MÁS PAÍS-EQUO",
+   "votos": 330345,
+   "escanos": 2
+  },
+  {
+   "id": "000029",
+   "siglas": "EH Bildu",
+   "nombre": "EUSKAL HERRIA BILDU",
+   "votos": 277621,
+   "escanos": 5
+  },
+  {
+   "id": "000020",
+   "siglas": "CUP-PR",
+   "nombre": "CANDIDATURA D'UNITAT POPULAR-PER LA RUPTURA",
+   "votos": 246971,
+   "escanos": 2
+  },
+  {
+   "id": "000055",
+   "siglas": "PACMA",
+   "nombre": "PARTIDO ANIMALISTA CONTRA EL MALTRATO ANIMAL",
+   "votos": 228856,
+   "escanos": 0
+  },
+  {
+   "id": "000074",
+   "siglas": "PODEMOS-EU",
+   "nombre": "EN COMÚN-UNIDAS PODEMOS",
+   "votos": 188231,
+   "escanos": 2
+  },
+  {
+   "id": "000048",
+   "siglas": "MÉS COMPROM",
+   "nombre": "MÉS COMPROMÍS",
+   "votos": 176287,
+   "escanos": 1
+  },
+  {
+   "id": "000013",
+   "siglas": "CCa-PNC-NC",
+   "nombre": "COALICIÓN CANARIA-NUEVA CANARIAS",
+   "votos": 124289,
+   "escanos": 2
+  },
+  {
+   "id": "000010",
+   "siglas": "BNG",
+   "nombre": "BLOQUE NACIONALISTA GALEGO",
+   "votos": 120456,
+   "escanos": 1
+  },
+  {
+   "id": "000053",
+   "siglas": "NA+",
+   "nombre": "NAVARRA SUMA",
+   "votos": 99078,
+   "escanos": 2
+  },
+  {
+   "id": "000088",
+   "siglas": "PRC",
+   "nombre": "PARTIDO REGIONALISTA DE CANTABRIA",
+   "votos": 68830,
+   "escanos": 1
+  },
+  {
+   "id": "000043",
+   "siglas": "MÁS PAÍS",
+   "nombre": "MÁS PAÍS",
+   "votos": 52478,
+   "escanos": 0
+  },
+  {
+   "id": "000101",
+   "siglas": "RECORTES CERO-GV",
+   "nombre": "RECORTES CERO-GRUPO VERDE",
+   "votos": 35042,
+   "escanos": 0
+  },
+  {
+   "id": "000098",
+   "siglas": "PUM+J",
+   "nombre": "POR UN MUNDO MÁS JUSTO",
+   "votos": 27272,
+   "escanos": 0
+  },
+  {
+   "id": "000051",
+   "siglas": "M PAÍS-CHA-",
+   "nombre": "MÁS PAÍS-CHUNTA ARAGONESISTA-EQUO",
+   "votos": 23196,
+   "escanos": 0
+  },
+  {
+   "id": "000108",
+   "siglas": "¡TERUEL EXI",
+   "nombre": "AGRUPACIÓN DE ELECTORES \"TERUEL EXISTE\"",
+   "votos": 19761,
+   "escanos": 1
+  },
+  {
+   "id": "OTROS",
+   "siglas": "Otros",
+   "nombre": "Resto de candidaturas",
+   "votos": 160533,
+   "escanos": 0
+  }
+ ],
+ "totales_con_cera": {
+  "censo": 37002468,
+  "votantes": 24507715,
+  "validos": 24258228,
+  "blancos": 217227,
+  "nulos": 249487,
+  "mesas": 59607
+ },
+ "totales_residentes": {
+  "censo": 34871714,
+  "votantes": 24361807,
+  "validos": 24113264,
+  "blancos": 216249,
+  "nulos": 248543,
+  "mesas": 59555
+ }
+}

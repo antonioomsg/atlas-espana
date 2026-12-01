@@ -13,7 +13,7 @@ export function Resumen() {
   const [eccaa, setEccaa] = useState<Columnar | null>(null)
   const [sim, setSim] = useState<SimuladorData | null>(null)
   useEffect(() => { getSocio('nacional').then(setSocio); getSocio('ccaa').then(setCcaa) }, [])
-  useEffect(() => { if (eid) { getElec(eid, 'ccaa').then(setEccaa); getSimulador(eid).then(setSim) } }, [eid])
+  useEffect(() => { if (eid) { getElec(eid, 'ccaa').then(setEccaa); setSim(null); if (eid.startsWith('02')) getSimulador(eid).then(setSim) } }, [eid])
   const s = (k: string) => socio?.cols[k]?.[0] ?? null
   const t = meta?.totales_con_cera
   const tr = meta?.totales_residentes
@@ -50,8 +50,10 @@ export function Resumen() {
       {meta && (
         <div className="grid gap-3 lg:grid-cols-2">
           <div className="panel p-3">
-            <div className="kpi-label mb-2">Escaños (D'Hondt calculado sobre datos por mesa)</div>
-            <Hemiciclo escanos={escanos} siglas={siglas} />
+            <div className="kpi-label mb-2">{meta.tipo === '04' ? 'Concejales electos por candidatura (municipios con datos por mesa)' : meta.tipo === '07' ? 'Escaños en el Parlamento Europeo (circunscripción única)' : 'Escaños en el Congreso (D\'Hondt, igual al reparto oficial)'}</div>
+            {meta.tipo !== '04' ? <Hemiciclo escanos={escanos} siglas={siglas} /> : (
+              <Chart height={260} option={{ grid: { left: 90, right: 60, top: 4, bottom: 4 }, xAxis: { type: 'value', show: false }, yAxis: { type: 'category', inverse: true, data: partidos.filter((p) => p.escanos).sort((a, b) => b.escanos - a.escanos).slice(0, 10).map((p) => p.siglas) }, series: [{ type: 'bar', data: partidos.filter((p) => p.escanos).sort((a, b) => b.escanos - a.escanos).slice(0, 10).map((p, i) => ({ value: p.escanos, itemStyle: { color: colorPartido(p.siglas, i) } })), label: { show: true, position: 'right' } }] }} />
+            )}
             <div className="mt-2 flex flex-wrap gap-x-3 gap-y-1 text-xs">
               {partidos.filter((p) => p.escanos).sort((a, b) => b.escanos - a.escanos).map((p, i) => (
                 <span key={p.id} className="flex items-center gap-1"><span className="h-2.5 w-2.5 rounded-full" style={{ background: colorPartido(p.siglas, i) }} />{p.siglas} <b className="font-mono">{p.escanos}</b></span>

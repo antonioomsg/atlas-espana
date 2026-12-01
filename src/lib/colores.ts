@@ -3,7 +3,7 @@ const COLORES: [RegExp, string][] = [
   [/^PP$/, '#1d84ce'], [/^PSOE|PSC|PSdeG/, '#e30613'], [/^VOX/, '#5ac035'], [/SUMAR/, '#e51c55'],
   [/^ERC/, '#ffb232'], [/JUNTS|JxCAT/, '#00c3b2'], [/BILDU/, '#00d0b6'], [/PNV/, '#2e8b57'],
   [/^BNG/, '#76b3dd'], [/^CCa|COALICI.N CANARIA|^CC$/, '#ffd700'], [/^UPN/, '#2a52be'],
-  [/^PACMA/, '#9acd32'], [/CUP/, '#ffed00'], [/^NC|NUEVA CANARIAS/, '#8fbc8f'], [/^FO$|FRENTE OBRERO/, '#8b0000'],
+  [/^PACMA/, '#9acd32'], [/^C'?s$|CIUDADANOS/, '#eb6109'], [/PODEMOS|^UP$|UNIDAS|ECP|EN COM. PODEM|EN MAREA|COMPROM.S-PODEMOS/, '#6b2e68'], [/M.S PA.S|MÁS MADRID|MAS MADRID/, '#0fdea0'], [/^IU|IZQUIERDA UNIDA/, '#a5182b'], [/^CDC|DL$|CONVERG/, '#18307b'], [/^CS$/i, '#eb6109'], [/CUP/, '#ffed00'], [/^NC|NUEVA CANARIAS/, '#8fbc8f'], [/^FO$|FRENTE OBRERO/, '#8b0000'],
   [/^SALF|SE ACAB/, '#6b4f2a'], [/^BLANCOS|ESCA.OS EN BLANCO/, '#cccccc'], [/^PCTE/, '#b22222'], [/^PUM\+J/, '#7d3c98'],
 ]
 const NEUTROS = ['#8d99ae', '#a68a64', '#6d8a96', '#9b8bb4', '#7f9c82', '#b08968', '#8e7dbe', '#a0a0a0']

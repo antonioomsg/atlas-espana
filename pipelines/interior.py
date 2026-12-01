@@ -38,13 +38,21 @@ SPEC_09 = {  # mesas
     "votantes_cere": (45, 51), "votantes_av1": (52, 58), "votantes_av2": (59, 65),
     "blancos": (66, 72), "nulos": (73, 79), "votos_candidaturas": (80, 86),
 }
+SPEC_06 = {  # candidaturas por municipio (concejales electos en municipales)
+    "tipo": (1, 2), "anio": (3, 6), "mes": (7, 8), "vuelta": (9, 9), "prov": (10, 11), "mun": (12, 14),
+    "dist": (15, 16), "cod_cand": (17, 22), "votos": (23, 30), "electos": (31, 33),
+}
+SPEC_08 = {  # candidaturas en ámbito superior al municipio (escaños oficiales)
+    "tipo": (1, 2), "anio": (3, 6), "mes": (7, 8), "vuelta": (9, 9), "ccaa": (10, 11), "prov": (12, 13),
+    "dist": (14, 14), "cod_cand": (15, 20), "votos": (21, 28), "electos": (29, 33),
+}
 SPEC_10 = {  # votos por candidatura y mesa
     "tipo": (1, 2), "anio": (3, 6), "mes": (7, 8), "vuelta": (9, 9),
     "ccaa": (10, 11), "prov": (12, 13), "mun": (14, 16), "dist": (17, 18),
     "secc": (19, 22), "mesa": (23, 23), "cod_cand": (24, 29), "votos": (30, 36),
 }
 INT_COLS = {"censo_ine", "censo_escrutinio", "censo_cere", "votantes_cere", "votantes_av1",
-            "votantes_av2", "blancos", "nulos", "votos_candidaturas", "votos"}
+            "votantes_av2", "blancos", "nulos", "votos_candidaturas", "votos", "electos"}
 
 
 def parse_fixed(lines: list[str], spec: dict[str, tuple[int, int]]) -> pl.DataFrame:
@@ -53,10 +61,35 @@ def parse_fixed(lines: list[str], spec: dict[str, tuple[int, int]]) -> pl.DataFr
     return df.with_columns([pl.col(c).cast(pl.Int64, strict=False) for c in df.columns if c in INT_COLS])
 
 
-def read_member(zf: zipfile.ZipFile, prefix: str) -> list[str]:
-    names = [n for n in zf.namelist() if re.search(rf"(^|/){prefix}\d{{6}}\.DAT$", n, re.I)]
+class Fuente:
+    """ZIP oficial o carpeta descomprimida (Safari descomprime los ZIP automáticamente)."""
+
+    def __init__(self, path: Path):
+        self.path = Path(path)
+        self.zf = zipfile.ZipFile(self.path) if self.path.is_file() else None
+
+    def names(self) -> list[str]:
+        return self.zf.namelist() if self.zf else [p.name for p in self.path.iterdir()]
+
+    def read(self, name: str) -> bytes:
+        return self.zf.read(name) if self.zf else (self.path / name).read_bytes()
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *a):
+        if self.zf:
+            self.zf.close()
+
+
+def read_member(zf, prefix: str, tipo: str | None = None, required: bool = True) -> list[str]:
+    t = tipo or r"\d{2}"
+    pat = r"(^|/)" + prefix + t + r"\d{4}\.DAT$"
+    names = [n for n in zf.names() if re.search(pat, n, re.I)] if isinstance(zf, Fuente) else [n for n in zf.namelist() if re.search(pat, n, re.I)]
     if not names:
-        raise FileNotFoundError(f"{prefix}xxaamm.DAT no está en el ZIP")
+        if required:
+            raise FileNotFoundError(f"{prefix}xxaamm.DAT no está en la fuente")
+        return []
     raw = zf.read(names[0]).decode("latin-1")
     return [ln for ln in raw.splitlines() if ln.strip()]
 
@@ -67,21 +100,29 @@ def cusec(df: pl.DataFrame) -> pl.DataFrame:
 
 
 def build(zip_path: Path) -> dict[str, Path]:
+    zip_path = Path(zip_path)
     m = re.search(r"(\d{2})(\d{4})(\d{2})_MESA", zip_path.name)
     if not m:
-        raise ValueError(f"Nombre de ZIP inesperado: {zip_path.name}")
+        raise ValueError(f"Nombre inesperado: {zip_path.name}")
     tipo, anio, mes = m.groups()
     eid = f"{tipo}{anio}{mes}"
-    with zipfile.ZipFile(zip_path) as zf:
-        cand = parse_fixed(read_member(zf, "03"), SPEC_03)
-        mesas = cusec(parse_fixed(read_member(zf, "09"), SPEC_09))
-        votos = cusec(parse_fixed(read_member(zf, "10"), SPEC_10))
+    with Fuente(zip_path) as zf:
+        cand = parse_fixed(read_member(zf, "03", tipo), SPEC_03)
+        mesas = cusec(parse_fixed(read_member(zf, "09", tipo), SPEC_09))
+        votos = cusec(parse_fixed(read_member(zf, "10", tipo), SPEC_10))
+        l06 = read_member(zf, "06", tipo, required=False)
+        l08 = read_member(zf, "08", tipo, required=False)
+    extra = {}
+    if l06:
+        extra["municipio_cand"] = parse_fixed(l06, SPEC_06)
+    if l08:
+        extra["superior_cand"] = parse_fixed(l08, SPEC_08)
     # Las filas con provincia «99» son subtotales del CERA por CCAA y para toda España:
     # repiten votos ya presentes en las filas provinciales (municipio 999). Se descartan.
     mesas = mesas.filter(pl.col("prov") != "99")
     votos = votos.filter(pl.col("prov") != "99")
     out = {}
-    for name, df in (("candidaturas", cand), ("mesas", mesas), ("votos_mesa", votos)):
+    for name, df in (("candidaturas", cand), ("mesas", mesas), ("votos_mesa", votos), *extra.items()):
         p = SILVER / f"interior_{eid}_{name}.parquet"
         df.with_columns(pl.lit(eid).alias("eleccion")).write_parquet(p)
         out[name] = p
@@ -89,5 +130,5 @@ def build(zip_path: Path) -> dict[str, Path]:
 
 
 if __name__ == "__main__":
-    for z in sys.argv[1:] or sorted(RAW.glob("*_MESA.zip")):
+    for z in sys.argv[1:] or sorted(RAW.glob("*_MESA*")):
         print(build(Path(z)))

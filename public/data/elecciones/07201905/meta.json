@@ -1,0 +1,197 @@
+{
+ "id": "07201905",
+ "tipo": "07",
+ "partidos": [
+  {
+   "id": "000003",
+   "siglas": "PSOE",
+   "nombre": "PARTIDO SOCIALISTA OBRERO ESPAÑOL",
+   "votos": 7369789,
+   "escanos": 20
+  },
+  {
+   "id": "000030",
+   "siglas": "PP",
+   "nombre": "PARTIDO POPULAR",
+   "votos": 4519205,
+   "escanos": 12
+  },
+  {
+   "id": "000023",
+   "siglas": "Cs",
+   "nombre": "CIUDADANOS-PARTIDO DE LA CIUDADANÍA",
+   "votos": 2731825,
+   "escanos": 7
+  },
+  {
+   "id": "000020",
+   "siglas": "PODEMOS-IU",
+   "nombre": "UNIDAS PODEMOS CAMBIAR EUROPA",
+   "votos": 2258857,
+   "escanos": 6
+  },
+  {
+   "id": "000025",
+   "siglas": "VOX",
+   "nombre": "VOX",
+   "votos": 1393684,
+   "escanos": 3
+  },
+  {
+   "id": "000006",
+   "siglas": "ERC-ARA REP",
+   "nombre": "ESQUERRA REPUBLICANA DE CATALUNYA -ARA REPÚBLIQUES",
+   "votos": 1252139,
+   "escanos": 3
+  },
+  {
+   "id": "000024",
+   "siglas": "JxCAT-JUNTS",
+   "nombre": "JUNTS PER CATALUNYA-LLIURES PER EUROPA",
+   "votos": 1018435,
+   "escanos": 2
+  },
+  {
+   "id": "000002",
+   "siglas": "EAJ-PNV",
+   "nombre": "EUZKO ALDERDI JELTZALEA-PARTIDO NACIONALISTA VASCO",
+   "votos": 633090,
+   "escanos": 1
+  },
+  {
+   "id": "000016",
+   "siglas": "CPE",
+   "nombre": "COMPROMÍS: COMPROMÍS PER EUROPA",
+   "votos": 296491,
+   "escanos": 0
+  },
+  {
+   "id": "000009",
+   "siglas": "PACMA",
+   "nombre": "PARTIDO ANIMALISTA CONTRA EL MALTRATO ANIMAL",
+   "votos": 295546,
+   "escanos": 0
+  },
+  {
+   "id": "000029",
+   "siglas": "CV-EC",
+   "nombre": "COALICIÓN VERDE-EUROPA CIUDADANA",
+   "votos": 65504,
+   "escanos": 0
+  },
+  {
+   "id": "000031",
+   "siglas": "RECORTES CERO-LV-GVE",
+   "nombre": "RECORTES CERO-LOS VERDES-GRUPO VERDE EUROPEO",
+   "votos": 50002,
+   "escanos": 0
+  },
+  {
+   "id": "000028",
+   "siglas": "VOLT",
+   "nombre": "VOLT EUROPA",
+   "votos": 32432,
+   "escanos": 0
+  },
+  {
+   "id": "000001",
+   "siglas": "I.Fem",
+   "nombre": "INICIATIVA FEMINISTA",
+   "votos": 29276,
+   "escanos": 0
+  },
+  {
+   "id": "000019",
+   "siglas": "PCPE-PCPC-P",
+   "nombre": "PCPE-PARTIDO COMUNISTA DE LOS PUEBLOS DE ESPAÑA",
+   "votos": 28508,
+   "escanos": 0
+  },
+  {
+   "id": "000015",
+   "siglas": "PACT",
+   "nombre": "ACTÚA",
+   "votos": 25528,
+   "escanos": 0
+  },
+  {
+   "id": "000014",
+   "siglas": "AxSÍ",
+   "nombre": "ANDALUCÍA POR SÍ",
+   "votos": 23995,
+   "escanos": 0
+  },
+  {
+   "id": "000021",
+   "siglas": "PUM+J",
+   "nombre": "POR UN MUNDO MÁS JUSTO",
+   "votos": 21584,
+   "escanos": 0
+  },
+  {
+   "id": "000011",
+   "siglas": "PCTE",
+   "nombre": "PARTIDO COMUNISTA DE LOS TRABAJADORES DE ESPAÑA",
+   "votos": 19080,
+   "escanos": 0
+  },
+  {
+   "id": "000027",
+   "siglas": "pirates.cat/ep",
+   "nombre": "PIRATAS - EUROPEAN PIRATES",
+   "votos": 16755,
+   "escanos": 0
+  },
+  {
+   "id": "000005",
+   "siglas": "CXE",
+   "nombre": "CENTRISTAS POR EUROPA",
+   "votos": 15615,
+   "escanos": 0
+  },
+  {
+   "id": "000012",
+   "siglas": "FAC",
+   "nombre": "FORO DE CIUDADANOS",
+   "votos": 14175,
+   "escanos": 0
+  },
+  {
+   "id": "000018",
+   "siglas": "IZQP",
+   "nombre": "IZQUIERDA EN POSITIVO",
+   "votos": 12939,
+   "escanos": 0
+  },
+  {
+   "id": "000007",
+   "siglas": "CONTIGO",
+   "nombre": "CONTIGO SOMOS DEMOCRACIA",
+   "votos": 12430,
+   "escanos": 0
+  },
+  {
+   "id": "OTROS",
+   "siglas": "Otros",
+   "nombre": "Resto de candidaturas",
+   "votos": 72446,
+   "escanos": 0
+  }
+ ],
+ "totales_con_cera": {
+  "censo": 37283550,
+  "votantes": 22670316,
+  "validos": 22475971,
+  "blancos": 217005,
+  "nulos": 194345,
+  "mesas": 60128
+ },
+ "totales_residentes": {
+  "censo": 35170741,
+  "votantes": 22606699,
+  "validos": 22412531,
+  "blancos": 216843,
+  "nulos": 194168,
+  "mesas": 60076
+ }
+}

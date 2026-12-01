@@ -7,12 +7,15 @@ import { Hemiciclo } from '../components/Hemiciclo'
 import { colorPartido } from '../lib/colores'
 
 export function Simulador() {
-  const { eid, geo } = useAtlas()
+  const { eid: eidGlobal, geo, catalogo } = useAtlas()
+  const generales = catalogo.elecciones.filter((e) => e.id.startsWith('02'))
+  const [eidSel, setEidSel] = useState<string | null>(null)
+  const eid = eidSel ?? (eidGlobal?.startsWith('02') ? eidGlobal : generales[generales.length - 1]?.id ?? null)
   const [sim, setSim] = useState<SimuladorData | null>(null)
   const [ajuste, setAjuste] = useState<Record<string, number>>({})
   const [umbral, setUmbral] = useState(3)
   const [prov, setProv] = useState<string>('28')
-  useEffect(() => { if (eid) getSimulador(eid).then(setSim) }, [eid])
+  useEffect(() => { if (eid) { setSim(null); getSimulador(eid).then(setSim) } }, [eid])
   const principales = useMemo(() => {
     if (!sim) return []
     const tot: Record<string, number> = {}
@@ -39,7 +42,9 @@ export function Simulador() {
   const sumSim = Object.values(resultado.total).reduce((a, b) => a + b, 0)
   return (
     <div className="space-y-3 p-3">
-      <h1 className="text-lg font-semibold">Simulador de escaños · Congreso</h1>
+      <div className="flex items-center gap-3"><h1 className="text-lg font-semibold">Simulador de escaños · Congreso</h1>
+        <select className="sel" value={eid ?? ''} onChange={(e) => { setEidSel(e.target.value); setAjuste({}) }}>{generales.map((g) => <option key={g.id} value={g.id}>{g.nombre}</option>)}</select>
+        <span className="text-xs text-zinc-500">Simulación matemática sobre resultados oficiales. No es una predicción electoral.</span></div>
       <div className="grid gap-3 lg:grid-cols-3">
         <div className="panel space-y-2 p-3">
           <div className="kpi-label">Variación de votos por candidatura (en todas las provincias)</div>
@@ -58,7 +63,7 @@ export function Simulador() {
         <div className="panel p-3 lg:col-span-2">
           <Hemiciclo escanos={resultado.total} siglas={sim.partidos} height={280} />
           <table className="tabla mt-2 w-full">
-            <thead><tr><th>Candidatura</th><th className="!text-right">Simulado</th><th className="!text-right">Calculado con los votos oficiales</th><th className="!text-right">Diferencia</th></tr></thead>
+            <thead><tr><th>Candidatura</th><th className="!text-right">Simulado</th><th className="!text-right">Oficial (Junta Electoral)</th><th className="!text-right">Diferencia</th></tr></thead>
             <tbody>{filas.map((k) => (
               <tr key={k}><td>{sim.partidos[k] ?? k}</td><td className="text-right font-mono">{resultado.total[k] ?? 0}</td><td className="text-right font-mono">{resultado.oficial[k] ?? 0}</td>
                 <td className="text-right font-mono">{((resultado.total[k] ?? 0) - (resultado.oficial[k] ?? 0)) || ''}</td></tr>

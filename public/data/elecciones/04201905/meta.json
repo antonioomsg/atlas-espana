@@ -1,0 +1,197 @@
+{
+ "id": "04201905",
+ "tipo": "04",
+ "partidos": [
+  {
+   "id": "001287",
+   "siglas": "PSOE",
+   "nombre": "PARTIDO SOCIALISTA OBRERO ESPAÑOL",
+   "votos": 6625515,
+   "escanos": 19187
+  },
+  {
+   "id": "001522",
+   "siglas": "PP",
+   "nombre": "PARTIDO POPULAR",
+   "votos": 5063336,
+   "escanos": 15087
+  },
+  {
+   "id": "001532",
+   "siglas": "Cs",
+   "nombre": "CIUDADANOS-PARTIDO DE LA CIUDADANIA",
+   "votos": 1980234,
+   "escanos": 2423
+  },
+  {
+   "id": "006649",
+   "siglas": "ERC + BCN - NOVA - AM",
+   "nombre": "ESQUERRA REPUBLICANA DE CATALUNYA - ERNEST MARAGALL ALCALDE + BCN - NOVA - ACORD MUNICIPAL",
+   "votos": 821835,
+   "escanos": 2826
+  },
+  {
+   "id": "005779",
+   "siglas": "VOX",
+   "nombre": "VOX",
+   "votos": 812090,
+   "escanos": 505
+  },
+  {
+   "id": "001464",
+   "siglas": "JUNTS",
+   "nombre": "JUNTS",
+   "votos": 550323,
+   "escanos": 2412
+  },
+  {
+   "id": "005126",
+   "siglas": "MM",
+   "nombre": "MAS MADRID (municipios)",
+   "votos": 523949,
+   "escanos": 22
+  },
+  {
+   "id": "001245",
+   "siglas": "EAJ-PNV",
+   "nombre": "EUZKO ALDERDI JELTZALEA-PARTIDO NACIONALISTA VASCO",
+   "votos": 403189,
+   "escanos": 1018
+  },
+  {
+   "id": "008014",
+   "siglas": "PODEMOS, EZKER ANITZA-IU, EQUO BERDEAK",
+   "nombre": "ELKARREKIN PODEMOS",
+   "votos": 366063,
+   "escanos": 458
+  },
+  {
+   "id": "005380",
+   "siglas": "EH Bildu",
+   "nombre": "EUSKAL HERRIA BILDU",
+   "votos": 347723,
+   "escanos": 1223
+  },
+  {
+   "id": "008021",
+   "siglas": "COMPROMÍS M",
+   "nombre": "COMPROMÍS PER VALÈNCIA: COMPROMÍS MUNICIPAL",
+   "votos": 346604,
+   "escanos": 713
+  },
+  {
+   "id": "008015",
+   "siglas": "BARCELONA E",
+   "nombre": "BARCELONA EN COMÚ - EN COMÚ GUANYEM",
+   "votos": 328187,
+   "escanos": 257
+  },
+  {
+   "id": "006548",
+   "siglas": "ADELANTE",
+   "nombre": "ADELANTE",
+   "votos": 303554,
+   "escanos": 528
+  },
+  {
+   "id": "002334",
+   "siglas": "PODEMOS",
+   "nombre": "PODEMOS",
+   "votos": 212843,
+   "escanos": 143
+  },
+  {
+   "id": "002364",
+   "siglas": "B.N.G.",
+   "nombre": "BLOQUE NACIONALISTA GALEGO",
+   "votos": 194368,
+   "escanos": 456
+  },
+  {
+   "id": "001185",
+   "siglas": "IU ANDALUCÍ",
+   "nombre": "IZQUIERDA UNIDA ANDALUCÍA",
+   "votos": 180889,
+   "escanos": 419
+  },
+  {
+   "id": "001458",
+   "siglas": "AMUNT",
+   "nombre": "ALTERNATIVA MUNICIPALISTA",
+   "votos": 176214,
+   "escanos": 304
+  },
+  {
+   "id": "002347",
+   "siglas": "CCa-PNC",
+   "nombre": "COALICION CANARIA-PARTIDO NACIONALISTA CANARIO",
+   "votos": 143830,
+   "escanos": 285
+  },
+  {
+   "id": "007086",
+   "siglas": "NA+",
+   "nombre": "NAVARRA SUMA",
+   "votos": 104701,
+   "escanos": 288
+  },
+  {
+   "id": "001456",
+   "siglas": "BCN Canvi-Cs",
+   "nombre": "BARCELONA PEL CANVI-CIUTADANS",
+   "votos": 99452,
+   "escanos": 6
+  },
+  {
+   "id": "003014",
+   "siglas": "P.R.C.",
+   "nombre": "PARTIDO REGIONALISTA DE CANTABRIA",
+   "votos": 81866,
+   "escanos": 342
+  },
+  {
+   "id": "004437",
+   "siglas": "PODEMOS-EQUO",
+   "nombre": "PODEMOS-EQUO",
+   "votos": 80697,
+   "escanos": 60
+  },
+  {
+   "id": "002085",
+   "siglas": "NC-FA",
+   "nombre": "NUEVA CANARIAS-FRENTE AMPLIO",
+   "votos": 75150,
+   "escanos": 100
+  },
+  {
+   "id": "001415",
+   "siglas": "IU-IAS",
+   "nombre": "IU-IAS MIERES POR LA IZQUIERDA",
+   "votos": 50468,
+   "escanos": 107
+  },
+  {
+   "id": "OTROS",
+   "siglas": "Otros",
+   "nombre": "Resto de candidaturas",
+   "votos": 2476931,
+   "escanos": 0
+  }
+ ],
+ "totales_con_cera": {
+  "censo": 34984921,
+  "votantes": 22761632,
+  "validos": 22557786,
+  "blancos": 207775,
+  "nulos": 203846,
+  "mesas": 57188
+ },
+ "totales_residentes": {
+  "censo": 34984921,
+  "votantes": 22761632,
+  "validos": 22557786,
+  "blancos": 207775,
+  "nulos": 203846,
+  "mesas": 57188
+ }
+}

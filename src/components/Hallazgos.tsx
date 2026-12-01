@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Chart } from './Chart'
 import { useAtlas } from '../estado'
-import { getElec, getSocio } from '../lib/data'
+import { getElec, getElecMeta, getSocio } from '../lib/data'
 import { colorPartido } from '../lib/colores'
 import { fmt } from '../lib/vars'
 import { deciles, emparejar, pearson } from '../lib/stats'
@@ -18,7 +18,11 @@ interface Res {
 }
 
 export function Hallazgos({ onExplorar }: { onExplorar: (y: string, x: string) => void }) {
-  const { eid, meta, geo } = useAtlas()
+  const { geo } = useAtlas()
+  // Los hallazgos se refieren siempre a las generales de 2023, sea cual sea la elección seleccionada.
+  const eid = '02202307'
+  const [meta, setMeta] = useState<import('../lib/data').EleccionMeta | null>(null)
+  useEffect(() => { getElecMeta(eid).then(setMeta).catch(() => setMeta(null)) }, [])
   const [res, setRes] = useState<Res | null>(null)
   const [abierto, setAbierto] = useState(true)
 

@@ -8,6 +8,7 @@ export interface Columnar {
 export interface PartidoMeta { id: string; siglas: string; nombre: string; votos: number; escanos: number }
 export interface EleccionMeta {
   id: string
+  tipo?: string
   partidos: PartidoMeta[]
   totales_con_cera: Record<string, number>
   totales_residentes: Record<string, number>

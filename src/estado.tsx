@@ -17,7 +17,8 @@ export function EstadoProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     Promise.all([getCatalogo(), getGeoMeta()]).then(([c, g]) => {
       setCat(c); setGeo(g)
-      if (c.elecciones.length) setEid(c.elecciones[c.elecciones.length - 1].id)
+      const gen = c.elecciones.filter((e) => e.id.startsWith('02'))
+      if (c.elecciones.length) setEid((gen.length ? gen : c.elecciones)[(gen.length ? gen : c.elecciones).length - 1].id)
       setCargando(false)
     })
   }, [])

@@ -1,9 +1,54 @@
 {
  "elecciones": [
   {
+   "id": "04201505",
+   "nombre": "Municipales mayo 2015",
+   "fecha": "2015-05"
+  },
+  {
+   "id": "02201512",
+   "nombre": "Generales diciembre 2015",
+   "fecha": "2015-12"
+  },
+  {
+   "id": "02201606",
+   "nombre": "Generales junio 2016",
+   "fecha": "2016-06"
+  },
+  {
+   "id": "02201904",
+   "nombre": "Generales abril 2019",
+   "fecha": "2019-04"
+  },
+  {
+   "id": "07201905",
+   "nombre": "Europeas mayo 2019",
+   "fecha": "2019-05"
+  },
+  {
+   "id": "04201905",
+   "nombre": "Municipales mayo 2019",
+   "fecha": "2019-05"
+  },
+  {
+   "id": "02201911",
+   "nombre": "Generales noviembre 2019",
+   "fecha": "2019-11"
+  },
+  {
+   "id": "04202305",
+   "nombre": "Municipales mayo 2023",
+   "fecha": "2023-05"
+  },
+  {
    "id": "02202307",
    "nombre": "Generales julio 2023",
    "fecha": "2023-07"
+  },
+  {
+   "id": "07202406",
+   "nombre": "Europeas junio 2024",
+   "fecha": "2024-06"
   }
  ]
 }
