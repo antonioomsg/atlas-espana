@@ -59,7 +59,9 @@ def build(eid: str) -> None:
 
     # El censo de escrutinio del CERA no debe entrar en la participación residente.
     res_m, res_v = g_base.filter(~es_cera), v.filter(~es_cera)
-    ccaa_map = mesas.select("prov", "ccaa").unique().filter(pl.col("ccaa") != "99")
+    # Interior numera las CCAA con su propio código (Madrid = 12); el INE, con otro (Madrid = 13).
+    # La provincia usa el código INE en ambas fuentes, así que la CCAA se asigna por provincia.
+    ccaa_map = (pl.read_parquet(SILVER / "dim_seccion_censal.parquet").select(pl.col("CPRO").alias("prov"), pl.col("CCA").alias("ccaa")).unique())
     levels = {
         "seccion": level("cusec", res_m, res_v),
         "municipio": level("cumun", res_m, res_v),

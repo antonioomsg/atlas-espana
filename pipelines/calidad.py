@@ -75,7 +75,14 @@ def main() -> int:
         check(all((a or 0) <= (b or 0) for a, b in zip(res["votantes"], res["censo"])), f"[{eid}] votantes ≤ censo en todas las secciones", critico=False)
         esc = {p["siglas"]: p["escanos"] for p in meta["partidos"] if p["escanos"]}
         check(sum(esc.values()) == sum(ESCANOS_2023.values()), f"[{eid}] total de escaños = 350")
+        ec = load(f"elecciones/{eid}/ccaa.json")
+        check(set(ec["ids"]) <= set(geo["ccaa"]), f"[{eid}] códigos de CCAA en codificación INE")
         if eid == "02202307":
+            # Ganador por CCAA (INE): Madrid (13) PP, Cataluña (09) PSOE/PSC
+            pid = {p["id"]: p["siglas"] for p in meta["partidos"]}
+            def gana(cc):
+                i = ec["ids"].index(cc); return max((k for k in pid if k != "OTROS"), key=lambda k: ec["cols"].get(k, [0]*99)[i] or 0)
+            check(pid[gana("13")] == "PP" and pid[gana("09")] == "PSOE", f"[{eid}] ganador en Madrid = PP y en Cataluña = PSOE")
             perfil = sorted(esc.values(), reverse=True)
             check(perfil == sorted(OFICIAL_2023.values(), reverse=True), f"[{eid}] D'Hondt reproduce el reparto oficial 137/121/33/31/7/7/6/5/1/1/1: {esc}")
             check(esc == OFICIAL_2023, f"[{eid}] siglas idénticas a la proclamación", critico=False)
