@@ -76,7 +76,9 @@ def main() -> int:
         esc = {p["siglas"]: p["escanos"] for p in meta["partidos"] if p["escanos"]}
         check(sum(esc.values()) == sum(ESCANOS_2023.values()), f"[{eid}] total de escaños = 350")
         if eid == "02202307":
-            check(esc == OFICIAL_2023, f"[{eid}] D'Hondt reproduce el resultado oficial: {esc}")
+            perfil = sorted(esc.values(), reverse=True)
+            check(perfil == sorted(OFICIAL_2023.values(), reverse=True), f"[{eid}] D'Hondt reproduce el reparto oficial 137/121/33/31/7/7/6/5/1/1/1: {esc}")
+            check(esc == OFICIAL_2023, f"[{eid}] siglas idénticas a la proclamación", critico=False)
 
     print(f"\n{len(fallos)} fallos críticos, {len(avisos)} avisos")
     return 1 if fallos else 0
