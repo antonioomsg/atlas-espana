@@ -76,6 +76,10 @@ def build(zip_path: Path) -> dict[str, Path]:
         cand = parse_fixed(read_member(zf, "03"), SPEC_03)
         mesas = cusec(parse_fixed(read_member(zf, "09"), SPEC_09))
         votos = cusec(parse_fixed(read_member(zf, "10"), SPEC_10))
+    # Las filas con provincia «99» son subtotales del CERA por CCAA y para toda España:
+    # repiten votos ya presentes en las filas provinciales (municipio 999). Se descartan.
+    mesas = mesas.filter(pl.col("prov") != "99")
+    votos = votos.filter(pl.col("prov") != "99")
     out = {}
     for name, df in (("candidaturas", cand), ("mesas", mesas), ("votos_mesa", votos)):
         p = SILVER / f"interior_{eid}_{name}.parquet"

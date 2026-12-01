@@ -1,0 +1,196 @@
+{
+ "id": "02202307",
+ "partidos": [
+  {
+   "id": "000005",
+   "siglas": "PP",
+   "nombre": "PARTIDO POPULAR",
+   "votos": 8161117,
+   "escanos": 137
+  },
+  {
+   "id": "000002",
+   "siglas": "PSOE",
+   "nombre": "PARTIDO SOCIALISTA OBRERO ESPAÑOL",
+   "votos": 7821777,
+   "escanos": 121
+  },
+  {
+   "id": "000006",
+   "siglas": "VOX",
+   "nombre": "VOX",
+   "votos": 3057068,
+   "escanos": 33
+  },
+  {
+   "id": "000010",
+   "siglas": "SUMAR",
+   "nombre": "SUMAR",
+   "votos": 3044983,
+   "escanos": 31
+  },
+  {
+   "id": "000050",
+   "siglas": "ERC",
+   "nombre": "ESQUERRA REPUBLICANA DE CATALUNYA",
+   "votos": 466020,
+   "escanos": 7
+  },
+  {
+   "id": "000057",
+   "siglas": "JxCAT - JUNTS",
+   "nombre": "JUNTS PER CATALUNYA - JUNTS",
+   "votos": 395429,
+   "escanos": 7
+  },
+  {
+   "id": "000071",
+   "siglas": "EH Bildu",
+   "nombre": "EUSKAL HERRIA BILDU",
+   "votos": 335129,
+   "escanos": 6
+  },
+  {
+   "id": "000075",
+   "siglas": "EAJ-PNV",
+   "nombre": "EUZKO ALDERDI JELTZALEA-PARTIDO NACIONALISTA VASCO",
+   "votos": 277289,
+   "escanos": 5
+  },
+  {
+   "id": "000007",
+   "siglas": "PACMA",
+   "nombre": "PARTIDO ANIMALISTA CON EL MEDIO AMBIENTE",
+   "votos": 169240,
+   "escanos": 0
+  },
+  {
+   "id": "000065",
+   "siglas": "B.N.G.",
+   "nombre": "BLOQUE NACIONALISTA GALEGO",
+   "votos": 153995,
+   "escanos": 1
+  },
+  {
+   "id": "000031",
+   "siglas": "CCa",
+   "nombre": "COALICIÓN CANARIA",
+   "votos": 116363,
+   "escanos": 1
+  },
+  {
+   "id": "000053",
+   "siglas": "CUP-PR",
+   "nombre": "CANDIDATURA D'UNITAT POPULAR-PER LA RUPTURA",
+   "votos": 99644,
+   "escanos": 0
+  },
+  {
+   "id": "000074",
+   "siglas": "U.P.N.",
+   "nombre": "UNION DEL PUEBLO NAVARRO",
+   "votos": 52188,
+   "escanos": 1
+  },
+  {
+   "id": "000001",
+   "siglas": "FO",
+   "nombre": "FRENTE OBRERO",
+   "votos": 46053,
+   "escanos": 0
+  },
+  {
+   "id": "000032",
+   "siglas": "NC-bc",
+   "nombre": "NUEVA CANARIAS - BLOQUE CANARISTA",
+   "votos": 45595,
+   "escanos": 0
+  },
+  {
+   "id": "000055",
+   "siglas": "PDeCAT-E-CiU",
+   "nombre": "PARTIT DEMÒCRATA EUROPEU CATALÀ-ESPAI CIU",
+   "votos": 32016,
+   "escanos": 0
+  },
+  {
+   "id": "000009",
+   "siglas": "RECORTES CERO",
+   "nombre": "RECORTES CERO",
+   "votos": 23421,
+   "escanos": 0
+  },
+  {
+   "id": "000003",
+   "siglas": "PUM+J",
+   "nombre": "POR UN MUNDO MÁS JUSTO",
+   "votos": 23289,
+   "escanos": 0
+  },
+  {
+   "id": "000039",
+   "siglas": "U.P.L.",
+   "nombre": "UNIÓN DEL PUEBLO LEONÉS",
+   "votos": 23201,
+   "escanos": 0
+  },
+  {
+   "id": "000023",
+   "siglas": "EXISTE",
+   "nombre": "TERUEL EXISTE - COALICIÓN EXISTE",
+   "votos": 20440,
+   "escanos": 0
+  },
+  {
+   "id": "000015",
+   "siglas": "PCTE",
+   "nombre": "PARTIDO COMUNISTA DE LOS TRABAJADORES DE ESPAÑA",
+   "votos": 18218,
+   "escanos": 0
+  },
+  {
+   "id": "000073",
+   "siglas": "GBAI",
+   "nombre": "GEROA BAI",
+   "votos": 9938,
+   "escanos": 0
+  },
+  {
+   "id": "000043",
+   "siglas": "SY",
+   "nombre": "SORIA ¡YA!",
+   "votos": 9697,
+   "escanos": 0
+  },
+  {
+   "id": "000012",
+   "siglas": "ADELANTE ANDALUCÍA",
+   "nombre": "ADELANTE ANDALUCÍA",
+   "votos": 9191,
+   "escanos": 0
+  },
+  {
+   "id": "OTROS",
+   "siglas": "Otros",
+   "nombre": "Resto de candidaturas",
+   "votos": 76288,
+   "escanos": 0
+  }
+ ],
+ "totales_con_cera": {
+  "censo": 37469458,
+  "votantes": 24952653,
+  "validos": 24688271,
+  "blancos": 200682,
+  "nulos": 264382,
+  "mesas": 60366
+ },
+ "totales_residentes": {
+  "censo": 35141198,
+  "votantes": 24744222,
+  "validos": 24483438,
+  "blancos": 199103,
+  "nulos": 260784,
+  "mesas": 60314
+ }
+}

@@ -1,1 +1,9 @@
-{"elecciones":[]}
+{
+ "elecciones": [
+  {
+   "id": "02202307",
+   "nombre": "Generales julio 2023",
+   "fecha": "2023-07"
+  }
+ ]
+}

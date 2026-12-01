@@ -31,3 +31,24 @@ def test_parse_votos():
     df = parse_fixed([_line(SPEC_10, vals)], SPEC_10)
     assert df["cod_cand"][0] == "000123"
     assert df["votos"].dtype == pl.Int64 and df["votos"][0] == 57
+
+
+def test_subtotales_cera_descartados(tmp_path, monkeypatch):
+    import zipfile
+    import pipelines.interior as it
+    base = dict(tipo="02", anio="2023", mes="07", vuelta="1", dist="09", secc="0000", mesa="U",
+                censo_ine=0, censo_escrutinio=100, censo_cere=0, votantes_cere=0, votantes_av1=0,
+                votantes_av2=0, blancos=1, nulos=1, votos_candidaturas=10)
+    l09 = [_line(SPEC_09, {**base, "ccaa": "01", "prov": "04", "mun": "999"}),
+           _line(SPEC_09, {**base, "ccaa": "01", "prov": "99", "mun": "999"})]
+    vb = dict(tipo="02", anio="2023", mes="07", vuelta="1", dist="09", secc="0000", mesa="U", cod_cand="000001", votos=10)
+    l10 = [_line(SPEC_10, {**vb, "ccaa": "01", "prov": "04", "mun": "999"}), _line(SPEC_10, {**vb, "ccaa": "01", "prov": "99", "mun": "999"})]
+    z = tmp_path / "02202307_MESA.zip"
+    with zipfile.ZipFile(z, "w") as zf:
+        zf.writestr("03022307.DAT", "02202307000001X".ljust(232))
+        zf.writestr("09022307.DAT", "\n".join(l09))
+        zf.writestr("10022307.DAT", "\n".join(l10))
+    monkeypatch.setattr(it, "SILVER", tmp_path)
+    out = it.build(z)
+    assert pl.read_parquet(out["mesas"]).height == 1
+    assert pl.read_parquet(out["votos_mesa"])["votos"].sum() == 10
