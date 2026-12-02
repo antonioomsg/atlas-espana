@@ -1,0 +1,117 @@
+{
+ "elecciones": [
+  {
+   "id": "02202307",
+   "nombre": "Generales julio 2023",
+   "tipo": "nivel",
+   "secciones": 34366,
+   "cobertura_pct": 99.7
+  },
+  {
+   "id": "07202406",
+   "nombre": "Europeas junio 2024",
+   "tipo": "nivel",
+   "secciones": 33783,
+   "cobertura_pct": 99.5
+  },
+  {
+   "id": "04202305",
+   "nombre": "Municipales mayo 2023",
+   "tipo": "nivel",
+   "secciones": 33502,
+   "cobertura_pct": 99.7
+  },
+  {
+   "id": "02201911",
+   "nombre": "Generales noviembre 2019",
+   "tipo": "nivel",
+   "secciones": 33958,
+   "cobertura_pct": 99.2
+  },
+  {
+   "id": "07201905",
+   "nombre": "Europeas mayo 2019",
+   "tipo": "nivel",
+   "secciones": 34082,
+   "cobertura_pct": 99.2
+  },
+  {
+   "id": "02201904",
+   "nombre": "Generales abril 2019",
+   "tipo": "nivel",
+   "secciones": 34077,
+   "cobertura_pct": 99.2
+  },
+  {
+   "id": "02201911-02202307",
+   "nombre": "Cambio Generales noviembre 2019 → Generales julio 2023",
+   "tipo": "cambio",
+   "secciones": 33866,
+   "cobertura_pct": 98.3
+  }
+ ],
+ "rasgos": {
+  "pct_cuenta_propia": {
+   "label": "Autónomos y empleadores",
+   "grupo": "Trabajo"
+  },
+  "pct_ocup_alta": {
+   "label": "Directivos, profesionales y técnicos",
+   "grupo": "Trabajo"
+  },
+  "pct_ocup_elemental": {
+   "label": "Ocupaciones elementales",
+   "grupo": "Trabajo"
+  },
+  "pct_agricultura": {
+   "label": "Ocupados en agricultura",
+   "grupo": "Trabajo"
+  },
+  "pct_industria": {
+   "label": "Ocupados en industria",
+   "grupo": "Trabajo"
+  },
+  "pct_construccion": {
+   "label": "Ocupados en construcción",
+   "grupo": "Trabajo"
+  },
+  "tasa_paro": {
+   "label": "Tasa de paro",
+   "grupo": "Trabajo"
+  },
+  "pct_pensionistas": {
+   "label": "Pensionistas",
+   "grupo": "Trabajo"
+  },
+  "pct_est_superior": {
+   "label": "Estudios superiores",
+   "grupo": "Educación y renta"
+  },
+  "renta_uc_media": {
+   "label": "Renta por unidad de consumo (log)",
+   "grupo": "Educación y renta"
+  },
+  "edad_media": {
+   "label": "Edad media",
+   "grupo": "Demografía"
+  },
+  "pct_espanola": {
+   "label": "Población de nacionalidad española",
+   "grupo": "Demografía"
+  },
+  "densidad": {
+   "label": "Densidad de población (log)",
+   "grupo": "Demografía"
+  }
+ },
+ "trabajo": [
+  "pct_cuenta_propia",
+  "pct_ocup_alta",
+  "pct_ocup_elemental",
+  "pct_agricultura",
+  "pct_industria",
+  "pct_construccion",
+  "tasa_paro",
+  "pct_pensionistas"
+ ]
+}

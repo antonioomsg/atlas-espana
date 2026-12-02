@@ -26,3 +26,14 @@ Interior no publica investiduras. La alcaldía se atribuye **solo** cuando una c
 ## Estadística
 Pearson (ponderado o no) con IC de Fisher, Spearman, MCO y MCP multivariante con errores típicos e IC del 95 %, deciles ponderados, matriz de correlaciones e I de Moran (k = 8 vecinos). Comparación dentro de cada provincia para separar el efecto territorial.
 Jerarquía de evidencia que muestra la web: correlación < asociación condicionada < estimación causal bajo supuestos < anomalía estadística < evidencia documental < prueba acreditada. **Ninguna página de ATLAS presenta una anomalía como prueba de irregularidad.**
+
+## Perfil social del voto (análisis ecológico por sección)
+
+`pipelines/perfil_voto.py` cruza el voto por sección censal (Interior) con la composición laboral (Censo 2021) y la renta y demografía (ADRH 2022). Ofrece dos lecturas, con la misma metodología para todos los partidos con al menos un 5 % del voto nacional:
+
+1. **Comparación directa:** diferencia de voto entre el quintil superior y el inferior de cada rasgo, ponderada por votos válidos.
+2. **Regresión multivariable:** mínimos cuadrados ponderados con rasgos estandarizados, efectos fijos de provincia y errores agrupados por provincia. Hay dos versiones: solo con los rasgos laborales y completa (con renta, estudios, edad, nacionalidad y densidad).
+
+Incluye además el cambio de voto entre las generales de 2019 y 2023 en las mismas secciones.
+
+**Límite:** describe barrios, no personas (falacia ecológica). Las elecciones de 2019 se cruzan con rasgos de 2021-2022.

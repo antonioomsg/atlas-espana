@@ -2,7 +2,7 @@
 import { chromium } from 'playwright'
 const base = process.argv[2] ?? 'http://localhost:4173/atlas-espana/'
 const out = process.argv[3] ?? '.'
-const rutas = ['subvenciones', 'contratacion', 'empleo', 'politica', 'gasto', 'prestaciones', 'econometria', 'anomalias', 'resumen', 'electoral', 'socio', 'laboral', 'correlaciones', 'comparador', 'historico', 'simulador', 'metodologia']
+const rutas = ['perfil', 'subvenciones', 'contratacion', 'empleo', 'politica', 'gasto', 'prestaciones', 'econometria', 'anomalias', 'resumen', 'electoral', 'socio', 'laboral', 'correlaciones', 'comparador', 'historico', 'simulador', 'metodologia']
 const browser = await chromium.launch({ channel: 'chromium', args: ['--enable-unsafe-swiftshader', '--use-angle=swiftshader', '--ignore-gpu-blocklist'] })
 const page = await browser.newPage({ viewport: { width: 1440, height: 900 } })
 const errores = []
