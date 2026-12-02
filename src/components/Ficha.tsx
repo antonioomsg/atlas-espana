@@ -4,6 +4,7 @@ import { fmt, SOCIO_VARS } from '../lib/vars'
 import { colorPartido } from '../lib/colores'
 import { useAtlas } from '../estado'
 import { Chart } from './Chart'
+import { FichaMunicipal } from './FichaMunicipal'
 
 export function padres(nivel: Nivel, id: string, prov2ccaa: (p: string) => string): [Nivel, string][] {
   const out: [Nivel, string][] = [[nivel, id]]
@@ -68,6 +69,7 @@ export function Ficha({ sel, onClose }: { sel: { nivel: Nivel; id: string; nombr
             <div className="text-[10px] text-zinc-500">% sobre votos válidos. Entre paréntesis, diferencia en puntos con España.</div>
           </div>
         )}
+        {sel.nivel === 'municipio' && <FichaMunicipal id={sel.id} />}
         <table className="tabla w-full">
           <thead><tr><th>Indicador</th>{filas.map((f) => <th key={f.nivel} className="!text-right">{ETQ[f.nivel]}</th>)}</tr></thead>
           <tbody>
