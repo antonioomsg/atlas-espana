@@ -80,10 +80,40 @@ export function elecVars(meta: EleccionMeta, anterior?: { id: string; nombre: st
 export interface Serie { ids: string[]; values: (number | null)[]; pesos: (number | null)[] }
 
 /** Devuelve la serie de una variable para un nivel, alineada con `ids`. */
+export const HACIENDA = 'Ministerio de Hacienda · CONPREL, liquidación consolidada del ayuntamiento (obligaciones/derechos reconocidos)'
+export const GASTO_VARS: [string, string, string][] = [
+  ['g_total_pc', 'Gasto total ejecutado', 'Gasto'], ['g_personal_pc', 'Gastos de personal (cap. 1)', 'Gasto'], ['g_inversiones_pc', 'Inversiones reales (cap. 6)', 'Gasto'],
+  ['g_transf_corrientes_pc', 'Transferencias corrientes concedidas (cap. 4)', 'Gasto'], ['i_tributarios_pc', 'Ingresos tributarios propios (cap. 1-3)', 'Ingresos propios'],
+  ['i_transferencias_pc', 'Transferencias recibidas (cap. 4+7)', 'Transferencias recibidas'], ['i_tc_estado_pc', 'Del Estado, corrientes (art. 42, sobre todo por fórmula)', 'Transferencias recibidas'],
+  ['i_tk_estado_pc', 'Del Estado, de capital (art. 72)', 'Transferencias recibidas'], ['i_tc_ccaa_pc', 'De la CCAA, corrientes (art. 45)', 'Transferencias recibidas'],
+  ['i_tk_ccaa_pc', 'De la CCAA, de capital (art. 75)', 'Transferencias recibidas'], ['i_tc_eell_pc', 'De diputaciones y otras EELL, corrientes (art. 46)', 'Transferencias recibidas'],
+  ['i_tk_eell_pc', 'De diputaciones y otras EELL, de capital (art. 76)', 'Transferencias recibidas'], ['i_tk_exterior_pc', 'Del exterior (UE), de capital (art. 79)', 'Transferencias recibidas'],
+]
+export function gastoVars(anio: string): Variable[] {
+  return [
+    ...GASTO_VARS.map(([k, l, g]) => ({ key: `g:${anio}:${k}`, label: `${l} · ${anio}`, grupo: g, unidad: '€/hab', fuente: HACIENDA, denominador: 'Población oficial del padrón usada por Hacienda', digits: 0 })),
+    { key: `g:${anio}:dependencia`, label: `Dependencia de transferencias · ${anio}`, grupo: 'Ingresos propios', unidad: '% ingresos no financieros', fuente: HACIENDA, denominador: 'Tributos + transferencias + ingresos patrimoniales' },
+  ]
+}
+export function sepeVars(anio: string): Variable[] {
+  const f = 'SEPE · Paro registrado por municipio (media anual de los 12 meses; «<5» suprimido)'
+  return [
+    { key: `sepe:${anio}:paro_x1000`, label: `Paro registrado por 1.000 habitantes · ${anio}`, grupo: 'Paro registrado (SEPE)', unidad: '‰ hab.', fuente: f, denominador: 'Población total del padrón (Hacienda). No es una tasa de paro EPA' },
+    { key: `sepe:${anio}:paro_total`, label: `Paro registrado (personas) · ${anio}`, grupo: 'Paro registrado (SEPE)', unidad: 'personas', fuente: f, digits: 0 },
+  ]
+}
+
 export const PLENOS = ['04201505', '04201905', '04202305']
 export const FAMILIAS_PLENO = ['PP', 'PSOE', 'JUNTS', 'CiU', 'CM', 'ERC', 'EH Bildu', 'EAJ-PNV', 'BNG', 'Cs', 'CCa', 'Otra candidatura', 'Sin mayoría absoluta']
 
 export async function serie(key: string, nivel: Nivel, eid: string | null): Promise<Serie> {
+  if (key.startsWith('g:') || key.startsWith('sepe:')) {
+    // Gasto municipal (Hacienda/CONPREL) y paro registrado (SEPE): solo nivel municipio, por año.
+    const [fuente, anio, col] = key.split(':')
+    if (nivel !== 'municipio') return { ids: [], values: [], pesos: [] }
+    const d = await getJSON<{ ids: string[]; cols: Record<string, (number | null)[]> }>(`${fuente === 'g' ? 'gasto' : 'sepe'}/municipio_${anio}.json`)
+    return { ids: d.ids, values: d.cols[col] ?? [], pesos: (d.cols.poblacion as (number | null)[]) ?? d.ids.map(() => 1) }
+  }
   if (key.startsWith('pol:')) {
     // Partido con mayoría absoluta de concejales (estimación del gobierno municipal). Solo nivel municipio.
     const e = key.slice(4)

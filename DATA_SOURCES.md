@@ -24,3 +24,13 @@ Todas las fuentes son oficiales y públicas. Cada indicador de la web muestra su
 ## Fuentes en auditoría (fases 3-4)
 
 Seguridad Social, SEPE, Hacienda (CONPREL), BDNS, Plataforma de Contratación y Boletín Estadístico del Personal de las AAPP: ver `docs/auditoria_fuentes.md` cuando se incorporen.
+
+## Fases 3-4-6 (incorporadas)
+
+| Fuente | Contenido | Granularidad | Años | Acceso |
+|---|---|---|---|---|
+| Hacienda · CONPREL | Liquidaciones consolidadas de los ayuntamientos (tabla `tb_economica_cons`): capítulos de gasto e ingreso y transferencias recibidas por origen (arts. 42/45/46/49 y 72/75/76/79) | Municipio | 2014-2023 | Automático (ZIP Access, se lee con `mdbtools`) |
+| SEPE | Paro registrado mensual por municipio | Municipio | 2014-2024 | Automático (CSV de datos abiertos) |
+| BOE (tabla manual) | Gobierno de España por periodos | Nacional | 2011-hoy | `data/manual/gobierno_nacional.csv` |
+
+Auditadas y pendientes: afiliación por municipio (Seguridad Social; la licencia indica «todos los derechos reservados»), pensiones e IMV (solo por provincia), BDNS (solo desde 2022), PLACSP (sin código INE), BEPSAP (empleo público por CCAA y provincia) y alcaldes (no hay fuente nacional oficial; Cataluña sí la tiene).

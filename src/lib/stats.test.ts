@@ -32,3 +32,12 @@ describe("D'Hondt", () => {
   it('ejemplo clásico', () => expect(dhondt({ A: 340000, B: 280000, C: 160000, D: 60000, E: 15000 }, 7)).toEqual({ A: 3, B: 3, C: 1, D: 0, E: 0 }))
   it('barrera 3 %', () => expect(dhondt({ A: 1000, B: 1000, D: 30 }, 3, 1000).D).toBe(0))
 })
+
+describe('cuantiles', () => {
+  it('con muchos ceros separa el cero del resto', async () => {
+    const { cuantiles } = await import('./stats')
+    const v = [...Array(900).fill(0), ...Array.from({ length: 100 }, (_, i) => i + 1)]
+    const b = cuantiles(v, 7)
+    expect(b[0]).toBeGreaterThan(0); expect(b[0]).toBeLessThan(1e-6); expect(new Set(b).size).toBeGreaterThan(4)
+  })
+})

@@ -4,6 +4,9 @@ const FUENTES = [
   ['Ministerio del Interior · Infoelectoral', 'Resultados por mesa electoral (ficheros de ancho fijo 03, 09 y 10). Congreso de los Diputados.', 'https://infoelectoral.interior.gob.es/', 'Reutilización libre citando la fuente (Ley 37/2007)'],
   ['INE · Atlas de Distribución de Renta de los Hogares', 'Tablas 30824 (renta), 30832 (demografía) y 30825 (fuentes de ingreso). Sección censal, ingresos de 2022.', 'https://www.ine.es/dynt3/inebase/es/index.htm?padre=7132', 'Aviso legal del INE: reutilización citando la fuente'],
   ['INE · Censo de Población (operación 463)', 'Situación profesional, rama de actividad, ocupación, relación con la actividad y nivel de estudios por sección censal (2021-2024; la web usa 2023). Tablas provinciales y la nacional 70004.', 'https://www.ine.es/dyngs/INEbase/es/operacion.htm?c=Estadistica_C&cid=1254736177092&menu=ultiDatos&idp=1254735572981', 'Aviso legal del INE'],
+  ['Ministerio de Hacienda · CONPREL', 'Liquidaciones de presupuestos de los ayuntamientos 2014-2023 (tabla consolidada; obligaciones y derechos reconocidos), por capítulos y artículos de origen de las transferencias.', 'https://serviciostelematicosext.hacienda.gob.es/SGFAL/CONPREL', 'Información pública del Ministerio de Hacienda'],
+  ['SEPE · Paro registrado por municipio', 'Media anual de los datos mensuales, 2014-2024; «<5» suprimido.', 'https://sede.sepe.gob.es/es/portaltrabaja/resources/sede/datos_abiertos/', 'Datos abiertos del SEPE'],
+  ['Gobierno de España (tabla manual)', 'Presidente y partido por periodo, con referencias del BOE.', 'https://www.boe.es/', 'BOE'],
   ['INE · Cartografía de secciones censales', 'Seccionado a 01/01/2023, ETRS89 UTM 30N, generalizado a teselas vectoriales PMTiles.', 'https://www.ine.es/ss/Satellite?L=es_ES&c=Page&cid=1259952026632&p=1259952026632&pagename=ProductosYServicios%2FPYSLayout', 'Aviso legal del INE'],
 ]
 

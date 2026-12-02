@@ -190,7 +190,12 @@ export function moran(v: number[], vecinos: Int32Array, k: number): { I: number;
 export function cuantiles(v: (number | null)[], q = 7): number[] {
   const s = v.filter((x): x is number => x != null && Number.isFinite(x)).sort((a, b) => a - b)
   if (!s.length) return []
-  const out: number[] = []
-  for (let i = 1; i < q; i++) out.push(s[Math.min(s.length - 1, Math.floor((i / q) * s.length))])
+  const corte = (arr: number[], n: number) => Array.from({ length: n - 1 }, (_, i) => arr[Math.min(arr.length - 1, Math.floor(((i + 1) / n) * arr.length))])
+  const out = corte(s, q)
+  // Distribuciones con muchos ceros (p. ej. transferencias): primer tramo = 0 y el resto, cuantiles de los positivos.
+  if (new Set(out).size < 4) {
+    const pos = s.filter((x) => x > 0)
+    if (pos.length > 10) return [Number.EPSILON, ...corte(pos, q - 1)]
+  }
   return out
 }

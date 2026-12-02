@@ -67,6 +67,20 @@ def main() -> int:
     for k in ("tasa_paro", "pct_cuenta_propia", "pct_servicios", "pct_est_superior"):
         check(all(0 <= v <= 100 for v in cs["cols"][k] if v is not None), f"Censo: {k} en [0, 100]")
 
+    # Hacienda (CONPREL) y SEPE
+    ser = load("gasto/serie_nacional.json")
+    for r in ser:
+        check(35_000 < r["g_total"] < 80_000, f"CONPREL {r['anio']}: gasto total de ayuntamientos plausible ({r['g_total']:,.0f} M€)")
+        check(r["ayuntamientos"] > 6000, f"CONPREL {r['anio']}: {r['ayuntamientos']} ayuntamientos con liquidación", critico=False)
+    g23 = load("gasto/municipio_2023.json")
+    mad = g23["ids"].index("28079")
+    check(1000 < g23["cols"]["g_total_pc"][mad] < 3000, f"CONPREL 2023: Madrid gasto €/hab plausible ({g23['cols']['g_total_pc'][mad]})")
+    s23 = load("sepe/municipio_2023.json")
+    tot = sum(v for v in s23["cols"]["paro_total"] if v)
+    check(2.5e6 < tot < 3.1e6, f"SEPE 2023: paro registrado medio nacional plausible ({tot:,.0f})")
+    eco = load("econometria/resultados.json")
+    check(all(r["n"] > 1000 for r in eco["h1"]), "Econometría: todas las regresiones H1 con n > 1.000")
+
     cat = load("catalogo.json")
     for e in cat["elecciones"]:
         eid = e["id"]

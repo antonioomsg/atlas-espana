@@ -10,12 +10,16 @@ import { Historico } from './pages/Historico'
 import { Simulador } from './pages/Simulador'
 import { Metodologia } from './pages/Metodologia'
 import { Politica } from './pages/Politica'
+import { Gasto } from './pages/Gasto'
+import { Prestaciones } from './pages/Prestaciones'
+import { Econometria } from './pages/Econometria'
+import { Anomalias } from './pages/Anomalias'
 import { ErrorBoundary } from './components/ErrorBoundary'
 
 const RUTAS = [
   ['resumen', 'Resumen nacional', '◎'], ['electoral', 'Explorador electoral', '▦'], ['socio', 'Explorador socioeconómico', '◫'],
-  ['laboral', 'Mercado laboral', '⚒'], ['correlaciones', 'Correlaciones', '∿'], ['comparador', 'Comparador territorial', '⇄'],
-  ['historico', 'Histórico electoral', '⟲'], ['politica', 'Gobiernos municipales', '⚑'], ['simulador', 'Simulador de escaños', '◐'], ['metodologia', 'Metodología y fuentes', 'ⓘ'],
+  ['laboral', 'Mercado laboral', '⚒'], ['prestaciones', 'Prestaciones sociales', '♢'], ['gasto', 'Presupuestos y gasto', '€'], ['correlaciones', 'Correlaciones', '∿'], ['comparador', 'Comparador territorial', '⇄'],
+  ['historico', 'Histórico electoral', '⟲'], ['politica', 'Gobiernos municipales', '⚑'], ['econometria', 'Investigación econométrica', 'β'], ['anomalias', 'Anomalías presupuestarias', '⚠'], ['simulador', 'Simulador de escaños', '◐'], ['metodologia', 'Metodología y fuentes', 'ⓘ'],
 ] as const
 type Ruta = (typeof RUTAS)[number][0]
 
@@ -73,6 +77,10 @@ export default function App() {
               {ruta === 'comparador' && <Comparador />}
               {ruta === 'historico' && <Historico />}
               {ruta === 'politica' && <Politica />}
+              {ruta === 'gasto' && <Gasto />}
+              {ruta === 'prestaciones' && <Prestaciones />}
+              {ruta === 'econometria' && <Econometria />}
+              {ruta === 'anomalias' && <Anomalias />}
               {ruta === 'simulador' && <Simulador />}
               {ruta === 'metodologia' && <Metodologia />}
             </ErrorBoundary>
