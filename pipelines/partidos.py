@@ -24,6 +24,7 @@ REGLAS: list[tuple[str, str]] = [
     (r"^UPN$|^U\.P\.N\.$", "UPN"),
     (r"^CCA$|^CC$|^CCA-|^CC-", "CCa"),
     (r"^PACMA$", "PACMA"),
+    (r"^PRC$", "PRC"),
 ]
 
 

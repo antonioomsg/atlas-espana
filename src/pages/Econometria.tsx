@@ -6,7 +6,7 @@ import { fmt } from '../lib/vars'
 interface Coef { b: number; se: number; p: number; ic: [number, number]; p_holm?: number }
 interface Res { y: string; n: number; municipios: number; nota: string; coef: Record<string, Coef>; media_y: number; hipotesis?: string; pretendencia_ok?: boolean }
 interface Resultados {
-  variables: Record<string, string>; h1: Res[]; h2: Res[]; h3: Res[]
+  variables: Record<string, string>; h1: Res[]; h1c: Res[]; h2: Res[]; h3: Res[]
   h1b: { descripcion: string; grupos: Record<string, number>; series: Record<string, Res> }
   anomalias_resumen: { total: number; observaciones_analizadas: number; por_alineamiento: { alineado: number; no_alineado: number; base_alineado_pct: number } }
 }
@@ -14,6 +14,7 @@ interface Resultados {
 const ETQ: Record<string, string> = {
   alineado: 'Alineado con el Gobierno de España', alineado_gob_pp: 'Alineado · Gobierno PP (2015-2017)', alineado_gob_psoe: 'Alineado · Gobierno PSOE (2018-2023)',
   electoral: 'Año de elecciones municipales', preelectoral: 'Año previo a las elecciones', placebo: 'Placebo (2017 y 2021)', cambia_post: 'Tras cambiar de partido mayoritario',
+  alineado_ccaa_f: 'Alineado con el gobierno de la CCAA', alineado_estado_f: 'Alineado con el Gobierno de España', al_ccaa_pp: 'Alineado · CCAA gobernada por PP', al_ccaa_psoe: 'Alineado · CCAA gobernada por PSOE', al_ccaa_otros: 'Alineado · CCAA gobernada por otros (CC, PRC, PNV)',
   paro_x1000: 'Paro registrado ‰', log_pob: 'log(población)', t: 'Tendencia', t2: 'Tendencia²',
 }
 
@@ -54,6 +55,13 @@ export function Econometria() {
   const evPost = Object.entries(ev.coef).filter(([k]) => /psoe_x_20(1[89]|2\d)/.test(k))
   const evSig = evPost.filter(([, c]) => (c.p_holm ?? c.p) < 0.05).length
   const an = r.anomalias_resumen
+  const cK = r.h1c.find((x) => x.hipotesis === 'H1c' && x.y === 'i_tk_ccaa_pc')!
+  const cC = r.h1c.find((x) => x.hipotesis === 'H1c' && x.y === 'i_tc_ccaa_pc')!
+  const cKs = r.h1c.find((x) => x.hipotesis === 'H1c-simetría' && x.y === 'i_tk_ccaa_pc')!
+  const cCs = r.h1c.find((x) => x.hipotesis === 'H1c-simetría' && x.y === 'i_tc_ccaa_pc')!
+  const jE = r.h1c.find((x) => x.hipotesis === 'H1-conjunto' && x.y === 'i_tk_estado_pc')!
+  const jC = r.h1c.find((x) => x.hipotesis === 'H1-conjunto' && x.y === 'i_tk_ccaa_pc')!
+  const pv = (c: Coef) => (c.p < 0.001 ? 'p < 0,001' : `p = ${fmt(c.p, 3)}`)
   const pctAl = (100 * an.por_alineamiento.alineado) / Math.max(1, an.total)
   return (
     <div className="space-y-3 p-3">
@@ -66,7 +74,9 @@ export function Econometria() {
             <b> Robustez:</b> sin 2018 ni los años electorales, la prima es de {fmt(tkSen.coef.alineado.b, 2)} €/hab (p = {fmt(tkSen.coef.alineado.p, 3)}){tkSen.coef.alineado.p >= 0.05 ? ', así que no es robusta' : ''}.</li>
           <li><b>Estudio de eventos del cambio de Gobierno de 2018 (H1b, el diseño más próximo a lo causal).</b> {r.h1b.grupos.PSOE} municipios con mayoría PSOE estable frente a {r.h1b.grupos.PP} con mayoría PP estable. Tras 2018, {evSig} de {evPost.length} coeficientes anuales de transferencias de capital del Estado son significativos tras la corrección de Holm.
             Tendencias previas {ev.pretendencia_ok ? 'compatibles con tendencias paralelas' : 'NO paralelas: el diseño no es fiable'}. {evSig === 0 ? 'No se detecta un efecto causal del cambio de Gobierno sobre las transferencias de capital a los municipios afines.' : 'Se detectan efectos en algunos años: revisar la tabla.'}</li>
-          <li><b>Confusión con el nivel autonómico.</b> El alineamiento con el Estado también se asocia con las transferencias de las CCAA, que no dependen del Gobierno central. Eso indica que el alineamiento autonómico (aún no medido) confunde parte de la asociación. Hace falta la tabla de gobiernos autonómicos (fase 5) para separarlos.</li>
+          <li><b>Alineamiento con la comunidad autónoma (H1c), el hallazgo más claro.</b> Los ayuntamientos gobernados por el mismo partido que su CCAA reciben de ella {fmt(cK.coef.alineado_ccaa_f.b, 1)} €/hab más en transferencias de capital ({pv(cK.coef.alineado_ccaa_f)}; media {fmt(cK.media_y, 1)} €/hab) y {fmt(cC.coef.alineado_ccaa_f.b, 1)} €/hab más en corrientes ({pv(cC.coef.alineado_ccaa_f)}; media {fmt(cC.media_y, 1)} €/hab).
+            <b> Por partido que gobierna la CCAA:</b> capital, PP {fmt(cKs.coef.al_ccaa_pp.b, 1)} ({pv(cKs.coef.al_ccaa_pp)}) y PSOE {fmt(cKs.coef.al_ccaa_psoe.b, 1)} ({pv(cKs.coef.al_ccaa_psoe)}); corrientes, PP {fmt(cCs.coef.al_ccaa_pp.b, 1)} ({pv(cCs.coef.al_ccaa_pp)}) y PSOE {fmt(cCs.coef.al_ccaa_psoe.b, 1)} ({pv(cCs.coef.al_ccaa_psoe)}).
+            <b> Modelo conjunto:</b> con los dos alineamientos a la vez, la prima del Estado queda en {fmt(jE.coef.alineado_estado_f.b, 2)} €/hab ({pv(jE.coef.alineado_estado_f)}) y la autonómica en {fmt(jC.coef.alineado_ccaa_f.b, 1)} €/hab ({pv(jC.coef.alineado_ccaa_f)}). Es una asociación condicionada (efectos fijos de municipio y año): se identifica por los municipios y las CCAA que cambian de partido entre legislaturas, y es compatible con el favoritismo, pero no lo prueba. Tabla de gobiernos autonómicos elaborada a mano (pendiente de verificar fila a fila); Cataluña, Navarra 2016-2018 y Melilla 2020-2022 están excluidas.</li>
           <li><b>Ciclo electoral (H2).</b> Ver la tabla: si el placebo (años sin elecciones) también sale significativo, el «ciclo» no está identificado. Coincide además con políticas comunes a todos los municipios (uso de remanentes desde 2018, fondos europeos desde 2021).</li>
           <li><b>Señales de revisión.</b> {an.total} casos de transferencias de capital por encima de 3 desviaciones típicas de lo esperado, en {fmt(an.observaciones_analizadas, 0)} combinaciones de municipio, año e indicador. El {fmt(pctAl, 1)} % corresponde a municipios alineados con el Gobierno de España, frente a un {fmt(an.por_alineamiento.base_alineado_pct, 1)} % en la base. Son señales para investigar, no pruebas.</li>
         </ol>
@@ -89,6 +99,8 @@ export function Econometria() {
       </div>
       <h2 className="pt-2 font-semibold">H1 · Alineamiento con el Gobierno de España</h2>
       <div className="grid gap-3 xl:grid-cols-2">{r.h1.map((x, i) => <TablaRes key={i} r={x} vars={r.variables} />)}</div>
+      <h2 className="pt-2 font-semibold">H1c · Alineamiento con la comunidad autónoma y modelo conjunto</h2>
+      <div className="grid gap-3 xl:grid-cols-2">{r.h1c.map((x, i) => <TablaRes key={i} r={x} vars={{ ...r.variables, i_tc_ccaa_pc: 'Transferencias corrientes de la CCAA (art. 45), €/hab' }} />)}</div>
       <h2 className="pt-2 font-semibold">H2 · Ciclo electoral del gasto (con placebo)</h2>
       <div className="grid gap-3 xl:grid-cols-2">{r.h2.map((x, i) => <TablaRes key={i} r={x} vars={{ ...r.variables, g_inversiones_pc: 'Inversiones reales (cap. 6), €/hab' }} />)}</div>
       <h2 className="pt-2 font-semibold">H3 · Alternancia política (municipios que cambian de partido mayoritario en 2019)</h2>

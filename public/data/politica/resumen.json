@@ -39,7 +39,7 @@
      "len": 28
     },
     {
-     "primera": "P.R.C.",
+     "primera": "PRC",
      "len": 21
     },
     {
@@ -91,7 +91,7 @@
      "len": 45
     },
     {
-     "primera": "P.R.C.",
+     "primera": "PRC",
      "len": 29
     },
     {
@@ -147,7 +147,7 @@
      "len": 25
     },
     {
-     "primera": "P.R.C.",
+     "primera": "PRC",
      "len": 24
     },
     {
@@ -193,13 +193,13 @@
      "len": 78
     },
     {
-     "antes": "PSOE",
-     "despues": "Cs",
+     "antes": "IULV-CA",
+     "despues": "ADELANTE",
      "len": 10
     },
     {
-     "antes": "IULV-CA",
-     "despues": "ADELANTE",
+     "antes": "PSOE",
+     "despues": "Cs",
      "len": 10
     },
     {
@@ -218,18 +218,18 @@
      "len": 7
     },
     {
-     "antes": "COMPROMÍS",
-     "despues": "COMPROMÍS M",
-     "len": 7
-    },
-    {
      "antes": "PP",
      "despues": "Cs",
      "len": 7
     },
     {
      "antes": "COMPROMÍS",
-     "despues": "COMPROMIS MUNICIPAL",
+     "despues": "COMPROMÍS M",
+     "len": 7
+    },
+    {
+     "antes": "CIU",
+     "despues": "JUNTS",
      "len": 6
     },
     {
@@ -238,8 +238,8 @@
      "len": 6
     },
     {
-     "antes": "CIU",
-     "despues": "JUNTS",
+     "antes": "COMPROMÍS",
+     "despues": "COMPROMIS MUNICIPAL",
      "len": 6
     },
     {
@@ -292,12 +292,12 @@
      "len": 12
     },
     {
-     "antes": "COMPROMIS MUNICIPAL",
+     "antes": "COMPROMÍS M",
      "despues": "ACORD PER GUANYAR",
      "len": 8
     },
     {
-     "antes": "COMPROMÍS M",
+     "antes": "COMPROMIS MUNICIPAL",
      "despues": "ACORD PER GUANYAR",
      "len": 8
     },
@@ -317,23 +317,23 @@
      "len": 5
     },
     {
-     "antes": "IU ANDALUCÍ",
-     "despues": "CON ANDALUCÍA",
-     "len": 5
-    },
-    {
      "antes": "ERC",
      "despues": "CM",
      "len": 5
     },
     {
-     "antes": "IU-IAS",
-     "despues": "IU-MÁS PAÍS-IAS",
-     "len": 4
+     "antes": "IU ANDALUCÍ",
+     "despues": "CON ANDALUCÍA",
+     "len": 5
     },
     {
      "antes": "EH Bildu",
      "despues": "EAJ-PNV",
+     "len": 4
+    },
+    {
+     "antes": "AxSI",
+     "despues": "UA",
      "len": 4
     }
    ]

@@ -41,6 +41,17 @@ def build() -> pl.DataFrame:
                                                        "i_tc_ccaa", "i_tk_ccaa", "i_tc_eell", "i_tk_eell", "i_tk_exterior",
                                                        "i_transferencias", "i_tributarios"]],
     )
+    # Gobierno autonómico (tabla manual, legislaturas completas 2016-2018 y 2020-2022)
+    from pipelines.paths import ROOT
+    ga = pl.read_csv(ROOT / "data" / "manual" / "gobiernos_autonomicos.csv", schema_overrides={"ccaa_ine": pl.String})
+    ga = ga.with_columns(pl.col("anios").str.split(";")).explode("anios").select(
+        pl.col("ccaa_ine").alias("CCA"), pl.col("anios").cast(pl.Int32).alias("anio"), pl.col("partido_familia").alias("gobierno_ccaa"))
+    p2c = pl.read_parquet(SILVER / "dim_seccion_censal.parquet").select(pl.col("CPRO").alias("prov"), "CCA").unique()
+    d = d.join(p2c, on="prov", how="left").join(ga, on=["CCA", "anio"], how="left")
+    d = d.with_columns(
+        (pl.col("gobierno_ccaa").is_not_null() & (pl.col("gobierno_ccaa") != "NO_DEFINIDO")).alias("ccaa_definida"),
+        (pl.col("mayoria_absoluta").fill_null(False) & (pl.col("partido_mayoria") == pl.col("gobierno_ccaa"))).alias("alineado_ccaa"),
+    )
     d.write_parquet(GOLD / "panel_municipal.parquet")
     return d
 

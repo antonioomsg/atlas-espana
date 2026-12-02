@@ -80,6 +80,26 @@ def h1(d: pd.DataFrame) -> list[dict]:
     return res
 
 
+def h1c(d: pd.DataFrame) -> list[dict]:
+    """Alineamiento con la CCAA (legislaturas completas 2016-2018 y 2020-2022) y modelo conjunto Estado + CCAA."""
+    s = d[d["gobierno_conocido"] & d["ccaa_definida"].fillna(False)].copy()
+    s["alineado_ccaa_f"] = s["alineado_ccaa"].astype(float)
+    s["alineado_estado_f"] = s["alineado_estado"].astype(float)
+    s["al_ccaa_pp"] = s["alineado_ccaa_f"] * (s["gobierno_ccaa"] == "PP")
+    s["al_ccaa_psoe"] = s["alineado_ccaa_f"] * (s["gobierno_ccaa"] == "PSOE")
+    s["al_ccaa_otros"] = s["alineado_ccaa_f"] * (~s["gobierno_ccaa"].isin(["PP", "PSOE"]))
+    res = []
+    for y in ["i_tk_ccaa_pc", "i_tc_ccaa_pc"]:
+        r = fe(s, y, ["alineado_ccaa_f", "paro_x1000", "log_pob"], extra="Alineamiento con el gobierno autonómico; 2016-2018 y 2020-2022")
+        r["hipotesis"] = "H1c"; res.append(r)
+        r2 = fe(s, y, ["al_ccaa_pp", "al_ccaa_psoe", "al_ccaa_otros", "paro_x1000", "log_pob"], extra="Prima separada según el partido que gobierna la CCAA (PP, PSOE, otros)")
+        r2["hipotesis"] = "H1c-simetría"; res.append(r2)
+    for y in ["i_tk_estado_pc", "i_tk_ccaa_pc"]:
+        r = fe(s, y, ["alineado_estado_f", "alineado_ccaa_f", "paro_x1000", "log_pob"], extra="Modelo conjunto: alineamiento con el Estado y con la CCAA a la vez")
+        r["hipotesis"] = "H1-conjunto"; res.append(r)
+    return res
+
+
 def h1b(d: pd.DataFrame) -> dict:
     g = d[d["gobierno_conocido"] & d["anio"].between(2015, 2022)]
     p15 = g[g["leg"] == "04201505"].groupby("cumun")["partido_mayoria"].first()
@@ -176,7 +196,7 @@ def limpiar(o):
 def main() -> None:
     OUT.mkdir(exist_ok=True)
     d = cargar()
-    res = {"variables": Y, "h1": h1(d), "h1b": h1b(d), "h2": h2(d), "h3": h3(d)}
+    res = {"variables": Y, "h1": h1(d), "h1b": h1b(d), "h1c": h1c(d), "h2": h2(d), "h3": h3(d)}
     an = anomalias(d)
     # Resumen de anomalías por partido mayoritario y alineamiento (descriptivo, para comparar con la base)
     df = pd.DataFrame(an)
@@ -197,6 +217,8 @@ def main() -> None:
         print(r["hipotesis"], r["y"], {k: (round(v["b"], 2), round(v["p"], 3)) for k, v in r["coef"].items() if k.startswith("alineado")}, r["n"])
     for y, r in res["h1b"]["series"].items():
         print("H1b", y, {k: (round(v["b"], 2), round(v["p"], 3)) for k, v in r["coef"].items() if k.startswith("psoe")}, "pre_ok", r["pretendencia_ok"])
+    for r in res["h1c"]:
+        print(r["hipotesis"], r["y"], {k: (round(v["b"], 2), round(v["p"], 3)) for k, v in r["coef"].items() if k.startswith("al")}, r["n"])
     for r in res["h2"] + res["h3"]:
         print(r["hipotesis"], r["y"], {k: (round(v["b"], 2), round(v["p"], 3)) for k, v in r["coef"].items() if k in ("electoral", "preelectoral", "placebo", "cambia_post")})
     print(res["anomalias_resumen"])
