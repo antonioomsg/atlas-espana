@@ -91,7 +91,7 @@ def build() -> None:
     prov_alias = {normp(v["nombre"]): k for k, v in geo["provincias"].items()}
     prov_alias.update({normp(x): y for x, y in [("ALACANT / ALICANTE", "03"), ("A CORUÑA", "15"), ("ILLES BALEARS", "07"), ("BALEARES", "07"),
                                                  ("ARABA/ALAVA", "01"), ("BIZKAIA", "48"), ("GIPUZKOA", "20"), ("LAS PALMAS", "35"), ("LA RIOJA", "26"),
-                                                 ("CASTELLÓN/CASTELLÓ", "12"), ("VALENCIA/VALÈNCIA", "46")]})
+                                                 ("CASTELLÓN/CASTELLÓ", "12"), ("VALENCIA/VALÈNCIA", "46"), ("NAFARROA / NAVARRA", "31"), ("ILLES BALEARS / ISLAS BALEARES", "07")]})
     filas = []
     for p in org:
         cp = prov_alias.get(normp(p["descripcion"]))
@@ -147,6 +147,10 @@ def build() -> None:
         (WEB / "subvenciones" / f"municipio_{a}.json").write_text(json.dumps({"ids": x["cumun"].to_list(), "cols": {k: [None if v is None or not math.isfinite(v) else round(float(v), 3 if k in ("hhi", "cuota_max") else 1) for v in x[k].to_list()] for k in cols}}, separators=(",", ":")))
     nivel = c.group_by("anio").agg(pl.len(), pl.col("importe").sum()).sort("anio")
     resumen["por_anio"] = nivel.to_dicts()
+    supra = c.filter(pl.col("cumun").is_null() & pl.col("nivel2").str.contains("(?i)DIPUTACI|CABILDO|CONSELL|CONSEJO INSULAR|MANCOMUN|COMARCA|CONSORCI|ÁREA METROPOLITANA|AREA METROPOLITANA"))
+    resumen["supramunicipales"] = supra.group_by("nivel2").agg(pl.len().alias("concesiones"), pl.col("importe").sum()).sort("importe", descending=True).head(40).to_dicts()
+    resumen["importe_supramunicipal"] = float(supra["importe"].sum())
+    resumen["sin_asignar_otros"] = float(c.filter(pl.col("cumun").is_null())["importe"].sum()) - resumen["importe_supramunicipal"]
     resumen["por_tipo"] = c.group_by("tipo_benef").agg(pl.col("importe").sum()).sort("importe", descending=True).to_dicts()
     (WEB / "subvenciones" / "resumen.json").write_text(json.dumps(resumen, ensure_ascii=False, indent=1))
 

@@ -1,0 +1,246 @@
+{
+ "concesiones": 652418,
+ "importe_total": 12435640964.640001,
+ "con_municipio": 264448,
+ "nombres_ambiguos": 3,
+ "importe_con_municipio": 2979749132.88,
+ "por_anio": [
+  {
+   "anio": 2022,
+   "len": 217856,
+   "importe": 3980018618.749998
+  },
+  {
+   "anio": 2023,
+   "len": 211527,
+   "importe": 3555794263.19
+  },
+  {
+   "anio": 2024,
+   "len": 223035,
+   "importe": 4899828082.699999
+  }
+ ],
+ "supramunicipales": [
+  {
+   "nivel2": "DIPUTACIÓN PROV. DE BARCELONA",
+   "concesiones": 38857,
+   "importe": 1448448925.25
+  },
+  {
+   "nivel2": "CABILDO INSULAR DE GRAN CANARIA",
+   "concesiones": 9217,
+   "importe": 739721193.16
+  },
+  {
+   "nivel2": "DIPUTACIÓN PROV. DE SEVILLA",
+   "concesiones": 8154,
+   "importe": 590482192.53
+  },
+  {
+   "nivel2": "DIPUTACIÓN PROV. DE ALICANTE",
+   "concesiones": 22277,
+   "importe": 496299453.19
+  },
+  {
+   "nivel2": "DIPUTACIÓN PROV. DE MÁLAGA",
+   "concesiones": 6947,
+   "importe": 420566949.64
+  },
+  {
+   "nivel2": "CABILDO INSULAR DE TENERIFE",
+   "concesiones": 6836,
+   "importe": 373983370.91
+  },
+  {
+   "nivel2": "DIPUTACIÓN PROV. DE ZARAGOZA",
+   "concesiones": 10811,
+   "importe": 359674943.85
+  },
+  {
+   "nivel2": "DIPUTACIÓN PROV. DE TARRAGONA",
+   "concesiones": 14894,
+   "importe": 336381357.03
+  },
+  {
+   "nivel2": "DIPUTACIÓN FORAL DE BIZKAIA",
+   "concesiones": 10370,
+   "importe": 281184184.02
+  },
+  {
+   "nivel2": "DIPUTACIÓN PROV. DE VALENCIA",
+   "concesiones": 17395,
+   "importe": 251540177.04
+  },
+  {
+   "nivel2": "DIPUTACIÓN PROV. DE CÁDIZ",
+   "concesiones": 4338,
+   "importe": 247003651.32
+  },
+  {
+   "nivel2": "DIPUTACIÓN PROV. DE LEÓN",
+   "concesiones": 9952,
+   "importe": 239980180.94
+  },
+  {
+   "nivel2": "DIPUTACIÓN PROV. DE GIRONA",
+   "concesiones": 13854,
+   "importe": 237955742.53
+  },
+  {
+   "nivel2": "DIPUTACIÓN PROV. DE CÓRDOBA",
+   "concesiones": 15729,
+   "importe": 204355861.97
+  },
+  {
+   "nivel2": "DIPUTACIÓN PROV. DE TOLEDO",
+   "concesiones": 10902,
+   "importe": 195262279.98
+  },
+  {
+   "nivel2": "DIPUTACIÓN PROV. DE LLEIDA",
+   "concesiones": 8049,
+   "importe": 192119518.53
+  },
+  {
+   "nivel2": "DIPUTACIÓN PROV. DE JAÉN",
+   "concesiones": 7313,
+   "importe": 179289161.89
+  },
+  {
+   "nivel2": "DIPUTACIÓN PROV. DE CIUDAD REAL",
+   "concesiones": 5461,
+   "importe": 178872200.37
+  },
+  {
+   "nivel2": "DIPUTACIÓN PROV. DE BADAJOZ",
+   "concesiones": 10974,
+   "importe": 164152057.16
+  },
+  {
+   "nivel2": "CONSEJO INSULAR DE MALLORCA",
+   "concesiones": 6207,
+   "importe": 163192183.27
+  },
+  {
+   "nivel2": "DIPUTACIÓN PROV. DE CASTELLÓN",
+   "concesiones": 9329,
+   "importe": 153561973.91
+  },
+  {
+   "nivel2": "DIPUTACIÓN PROV. DE HUESCA",
+   "concesiones": 5851,
+   "importe": 151974666.47
+  },
+  {
+   "nivel2": "DIPUTACIÓN PROV. DE A CORUÑA",
+   "concesiones": 8989,
+   "importe": 148560120.62
+  },
+  {
+   "nivel2": "DIPUTACIÓN PROV. DE CÁCERES",
+   "concesiones": 7337,
+   "importe": 142980375.36
+  },
+  {
+   "nivel2": "CABILDO INSULAR DE LANZAROTE",
+   "concesiones": 1708,
+   "importe": 137950689.88
+  },
+  {
+   "nivel2": "DIPUTACIÓN PROV. DE GRANADA",
+   "concesiones": 11016,
+   "importe": 136804391.84
+  },
+  {
+   "nivel2": "DIPUTACIÓN PROV. DE VALLADOLID",
+   "concesiones": 13230,
+   "importe": 130432681.3
+  },
+  {
+   "nivel2": "DIPUTACIÓN PROV. DE BURGOS",
+   "concesiones": 9631,
+   "importe": 123664272.93
+  },
+  {
+   "nivel2": "CONSELL INSULAR D’EIVISSA",
+   "concesiones": 1037,
+   "importe": 99650728.41
+  },
+  {
+   "nivel2": "DIPUTACIÓN PROV. DE ZAMORA",
+   "concesiones": 5641,
+   "importe": 91067473.62
+  },
+  {
+   "nivel2": "CABILDO INSULAR DE LA PALMA",
+   "concesiones": 2616,
+   "importe": 83870069.0
+  },
+  {
+   "nivel2": "DIPUTACIÓN PROV. DE SALAMANCA",
+   "concesiones": 7864,
+   "importe": 78250956.49
+  },
+  {
+   "nivel2": "DIPUTACIÓN PROV. DE PALENCIA",
+   "concesiones": 7360,
+   "importe": 74799856.96000001
+  },
+  {
+   "nivel2": "DIPUTACIÓN PROV. DE GUADALAJARA",
+   "concesiones": 5062,
+   "importe": 72893028.24
+  },
+  {
+   "nivel2": "DIPUTACIÓN PROV. DE ALBACETE",
+   "concesiones": 5908,
+   "importe": 68010358.75
+  },
+  {
+   "nivel2": "CABILDO INSULAR DE FUERTEVENTURA",
+   "concesiones": 2073,
+   "importe": 61727960.05
+  },
+  {
+   "nivel2": "DIPUTACIÓN PROV. DE TERUEL",
+   "concesiones": 4538,
+   "importe": 56489892.72
+  },
+  {
+   "nivel2": "DIPUTACIÓN PROV. DE AVILA",
+   "concesiones": 7724,
+   "importe": 46258079.73
+  },
+  {
+   "nivel2": "AREA METROPOLITANA DE BARCELONA",
+   "concesiones": 754,
+   "importe": 45987405.0
+  },
+  {
+   "nivel2": "DIPUTACIÓN PROV. DE OURENSE",
+   "concesiones": 490,
+   "importe": 37681643.25
+  }
+ ],
+ "importe_supramunicipal": 9433200760.88,
+ "sin_asignar_otros": 22691070.880001068,
+ "por_tipo": [
+  {
+   "tipo_benef": "ente_publico",
+   "importe": 7617678221.22
+  },
+  {
+   "tipo_benef": "asociacion_fundacion_otras",
+   "importe": 3665372191.6100006
+  },
+  {
+   "tipo_benef": "sociedad",
+   "importe": 1149276451.7699993
+  },
+  {
+   "tipo_benef": "otro",
+   "importe": 3314100.0400000005
+  }
+ ]
+}

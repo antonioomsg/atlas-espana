@@ -4,7 +4,7 @@ import { TablaOrdenable } from '../components/TablaOrdenable'
 import { getJSON, getGeoMeta, type GeoMeta } from '../lib/data'
 import { fmt, type Variable } from '../lib/vars'
 
-interface Resumen { concesiones: number; importe_total: number; con_municipio: number; importe_con_municipio: number; por_anio: { anio: number; len: number; importe: number }[]; por_tipo: { tipo_benef: string; importe: number }[] }
+interface Resumen { concesiones: number; importe_total: number; con_municipio: number; importe_con_municipio: number; importe_supramunicipal: number; supramunicipales: { nivel2: string; concesiones: number; importe: number }[]; por_anio: { anio: number; len: number; importe: number }[]; por_tipo: { tipo_benef: string; importe: number }[] }
 const TIPOS: Record<string, string> = { sociedad: 'Sociedades', asociacion_fundacion_otras: 'Asociaciones, fundaciones y otras', ente_publico: 'Entes públicos', persona_fisica: 'Personas físicas', otro: 'Otros' }
 const F = 'BDNS · concesiones de entidades locales (el ayuntamiento como concedente)'
 
@@ -48,6 +48,14 @@ export function Subvenciones() {
       <div className="panel relative min-h-[440px] flex-1 overflow-hidden">
         <MapView variable={variable} eid={null} onLeyenda={setLey} bloqueoNivel="municipio" />
         <div className="pointer-events-none absolute bottom-2 left-2"><LeyendaView l={ley} variable={variable} /></div>
+      </div>
+      <div className="panel p-3">
+        <div className="kpi-label mb-2">Diputaciones, cabildos, consejos insulares y mancomunidades (2022-2024): {fmt(res.importe_supramunicipal / 1e6, 0)} M€, el {fmt((100 * res.importe_supramunicipal) / res.importe_total, 0)} % del importe local</div>
+        <TablaOrdenable inicial="i" max={40} filas={res.supramunicipales} columnas={[
+          { key: 'n', label: 'Entidad concedente', valor: (r) => r.nivel2 },
+          { key: 'c', label: 'Concesiones', valor: (r) => r.concesiones, num: true, render: (r) => fmt(r.concesiones, 0) },
+          { key: 'i', label: 'Importe (M€)', valor: (r) => r.importe, num: true, render: (r) => fmt(r.importe / 1e6, 1) },
+        ]} />
       </div>
       <div className="panel p-3">
         <TablaOrdenable inicial="imp" filas={tabla} columnas={[
