@@ -41,6 +41,8 @@ export function Hallazgos({ onExplorar }: { onExplorar: (y: string, x: string) =
         const v: Record<string, number | null> = {
           renta: s.cols.renta_neta_persona[j], p65: s.cols.pct_65mas[j], desempleo: s.cols.fi_desempleo[j],
           densidad: s.cols.densidad[j], espanola: s.cols.pct_espanola[j],
+          propia: s.cols.pct_cuenta_propia?.[j] ?? null, superior: s.cols.pct_est_superior?.[j] ?? null, ocupalta: s.cols.pct_ocup_alta?.[j] ?? null,
+          paro: s.cols.tasa_paro?.[j] ?? null, pensionistas: s.cols.pct_pensionistas?.[j] ?? null,
           part: (100 * (c.votantes[i] ?? 0)) / (c.censo[i] || 1),
         }
         for (const p of ids) v[p.siglas] = (100 * (c[p.id][i] ?? 0)) / (c.validos[i] || 1)
@@ -57,7 +59,7 @@ export function Hallazgos({ onExplorar }: { onExplorar: (y: string, x: string) =
       const dec = d0.map((d, i) => ({ decil: d.decil, xMax: d.xMax, part: d.y, p: Object.fromEntries(PARTIDOS.map((p) => [p, dp[p][i].y])) }))
       // Correlaciones ponderadas
       const r: Res['r'] = {}
-      for (const x of ['renta', 'p65', 'desempleo', 'densidad', 'espanola']) {
+      for (const x of ['renta', 'p65', 'desempleo', 'densidad', 'espanola', 'propia', 'superior', 'ocupalta', 'paro', 'pensionistas']) {
         r[x] = Object.fromEntries(ys.map((y) => [y, pearson(col(x), col(y), w)]))
       }
       // Dentro de cada provincia: elimina diferencias entre territorios
@@ -120,7 +122,7 @@ export function Hallazgos({ onExplorar }: { onExplorar: (y: string, x: string) =
               <table className="tabla w-full font-mono">
                 <thead><tr><th>Asociación con… (r ponderado)</th><th className="!text-right">Particip.</th>{PARTIDOS.map((p) => <th key={p} className="!text-right">{p}</th>)}</tr></thead>
                 <tbody>
-                  {([['renta', 'Renta por persona'], ['p65', '% de 65 y más años'], ['desempleo', '% de ingresos por desempleo'], ['densidad', 'Densidad'], ['espanola', '% de nacionalidad española']] as const).map(([k, n]) => (
+                  {([['renta', 'Renta por persona'], ['p65', '% de 65 y más años'], ['desempleo', '% de ingresos por desempleo'], ['densidad', 'Densidad'], ['espanola', '% de nacionalidad española'], ['superior', '% con estudios superiores (Censo)'], ['ocupalta', '% directivos, profesionales y técnicos (Censo)'], ['propia', '% ocupados por cuenta propia (Censo)'], ['paro', 'Tasa de paro (Censo)'], ['pensionistas', '% pensionistas (Censo)']] as const).map(([k, n]) => (
                     <tr key={k}><td className="font-sans">{n}</td>
                       {['part', ...PARTIDOS].map((y) => {
                         const v = res.r[k][y]
@@ -140,6 +142,7 @@ export function Hallazgos({ onExplorar }: { onExplorar: (y: string, x: string) =
             <li><b>VOX está menos ligado a la renta y más a la edad.</b> Su mejor resultado está en el decil más pobre ({fmt(primero.p.VOX)} %), pero apenas cambia en el resto. Pierde peso donde hay más mayores de 65 (r = {pr(res.r.p65.VOX)}).</li>
             <li><b>SUMAR es urbano, no de un nivel de renta.</b> Su relación con la renta es casi nula (r = {pr(res.r.renta.SUMAR)}) y es la candidatura más asociada a la densidad (r = {pr(res.r.densidad.SUMAR)}).</li>
             <li><b>Las zonas envejecidas votan más y algo más al PP</b> (r = {pr(res.r.p65.part)} con la participación y {pr(res.r.p65.PP)} con el PP).</li>
+            <li><b>Educación, ocupación y empleo (Censo 2023).</b> % con estudios superiores frente a participación: r = {pr(res.r.superior.part)}; frente a PP: {pr(res.r.superior.PP)}; frente a PSOE: {pr(res.r.superior.PSOE)}; frente a VOX: {pr(res.r.superior.VOX)}. Tasa de paro frente a participación: r = {pr(res.r.paro.part)}; frente a PSOE: {pr(res.r.paro.PSOE)}. % por cuenta propia frente a PP: {pr(res.r.propia.PP)}; frente a VOX: {pr(res.r.propia.VOX)}. Educación, ocupación y renta están muy correlacionadas entre sí: usa la regresión multivariante de abajo para separar sus efectos.</li>
           </ol>
           <div className="flex flex-wrap gap-2">
             {PARTIDOS.map((p) => pid(p) && <button key={p} className="btn" onClick={() => onExplorar(`e:p:${pid(p)}`, 'renta_neta_persona')}>Explorar {p} ~ renta ↓</button>)}
