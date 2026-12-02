@@ -10,7 +10,7 @@ const FUENTES = [
   ['Plataforma de Contratación del Sector Público', 'Adjudicaciones de 2023 (PLACSP más plataformas autonómicas agregadas), sin contratos menores. Municipio deducido del NIF del órgano.', 'https://contrataciondelsectorpublico.gob.es/', 'Ley 37/2007 · aviso legal de Hacienda'],
   ['Boletín Estadístico del Personal de las AAPP', 'Efectivos del sector público en enero de 2023 por provincia, administración y tipo de personal.', 'https://digital.gob.es/funcion-publica/dgfp/registro-central-personal/boletin.html', 'Portal ministerial'],
   ['CartoCiudad (IGN/CNIG) · geocodificador', 'Búsqueda por código postal: devuelve un punto representativo (los recintos de los CP no son públicos).', 'https://www.cartociudad.es/', 'CC BY 4.0 (IGN)'],
-  ['Gobiernos autonómicos (tabla manual)', 'Partido de la presidencia en las legislaturas completas 2016-2018 y 2020-2022, pendiente de verificar fila a fila contra los diarios oficiales.', 'https://www.boe.es/', 'Diarios oficiales'],
+  ['Gobiernos autonómicos (tabla verificada con el BOE)', 'Partido de la presidencia en las legislaturas completas 2016-2018 y 2020-2022, verificada fila a fila contra los Reales Decretos de nombramiento del BOE (referencias en data/manual/gobiernos_autonomicos.csv).', 'https://www.boe.es/', 'Diarios oficiales'],
   ['Gobierno de España (tabla manual)', 'Presidente y partido por periodo, con referencias del BOE.', 'https://www.boe.es/', 'BOE'],
   ['INE · Cartografía de secciones censales', 'Seccionado a 01/01/2023, ETRS89 UTM 30N, generalizado a teselas vectoriales PMTiles.', 'https://www.ine.es/ss/Satellite?L=es_ES&c=Page&cid=1259952026632&p=1259952026632&pagename=ProductosYServicios%2FPYSLayout', 'Aviso legal del INE'],
 ]

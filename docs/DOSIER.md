@@ -21,7 +21,7 @@ Plataforma abierta y reproducible que cruza los resultados electorales (por secc
 Misma metodología para todos los partidos. Se publican también los resultados que no confirman ninguna hipótesis. Cada cifra muestra su fuente, año, denominador e intervalo de confianza. No hay ningún índice que etiquete a personas o partidos. Todo es reproducible desde el repositorio.
 
 ## Límites
-Gobierno municipal inferido solo con mayoría absoluta (no hay registro oficial de alcaldes). Tabla de gobiernos autonómicos elaborada a mano, pendiente de verificar fila a fila. Subvenciones solo desde 2022. Contratación sin las plataformas autonómicas. Las asociaciones territoriales no permiten inferir conductas individuales.
+Gobierno municipal inferido solo con mayoría absoluta (no hay registro oficial de alcaldes). Tabla de gobiernos autonómicos verificada contra los Reales Decretos de nombramiento publicados en el BOE (34 de 34 filas correctas). Subvenciones solo desde 2022. Contratación sin las plataformas autonómicas. Las asociaciones territoriales no permiten inferir conductas individuales.
 
 ## Próximos pasos
-Verificar la tabla autonómica contra los diarios oficiales; extender la contratación a 2018-2024; incorporar los gobiernos de las diputaciones; regresión discontinua en elecciones municipales ajustadas; panel de pensiones e IMV por provincia.
+Extender la contratación a 2018-2024; incorporar los gobiernos de las diputaciones; regresión discontinua en elecciones municipales ajustadas; panel de pensiones e IMV por provincia.

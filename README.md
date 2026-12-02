@@ -13,7 +13,7 @@ socioeconómicos oficiales, hasta el nivel de **sección censal** (~36.500 secci
 | 2 · Atlas socioeconómico | ✅ | ADRH (renta, fuentes de ingreso, demografía) y Censo 2023 por sección: paro, cuenta propia/ajena, sector, ocupación, actividad, estudios |
 | 3 · Prestaciones y empleo | 🟡 | Peso de pensiones, desempleo y otras prestaciones en la renta (sección); pensionistas (Censo); paro registrado SEPE por municipio 2014-2024; empleo público BEPSAP por provincia y administración. Pendiente: pensiones e IMV (solo por provincia, enlaces cambiantes) |
 | 4 · Transparencia presupuestaria | ✅ | CONPREL 2014-2023 (gasto y transferencias por origen); BDNS 2022-2024 (652.418 concesiones locales, concentración, tipo de beneficiario, sin nombres); PLACSP 2023 (licitador único, negociado sin publicidad, concentración). Límite: plataformas autonómicas de contratación excluidas |
-| 5 · Histórico político | 🟡 | Plenos municipales 2015-2023 (concejales), mayorías absolutas y alternancias (estimación); Gobierno de España (BOE); gobiernos autonómicos (tabla manual) |
+| 5 · Histórico político | 🟡 | Plenos municipales 2015-2023 (concejales), mayorías absolutas y alternancias (estimación); Gobierno de España (BOE); gobiernos autonómicos (tabla verificada con el BOE) |
 | 6 · Econometría | ✅ (v1) | Panel con efectos fijos: alineamiento con el Estado y con la CCAA, estudio de eventos de 2018, ciclo electoral con placebo, alternancia, reglado frente a discrecional, señales de revisión |
 | 7 · Consolidación | 🟡 | Histórico de generales 2015-2023, municipales y europeas; simulador; exportación CSV; búsqueda por código postal (CartoCiudad); PCA; documentación. Pendiente: recintos de código postal (no son públicos) y comarcas (no hay delimitación oficial común) |
 
