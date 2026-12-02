@@ -7,7 +7,7 @@ import { Chart } from '../components/Chart'
 
 interface Resumen { nota: string; agregadas_excluidas_lotes: number; lotes_2023: number; importe_2023: number; municipios_con_contratos: number; pct_lotes_un_licitador: number; por_tipo_organo: { tipo_organo: string; len: number; importe: number }[]; por_procedimiento: { procedimiento: string; len: number; importe: number }[] }
 const ORG: Record<string, string> = { '1': 'Administración General del Estado', '2': 'Comunidad autónoma', '3': 'Entidad local', '4': 'Organismo de derecho público', '5': 'Otras entidades del sector público' }
-const PROC: Record<string, string> = { '1': 'Abierto', '2': 'Restringido', '3': 'Negociado sin publicidad', '4': 'Negociado con publicidad', '9': 'Abierto simplificado' }
+const PROC: Record<string, string> = { '1': 'Abierto', '2': 'Restringido', '3': 'Negociado sin publicidad', '4': 'Negociado con publicidad', '5': 'Diálogo competitivo', '6': 'Normas internas', '7': 'Derivado de acuerdo marco', '8': 'Concurso de proyectos', '9': 'Abierto simplificado', '10': 'Asociación para la innovación', '12': 'Sistema dinámico de adquisición', '13': 'Licitación con negociación', '100': 'Otros', '999': 'Otros' }
 const F = 'Plataforma de Contratación del Sector Público · adjudicaciones de 2023 de ayuntamientos (por NIF del órgano)'
 
 export function Contratacion() {

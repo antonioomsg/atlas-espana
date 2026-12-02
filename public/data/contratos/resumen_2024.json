@@ -11,7 +11,7 @@
   {
    "tipo_organo": "3",
    "len": 71040,
-   "importe": 11964671509.230001
+   "importe": 11964671509.229996
   },
   {
    "tipo_organo": "2",
@@ -21,12 +21,12 @@
   {
    "tipo_organo": "6",
    "len": 11117,
-   "importe": 6460970839.769999
+   "importe": 6460970839.77
   },
   {
    "tipo_organo": "9",
    "len": 24459,
-   "importe": 4392500029.630001
+   "importe": 4392500029.629999
   },
   {
    "tipo_organo": "7",
@@ -41,7 +41,7 @@
   {
    "tipo_organo": "11",
    "len": 2847,
-   "importe": 647031048.68
+   "importe": 647031048.6800002
   },
   {
    "tipo_organo": "10",
@@ -51,17 +51,17 @@
   {
    "tipo_organo": "12",
    "len": 1300,
-   "importe": 170666673.34000003
+   "importe": 170666673.34
   },
   {
    "tipo_organo": "5",
    "len": 2025,
-   "importe": 129987826.51000004
+   "importe": 129987826.50999998
   },
   {
    "tipo_organo": "4",
    "len": 261,
-   "importe": 35909786.72
+   "importe": 35909786.720000006
   }
  ],
  "por_procedimiento": [
@@ -78,22 +78,22 @@
   {
    "procedimiento": "9",
    "len": 60675,
-   "importe": 3237870509.0099998
+   "importe": 3237870509.009999
   },
   {
    "procedimiento": "4",
    "len": 672,
-   "importe": 1321839944.5
+   "importe": 1321839944.5000002
   },
   {
    "procedimiento": "7",
    "len": 7903,
-   "importe": 1161753852.4099998
+   "importe": 1161753852.41
   },
   {
    "procedimiento": "2",
    "len": 6622,
-   "importe": 936273904.5000002
+   "importe": 936273904.5
   },
   {
    "procedimiento": "100",
@@ -103,12 +103,12 @@
   {
    "procedimiento": "13",
    "len": 674,
-   "importe": 443151938.4099999
+   "importe": 443151938.40999997
   },
   {
    "procedimiento": "999",
    "len": 217,
-   "importe": 13503564.030000001
+   "importe": 13503564.030000003
   },
   {
    "procedimiento": "5",

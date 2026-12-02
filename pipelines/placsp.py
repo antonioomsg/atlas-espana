@@ -147,10 +147,17 @@ def asignar_municipio(d: pl.DataFrame) -> pl.DataFrame:
     return d
 
 
+IMPORTE_MAX = 10e9
+
+
 def agregar(todo: pl.DataFrame, anio: int = 2023) -> None:
     # Las plataformas autonómicas agregadas NO se incorporan a los indicadores: no informan de la fecha de
     # adjudicación (la aproximación por fecha de actualización arrastra expedientes antiguos y daría unos
     # 162.000 M€ «en 2023», un orden de magnitud imposible) ni de un NIF de órgano utilizable.
+    # Errores de grabación: ningún lote real supera los 10.000 M€ (los mayores de 2020-2024 rondan los
+    # 500-1.700 M€). En 2020 un ayuntamiento registró 251.520 M€ en un lote, cinco veces el total anual.
+    # Se anula el importe de esos lotes (el lote sigue contando) y se informa de cuántos son.
+    todo = todo.with_columns(pl.when(pl.col("importe") > IMPORTE_MAX).then(None).otherwise(pl.col("importe")).alias("importe"))
     d = asignar_municipio(todo.filter(pl.col("fuente") == "licitaciones"))
     excluidas = todo.filter(pl.col("fuente") != "licitaciones")
     m = d.filter(pl.col("cumun").is_not_null())

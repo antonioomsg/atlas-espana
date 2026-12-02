@@ -6,32 +6,32 @@
   {
    "tipo_organo": "1",
    "len": 24173,
-   "importe": 14454144723.929998
+   "importe": 14454144723.929995
   },
   {
    "tipo_organo": "3",
    "len": 62249,
-   "importe": 11996413432.509996
+   "importe": 11996413432.509998
   },
   {
    "tipo_organo": "5",
    "len": 35963,
-   "importe": 8039207454.01
+   "importe": 8039207454.010003
   },
   {
    "tipo_organo": "2",
    "len": 25697,
-   "importe": 7134562011.459999
+   "importe": 7134562011.46
   },
   {
    "tipo_organo": "4",
    "len": 6565,
-   "importe": 5381421111.079999
+   "importe": 5381421111.08
   },
   {
    "tipo_organo": "6",
    "len": 2900,
-   "importe": 2651517003.59
+   "importe": 2651517003.5899997
   },
   {
    "tipo_organo": "9",
@@ -46,22 +46,22 @@
   {
    "tipo_organo": "12",
    "len": 338,
-   "importe": 251288574.21
+   "importe": 251288574.21000004
   },
   {
    "tipo_organo": "8",
    "len": 1081,
-   "importe": 171297614.85000002
+   "importe": 171297614.84999996
   },
   {
    "tipo_organo": "11",
    "len": 448,
-   "importe": 83897487.03
+   "importe": 83897487.03000002
   },
   {
    "tipo_organo": "10",
    "len": 306,
-   "importe": 26733535.959999997
+   "importe": 26733535.96000001
   }
  ],
  "por_procedimiento": [
@@ -73,17 +73,17 @@
   {
    "procedimiento": "3",
    "len": 12566,
-   "importe": 7111540703.770002
+   "importe": 7111540703.7699995
   },
   {
    "procedimiento": "7",
    "len": 26065,
-   "importe": 4267846382.8799996
+   "importe": 4267846382.879998
   },
   {
    "procedimiento": "9",
    "len": 56364,
-   "importe": 3164268043.9100003
+   "importe": 3164268043.9099994
   },
   {
    "procedimiento": "13",
@@ -103,17 +103,17 @@
   {
    "procedimiento": "2",
    "len": 4311,
-   "importe": 974370448.62
+   "importe": 974370448.6199998
   },
   {
    "procedimiento": "100",
    "len": 4462,
-   "importe": 621772368.8499999
+   "importe": 621772368.85
   },
   {
    "procedimiento": "999",
    "len": 197,
-   "importe": 9128090.429999998
+   "importe": 9128090.43
   },
   {
    "procedimiento": "8",
