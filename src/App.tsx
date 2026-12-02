@@ -34,8 +34,8 @@ export default function App() {
     <div className="flex h-full">
       <aside className={`${menu ? 'flex' : 'hidden'} fixed inset-y-0 z-40 w-60 flex-col border-r border-zinc-200 bg-white md:static md:flex dark:border-zinc-800 dark:bg-zinc-925 dark:bg-zinc-900`}>
         <div className="border-b border-zinc-200 p-4 dark:border-zinc-800">
-          <div className="font-mono text-xl font-bold tracking-[0.3em]">ATLAS</div>
-          <div className="text-[11px] leading-tight text-zinc-500">Observatorio Electoral y Socioeconómico de España</div>
+          <div className="font-mono text-xl font-bold tracking-[0.25em]">ATLAS ESPAÑA</div>
+          <div className="text-[11px] leading-tight text-zinc-500">Observatorio Electoral, Socioeconómico y de Transparencia Pública</div>
         </div>
         <nav className="flex-1 overflow-auto p-2">
           {RUTAS.map(([k, n, i]) => (

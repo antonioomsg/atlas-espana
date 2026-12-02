@@ -57,6 +57,16 @@ def main() -> int:
     check(len(prov) == 52, "52 provincias en la cartografía")
     check(all(i[:2] in prov for i in ids), "Integridad referencial sección → provincia")
 
+    # Censo de Población (operación 463)
+    cn = load("censo_nacional.json")["cols"]
+    check(8 < cn["tasa_paro"][0] < 20, f"Censo: tasa de paro nacional plausible ({cn['tasa_paro'][0]} %)")
+    check(19e6 < cn["ocupados"][0] < 22e6, f"Censo: ocupados nacionales plausibles ({cn['ocupados'][0]:,.0f})")
+    cs = load("censo_seccion.json")
+    cob = sum(1 for v in cs["cols"]["ocupados"] if v is not None) / len(cs["ids"])
+    check(cob > 0.97, f"Censo: cobertura de secciones con ocupados {cob:.1%}")
+    for k in ("tasa_paro", "pct_cuenta_propia", "pct_servicios", "pct_est_superior"):
+        check(all(0 <= v <= 100 for v in cs["cols"][k] if v is not None), f"Censo: {k} en [0, 100]")
+
     cat = load("catalogo.json")
     for e in cat["elecciones"]:
         eid = e["id"]

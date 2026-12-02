@@ -13,6 +13,25 @@ export interface Variable {
 }
 
 const ADRH = 'INE · Atlas de Distribución de Renta de los Hogares (ingresos 2022)'
+const CENSO = 'INE · Censo de Población 2023 (operación 463), recuentos por sección'
+const CENSO_VARS: Variable[] = [
+  { key: 'tasa_paro', label: 'Tasa de paro', grupo: 'Mercado laboral (Censo)', unidad: '%', fuente: CENSO, denominador: 'Activos (ocupados + parados) de 16 y más años' },
+  { key: 'tasa_empleo', label: 'Tasa de empleo', grupo: 'Mercado laboral (Censo)', unidad: '%', fuente: CENSO, denominador: 'Población de 16 y más años' },
+  { key: 'pct_cuenta_propia', label: 'Ocupados por cuenta propia (autónomos y empleadores)', grupo: 'Mercado laboral (Censo)', unidad: '% ocupados', fuente: CENSO, denominador: 'Ocupados' },
+  { key: 'pct_cuenta_ajena', label: 'Ocupados por cuenta ajena (asalariados y otros)', grupo: 'Mercado laboral (Censo)', unidad: '% ocupados', fuente: CENSO, denominador: 'Ocupados' },
+  { key: 'pct_pensionistas', label: 'Perceptores de pensión (jubilación, incapacidad…)', grupo: 'Mercado laboral (Censo)', unidad: '% pob. ≥16', fuente: CENSO, denominador: 'Población de 16 y más años' },
+  { key: 'pct_estudiantes', label: 'Estudiantes', grupo: 'Mercado laboral (Censo)', unidad: '% pob. ≥16', fuente: CENSO, denominador: 'Población de 16 y más años' },
+  { key: 'pct_otra_inactividad', label: 'Otra inactividad (labores del hogar, etc.)', grupo: 'Mercado laboral (Censo)', unidad: '% pob. ≥16', fuente: CENSO, denominador: 'Población de 16 y más años' },
+  { key: 'pct_agricultura', label: 'Ocupados en agricultura, ganadería y pesca', grupo: 'Sector de actividad (Censo)', unidad: '% ocupados', fuente: CENSO, denominador: 'Ocupados' },
+  { key: 'pct_industria', label: 'Ocupados en industria', grupo: 'Sector de actividad (Censo)', unidad: '% ocupados', fuente: CENSO, denominador: 'Ocupados' },
+  { key: 'pct_construccion', label: 'Ocupados en construcción', grupo: 'Sector de actividad (Censo)', unidad: '% ocupados', fuente: CENSO, denominador: 'Ocupados' },
+  { key: 'pct_servicios', label: 'Ocupados en servicios', grupo: 'Sector de actividad (Censo)', unidad: '% ocupados', fuente: CENSO, denominador: 'Ocupados' },
+  { key: 'pct_ocup_alta', label: 'Directivos, profesionales y técnicos', grupo: 'Ocupación (Censo)', unidad: '% ocupados', fuente: CENSO, denominador: 'Ocupados' },
+  { key: 'pct_ocup_media', label: 'Trabajadores cualificados y operarios', grupo: 'Ocupación (Censo)', unidad: '% ocupados', fuente: CENSO, denominador: 'Ocupados' },
+  { key: 'pct_ocup_elemental', label: 'Ocupaciones elementales', grupo: 'Ocupación (Censo)', unidad: '% ocupados', fuente: CENSO, denominador: 'Ocupados' },
+  { key: 'pct_est_superior', label: 'Población con estudios superiores', grupo: 'Educación (Censo)', unidad: '% pob. ≥15', fuente: CENSO, denominador: 'Población de 15 y más años' },
+  { key: 'pct_est_primaria', label: 'Población con estudios primarios o inferiores', grupo: 'Educación (Censo)', unidad: '% pob. ≥15', fuente: CENSO, denominador: 'Población de 15 y más años' },
+]
 export const SOCIO_VARS: Variable[] = [
   { key: 'renta_neta_persona', label: 'Renta neta media por persona', grupo: 'Renta', unidad: '€', fuente: ADRH, denominador: 'Población', digits: 0 },
   { key: 'renta_neta_hogar', label: 'Renta neta media por hogar', grupo: 'Renta', unidad: '€', fuente: ADRH, denominador: 'Hogares', digits: 0 },
@@ -31,6 +50,7 @@ export const SOCIO_VARS: Variable[] = [
   { key: 'pct_menor18', label: 'Población menor de 18 años', grupo: 'Demografía', unidad: '%', fuente: ADRH, denominador: 'Población' },
   { key: 'pct_65mas', label: 'Población de 65 y más años', grupo: 'Demografía', unidad: '%', fuente: ADRH, denominador: 'Población' },
   { key: 'pct_espanola', label: 'Población de nacionalidad española', grupo: 'Demografía', unidad: '%', fuente: ADRH, denominador: 'Población' },
+  ...CENSO_VARS,
   { key: 'tam_hogar', label: 'Tamaño medio del hogar', grupo: 'Hogares', unidad: 'personas', fuente: ADRH, digits: 2 },
   { key: 'pct_unipersonal', label: 'Hogares unipersonales', grupo: 'Hogares', unidad: '%', fuente: ADRH, denominador: 'Hogares' },
 ]

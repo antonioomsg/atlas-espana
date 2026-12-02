@@ -9,7 +9,7 @@ from pathlib import Path
 import requests
 
 F = Path(__file__).resolve().parents[1] / "data" / "fuentes.json"
-TABLAS = ["30824", "30832", "30825"]
+TABLAS = ["30824", "30832", "30825", "70004", "70018"]
 estado = json.loads(F.read_text()) if F.exists() else {}
 cambios = False
 for t in TABLAS:

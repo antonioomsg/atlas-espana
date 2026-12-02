@@ -1,6 +1,6 @@
 // Prueba de humo: abre cada sección, captura errores de consola y hace capturas.
 import { chromium } from 'playwright'
-const base = process.argv[2] ?? 'http://localhost:4173/atlas-electoral-espana/'
+const base = process.argv[2] ?? 'http://localhost:4173/atlas-espana/'
 const out = process.argv[3] ?? '.'
 const rutas = ['resumen', 'electoral', 'socio', 'laboral', 'correlaciones', 'comparador', 'historico', 'simulador', 'metodologia']
 const browser = await chromium.launch({ channel: 'chromium', args: ['--enable-unsafe-swiftshader', '--use-angle=swiftshader', '--ignore-gpu-blocklist'] })

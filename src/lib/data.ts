@@ -50,7 +50,19 @@ export async function getColumnar(path: string): Promise<Columnar> {
 // Catálogo de elecciones disponibles (generado por el pipeline).
 export interface Catalogo { elecciones: { id: string; nombre: string; fecha: string }[] }
 export const getCatalogo = () => getJSON<Catalogo>('catalogo.json').catch(() => ({ elecciones: [] }) as Catalogo)
-export const getSocio = (n: Nivel) => getColumnar(`socio_${n}.json`)
+// Indicadores socioeconómicos = ADRH (renta, demografía) + Censo de Población (laboral, educación), unidos por id.
+const socioCache = new Map<Nivel, Promise<Columnar>>()
+export function getSocio(n: Nivel): Promise<Columnar> {
+  if (!socioCache.has(n)) {
+    socioCache.set(n, Promise.all([getColumnar(`socio_${n}.json`), getColumnar(`censo_${n}.json`).catch(() => null)]).then(([a, b]) => {
+      if (!b) return a
+      const cols = { ...a.cols }
+      for (const [k, v] of Object.entries(b.cols)) cols[k] = a.ids.map((id) => { const j = b.index!.get(id); return j == null ? null : v[j] })
+      return { ids: a.ids, cols, index: a.index }
+    }))
+  }
+  return socioCache.get(n)!
+}
 export const getElec = (eid: string, n: Nivel) => getColumnar(`elecciones/${eid}/${n}.json`)
 export const getElecMeta = (eid: string) => getJSON<EleccionMeta>(`elecciones/${eid}/meta.json`)
 export const getSimulador = (eid: string) => getJSON<SimuladorData>(`elecciones/${eid}/simulador.json`)

@@ -1,9 +1,9 @@
-# ATLAS · Observatorio Electoral y Socioeconómico de España
+# ATLAS ESPAÑA · Observatorio Electoral, Socioeconómico y de Transparencia Pública
 
 Aplicación web estática (GitHub Pages) para explorar y cruzar resultados electorales con indicadores
 socioeconómicos oficiales, hasta el nivel de **sección censal** (~36.500 secciones).
 
-**Web:** https://antonioomsg.github.io/atlas-electoral-espana/
+**Web:** https://antonioomsg.github.io/atlas-espana/
 
 ## Qué incluye (versión 1)
 

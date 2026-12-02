@@ -3,6 +3,7 @@ import { useAtlas } from '../estado'
 const FUENTES = [
   ['Ministerio del Interior · Infoelectoral', 'Resultados por mesa electoral (ficheros de ancho fijo 03, 09 y 10). Congreso de los Diputados.', 'https://infoelectoral.interior.gob.es/', 'Reutilización libre citando la fuente (Ley 37/2007)'],
   ['INE · Atlas de Distribución de Renta de los Hogares', 'Tablas 30824 (renta), 30832 (demografía) y 30825 (fuentes de ingreso). Sección censal, ingresos de 2022.', 'https://www.ine.es/dynt3/inebase/es/index.htm?padre=7132', 'Aviso legal del INE: reutilización citando la fuente'],
+  ['INE · Censo de Población (operación 463)', 'Situación profesional, rama de actividad, ocupación, relación con la actividad y nivel de estudios por sección censal (2021-2024; la web usa 2023). Tablas provinciales y la nacional 70004.', 'https://www.ine.es/dyngs/INEbase/es/operacion.htm?c=Estadistica_C&cid=1254736177092&menu=ultiDatos&idp=1254735572981', 'Aviso legal del INE'],
   ['INE · Cartografía de secciones censales', 'Seccionado a 01/01/2023, ETRS89 UTM 30N, generalizado a teselas vectoriales PMTiles.', 'https://www.ine.es/ss/Satellite?L=es_ES&c=Page&cid=1259952026632&p=1259952026632&pagename=ProductosYServicios%2FPYSLayout', 'Aviso legal del INE'],
 ]
 
@@ -45,7 +46,7 @@ export function Metodologia() {
         <h2 className="font-semibold">Limitaciones conocidas</h2>
         <ul className="list-disc space-y-1 pl-5">
           <li>Infoelectoral tiene un control anti-bots que impide la descarga automática. Por eso los ficheros electorales se descargan a mano y la actualización automática cubre solo las fuentes del INE.</li>
-          <li>Situación profesional, ocupación (CNO) y sector (CNAE) por sección, del Censo 2021, y el cruce con códigos postales de CartoCiudad quedan para la fase 2.</li>
+          <li>A nivel de sección, el Censo agrupa autónomos y empleadores en «cuenta propia», resume el sector en 4 ramas y la ocupación en 3 grupos. Hay 273 códigos de sección del Censo que no existen en el seccionado de 2023: cuentan en su municipio, pero no se dibujan en el mapa por sección.</li>
           <li>El simulador redistribuye votos de forma multiplicativa y uniforme entre provincias: es un modelo hipotético, no una proyección.</li>
         </ul>
       </section>
