@@ -6,6 +6,11 @@ const FUENTES = [
   ['INE · Censo de Población (operación 463)', 'Situación profesional, rama de actividad, ocupación, relación con la actividad y nivel de estudios por sección censal (2021-2024; la web usa 2023). Tablas provinciales y la nacional 70004.', 'https://www.ine.es/dyngs/INEbase/es/operacion.htm?c=Estadistica_C&cid=1254736177092&menu=ultiDatos&idp=1254735572981', 'Aviso legal del INE'],
   ['Ministerio de Hacienda · CONPREL', 'Liquidaciones de presupuestos de los ayuntamientos 2014-2023 (tabla consolidada; obligaciones y derechos reconocidos), por capítulos y artículos de origen de las transferencias.', 'https://serviciostelematicosext.hacienda.gob.es/SGFAL/CONPREL', 'Información pública del Ministerio de Hacienda'],
   ['SEPE · Paro registrado por municipio', 'Media anual de los datos mensuales, 2014-2024; «<5» suprimido.', 'https://sede.sepe.gob.es/es/portaltrabaja/resources/sede/datos_abiertos/', 'Datos abiertos del SEPE'],
+  ['BDNS · Base de Datos Nacional de Subvenciones', 'Concesiones de entidades locales 2022-2024 (API pública). Sin nombres de beneficiarios: el tipo se saca de la letra del NIF y la concentración se calcula sobre personas jurídicas.', 'https://www.infosubvenciones.es/', 'Aviso legal de la BDNS (protección de datos de personas físicas)'],
+  ['Plataforma de Contratación del Sector Público', 'Adjudicaciones de 2023 (PLACSP más plataformas autonómicas agregadas), sin contratos menores. Municipio deducido del NIF del órgano.', 'https://contrataciondelsectorpublico.gob.es/', 'Ley 37/2007 · aviso legal de Hacienda'],
+  ['Boletín Estadístico del Personal de las AAPP', 'Efectivos del sector público en enero de 2023 por provincia, administración y tipo de personal.', 'https://digital.gob.es/funcion-publica/dgfp/registro-central-personal/boletin.html', 'Portal ministerial'],
+  ['CartoCiudad (IGN/CNIG) · geocodificador', 'Búsqueda por código postal: devuelve un punto representativo (los recintos de los CP no son públicos).', 'https://www.cartociudad.es/', 'CC BY 4.0 (IGN)'],
+  ['Gobiernos autonómicos (tabla manual)', 'Partido de la presidencia en las legislaturas completas 2016-2018 y 2020-2022, pendiente de verificar fila a fila contra los diarios oficiales.', 'https://www.boe.es/', 'Diarios oficiales'],
   ['Gobierno de España (tabla manual)', 'Presidente y partido por periodo, con referencias del BOE.', 'https://www.boe.es/', 'BOE'],
   ['INE · Cartografía de secciones censales', 'Seccionado a 01/01/2023, ETRS89 UTM 30N, generalizado a teselas vectoriales PMTiles.', 'https://www.ine.es/ss/Satellite?L=es_ES&c=Page&cid=1259952026632&p=1259952026632&pagename=ProductosYServicios%2FPYSLayout', 'Aviso legal del INE'],
 ]
@@ -46,11 +51,25 @@ export function Metodologia() {
         </ul>
       </section>
       <section className="panel space-y-2 p-3">
+        <h2 className="font-semibold">Transparencia, favoritismo y ciclos políticos del gasto</h2>
+        <ul className="list-disc space-y-1 pl-5">
+          <li><b>Unidad:</b> ayuntamiento-año, 2015-2023 (liquidación consolidada de CONPREL). Euros por habitante, winsorizados al 1 %/99 % por año.</li>
+          <li><b>Gobierno municipal:</b> solo se infiere con mayoría absoluta de concejales. Los municipios sin mayoría se excluyen de los modelos de alineamiento; no se deduce el gobierno de la lista más votada.</li>
+          <li><b>Modelos:</b> efectos fijos de municipio y año, errores agrupados por municipio, estudio de eventos del cambio de Gobierno de 2018 con contraste de tendencias previas y corrección de Holm, ciclo electoral con años placebo y sensibilidad excluyendo años de transición.</li>
+          <li><b>Simetría:</b> todas las primas se estiman por separado según el partido que gobierna (PP, PSOE, otros). No se publica ningún índice que etiquete a partidos, municipios o personas como clientelares.</li>
+          <li><b>Señales de revisión:</b> residuos de más de 3σ sobre un modelo con provincia × año, tamaño y paro. Cada señal muestra el valor observado, el esperado, el límite del 95 % y explicaciones alternativas. Una señal no es una acusación.</li>
+          <li><b>Escalera de evidencia:</b> correlación → asociación condicionada → estimación causal bajo supuestos → anomalía estadística → evidencia documental → prueba acreditada. ATLAS llega, como mucho, al tercer peldaño.</li>
+        </ul>
+      </section>
+      <section className="panel space-y-2 p-3">
         <h2 className="font-semibold">Limitaciones conocidas</h2>
         <ul className="list-disc space-y-1 pl-5">
           <li>Infoelectoral tiene un control anti-bots que impide la descarga automática. Por eso los ficheros electorales se descargan a mano y la actualización automática cubre solo las fuentes del INE.</li>
           <li>A nivel de sección, el Censo agrupa autónomos y empleadores en «cuenta propia», resume el sector en 4 ramas y la ocupación en 3 grupos. Hay 273 códigos de sección del Censo que no existen en el seccionado de 2023: cuentan en su municipio, pero no se dibujan en el mapa por sección.</li>
           <li>El simulador redistribuye votos de forma multiplicativa y uniforme entre provincias: es un modelo hipotético, no una proyección.</li>
+          <li>Pensiones, IMV y beneficiarios de prestaciones por desempleo solo se publican por provincia; aquí se usa el peso de cada fuente en la renta (ADRH) por sección.</li>
+          <li>La BDNS solo permite consultar concesiones desde 2022. No hay histórico oficial de alcaldes ni de investiduras para toda España.</li>
+          <li>Las comarcas no tienen una delimitación oficial común a toda España y no se incluyen.</li>
         </ul>
       </section>
     </div>
