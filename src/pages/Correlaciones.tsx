@@ -5,7 +5,7 @@ import { fmt, serie, type Serie } from '../lib/vars'
 
 // Cifras significativas: los coeficientes de variables en euros son muy pequeños.
 const sig = (v: number) => (Number.isFinite(v) ? Number(v.toPrecision(4)).toLocaleString('es-ES', { maximumSignificantDigits: 4 }) : '—')
-import { deciles, emparejar, icPearson, knn, moran, ols, pearson, pValor, spearman } from '../lib/stats'
+import { deciles, emparejar, icPearson, knn, moran, ols, pca, pearson, pValor, spearman } from '../lib/stats'
 import { Chart } from '../components/Chart'
 import { Hallazgos } from '../components/Hallazgos'
 
@@ -71,6 +71,13 @@ export function Correlaciones() {
       out.push([a, b, p.n > 3 ? +pearson(p.x, p.y).toFixed(2) : 0])
     }
     return out
+  }, [datos, matriz])
+
+  const comp = useMemo(() => {
+    if (!datos || matriz.length < 3) return null
+    const base = datos[matriz[0]]
+    if (!base) return null
+    return pca(matriz.map((k) => alinear(base, datos[k])))
   }, [datos, matriz])
 
   const calcMoran = async () => {
@@ -167,6 +174,16 @@ export function Correlaciones() {
                 series: [{ type: 'heatmap', data: mat, label: { show: true, fontSize: 9 } }],
               }} />}
             </div>
+            {comp && (
+              <div className="panel p-3 lg:col-span-2">
+                <div className="kpi-label mb-1">Componentes principales de las variables de la matriz (n = {fmt(comp.n, 0)}, variables estandarizadas)</div>
+                <table className="tabla w-full font-mono text-xs">
+                  <thead><tr><th className="font-sans">Variable</th>{comp.varianza.slice(0, 4).map((v, i) => <th key={i} className="!text-right">CP{i + 1} ({fmt(100 * v, 1)} %)</th>)}</tr></thead>
+                  <tbody>{matriz.map((k, j) => <tr key={k}><td className="font-sans">{lab(k)}</td>{comp.cargas.slice(0, 4).map((c, i) => <td key={i} className="text-right" style={{ color: Math.abs(c[j]) > 0.4 ? (c[j] > 0 ? '#22c55e' : '#ef4444') : undefined }}>{fmt(c[j], 2)}</td>)}</tr>)}</tbody>
+                </table>
+                <div className="text-[10px] text-zinc-500">Cargas de cada variable en cada componente (en color, |carga| &gt; 0,4). El primer componente suele recoger un eje de nivel socioeconómico que combina renta, educación y ocupación: por eso conviene no meterlas a la vez en una regresión sin pensarlo.</div>
+              </div>
+            )}
             <div className="panel space-y-2 p-3 text-sm">
               <div className="kpi-label">Autocorrelación espacial de Y (I de Moran)</div>
               {nivel === 'provincia' ? <p className="text-zinc-500">Disponible para municipios y secciones.</p> : (

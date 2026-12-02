@@ -41,3 +41,12 @@ describe('cuantiles', () => {
     expect(b[0]).toBeGreaterThan(0); expect(b[0]).toBeLessThan(1e-6); expect(new Set(b).size).toBeGreaterThan(4)
   })
 })
+
+describe('PCA', () => {
+  it('dos variables perfectamente correlacionadas → 1 componente explica ~100 %', async () => {
+    const { pca } = await import('./stats')
+    const a = Array.from({ length: 50 }, (_, i) => i), b = a.map((x) => 2 * x + 1), c = a.map((x) => (x * 7919) % 13)
+    const r = pca([a, b, c])
+    expect(r.varianza[0]).toBeGreaterThan(0.6); expect(r.varianza.reduce((s, x) => s + x, 0)).toBeCloseTo(1)
+  })
+})

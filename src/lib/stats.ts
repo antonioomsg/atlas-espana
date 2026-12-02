@@ -199,3 +199,43 @@ export function cuantiles(v: (number | null)[], q = 7): number[] {
   }
   return out
 }
+
+/** Autovalores y autovectores de una matriz simétrica (método de Jacobi). */
+export function jacobi(A: number[][], iter = 100): { valores: number[]; vectores: number[][] } {
+  const n = A.length
+  const a = A.map((r) => [...r])
+  const v: number[][] = Array.from({ length: n }, (_, i) => Array.from({ length: n }, (_, j): number => (i === j ? 1 : 0)))
+  for (let it = 0; it < iter; it++) {
+    let p: number = 0, q: number = 1, max = 0
+    for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) if (Math.abs(a[i][j]) > max) { max = Math.abs(a[i][j]); p = i; q = j }
+    if (max < 1e-10) break
+    const th = 0.5 * Math.atan2(2 * a[p][q], a[q][q] - a[p][p])
+    const c = Math.cos(th), s = Math.sin(th)
+    for (let k = 0; k < n; k++) {
+      const akp = a[k][p], akq = a[k][q]
+      a[k][p] = c * akp - s * akq; a[k][q] = s * akp + c * akq
+    }
+    for (let k = 0; k < n; k++) {
+      const apk = a[p][k], aqk = a[q][k]
+      a[p][k] = c * apk - s * aqk; a[q][k] = s * apk + c * aqk
+    }
+    for (let k = 0; k < n; k++) {
+      const vkp = v[k][p], vkq = v[k][q]
+      v[k][p] = c * vkp - s * vkq; v[k][q] = s * vkp + c * vkq
+    }
+  }
+  const idx = a.map((_, i) => i).sort((i, j) => a[j][j] - a[i][i])
+  return { valores: idx.map((i) => a[i][i]), vectores: idx.map((i) => v.map((r) => r[i])) }
+}
+
+/** PCA sobre la matriz de correlaciones (variables estandarizadas), con filas completas. */
+export function pca(cols: (number | null)[][]): { varianza: number[]; cargas: number[][]; n: number } {
+  const n0 = cols[0].length
+  const ok: number[] = []
+  for (let i = 0; i < n0; i++) if (cols.every((c) => c[i] != null && Number.isFinite(c[i]!))) ok.push(i)
+  const X = cols.map((c) => ok.map((i) => c[i]!))
+  const R = X.map((a) => X.map((b) => pearson(a, b)))
+  const { valores, vectores } = jacobi(R)
+  const tot = valores.reduce((s, x) => s + x, 0)
+  return { varianza: valores.map((x) => x / tot), cargas: vectores, n: ok.length }
+}
