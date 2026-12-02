@@ -15,11 +15,13 @@ import { Prestaciones } from './pages/Prestaciones'
 import { Econometria } from './pages/Econometria'
 import { Anomalias } from './pages/Anomalias'
 import { EmpleoPublico } from './pages/EmpleoPublico'
+import { Subvenciones } from './pages/Subvenciones'
+import { Contratacion } from './pages/Contratacion'
 import { ErrorBoundary } from './components/ErrorBoundary'
 
 const RUTAS = [
   ['resumen', 'Resumen nacional', '◎'], ['electoral', 'Explorador electoral', '▦'], ['socio', 'Explorador socioeconómico', '◫'],
-  ['laboral', 'Mercado laboral', '⚒'], ['prestaciones', 'Prestaciones sociales', '♢'], ['empleo', 'Empleo público', '⚙'], ['gasto', 'Presupuestos y gasto', '€'], ['correlaciones', 'Correlaciones', '∿'], ['comparador', 'Comparador territorial', '⇄'],
+  ['laboral', 'Mercado laboral', '⚒'], ['prestaciones', 'Prestaciones sociales', '♢'], ['empleo', 'Empleo público', '⚙'], ['gasto', 'Presupuestos y gasto', '€'], ['subvenciones', 'Subvenciones públicas', '✚'], ['contratacion', 'Contratación pública', '§'], ['correlaciones', 'Correlaciones', '∿'], ['comparador', 'Comparador territorial', '⇄'],
   ['historico', 'Histórico electoral', '⟲'], ['politica', 'Gobiernos municipales', '⚑'], ['econometria', 'Investigación econométrica', 'β'], ['anomalias', 'Anomalías presupuestarias', '⚠'], ['simulador', 'Simulador de escaños', '◐'], ['metodologia', 'Metodología y fuentes', 'ⓘ'],
 ] as const
 type Ruta = (typeof RUTAS)[number][0]
@@ -83,6 +85,8 @@ export default function App() {
               {ruta === 'econometria' && <Econometria />}
               {ruta === 'anomalias' && <Anomalias />}
               {ruta === 'empleo' && <EmpleoPublico />}
+              {ruta === 'subvenciones' && <Subvenciones />}
+              {ruta === 'contratacion' && <Contratacion />}
               {ruta === 'simulador' && <Simulador />}
               {ruta === 'metodologia' && <Metodologia />}
             </ErrorBoundary>

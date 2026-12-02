@@ -107,11 +107,12 @@ export const PLENOS = ['04201505', '04201905', '04202305']
 export const FAMILIAS_PLENO = ['PP', 'PSOE', 'JUNTS', 'CiU', 'CM', 'ERC', 'EH Bildu', 'EAJ-PNV', 'BNG', 'Cs', 'CCa', 'Otra candidatura', 'Sin mayoría absoluta']
 
 export async function serie(key: string, nivel: Nivel, eid: string | null): Promise<Serie> {
-  if (key.startsWith('g:') || key.startsWith('sepe:')) {
+  if (key.startsWith('g:') || key.startsWith('sepe:') || key.startsWith('sub:') || key.startsWith('ctr:')) {
     // Gasto municipal (Hacienda/CONPREL) y paro registrado (SEPE): solo nivel municipio, por año.
     const [fuente, anio, col] = key.split(':')
     if (nivel !== 'municipio') return { ids: [], values: [], pesos: [] }
-    const d = await getJSON<{ ids: string[]; cols: Record<string, (number | null)[]> }>(`${fuente === 'g' ? 'gasto' : 'sepe'}/municipio_${anio}.json`)
+    const dir = { g: 'gasto', sepe: 'sepe', sub: 'subvenciones', ctr: 'contratos' }[fuente as 'g' | 'sepe' | 'sub' | 'ctr']
+    const d = await getJSON<{ ids: string[]; cols: Record<string, (number | null)[]> }>(`${dir}/municipio_${anio}.json`)
     return { ids: d.ids, values: d.cols[col] ?? [], pesos: (d.cols.poblacion as (number | null)[]) ?? d.ids.map(() => 1) }
   }
   if (key.startsWith('pol:')) {

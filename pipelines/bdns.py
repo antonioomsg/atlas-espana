@@ -28,11 +28,13 @@ ANIOS = [2022, 2023, 2024]
 def get(path: str, params: dict) -> dict:
     for intento in range(5):
         try:
-            r = requests.get(API + path, params=params, headers=H, timeout=180)
+            r = requests.get(API + path, params=params, headers=H, timeout=300)
             if r.status_code == 200:
                 time.sleep(1.5)
                 return r.json()
-        except requests.RequestException:
+            if 400 <= r.status_code < 500:
+                raise RuntimeError(f"BDNS {r.status_code}: {r.text[:300]}")
+        except (requests.RequestException, ValueError):
             pass
         time.sleep(10 * (intento + 1))
     raise RuntimeError(f"BDNS no responde: {path} {params}")
@@ -49,8 +51,8 @@ def descargar() -> None:
         with gzip.open(tmp, "wt", encoding="utf-8") as fh:
             page = 0
             while True:
-                d = get("/concesiones/busqueda", {"vpd": "GE", "page": page, "pageSize": 10000, "fechaDesde": f"01/01/{a}",
-                                                  "fechaHasta": f"31/12/{a}", "tipoAdministracion": "L", "order": "id", "direccion": "asc"})
+                d = get("/concesiones/busqueda", {"vpd": "GE", "page": page, "pageSize": 5000, "fechaDesde": f"01/01/{a}",
+                                                  "fechaHasta": f"31/12/{a}", "tipoAdministracion": "L", "order": "codConcesion", "direccion": "asc"})
                 for c in d.get("content", []):
                     fh.write(json.dumps({k: c.get(k) for k in ("id", "fechaConcesion", "beneficiario", "instrumento", "importe",
                                                                 "ayudaEquivalente", "numeroConvocatoria", "nivel2", "nivel3")}, ensure_ascii=False) + "\n")
