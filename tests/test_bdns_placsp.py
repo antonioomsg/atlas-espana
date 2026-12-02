@@ -19,3 +19,11 @@ def test_nif_ayuntamiento_a_ine():
     assert m and m.group(1) + m.group(2) == "28079"
     assert RE_P.match("P2800000J").group(2) == "000"   # diputación / entidad supramunicipal
     assert RE_P.match("B12345678") is None
+
+
+def test_nif_no_es_codigo_ine():
+    """Los 3 dígitos del NIF de un ayuntamiento no siempre son su código INE (València: NIF P46252…, INE 46250)."""
+    import polars as pl
+    from pipelines import placsp
+    d = pl.DataFrame({"nif_organo": ["P4625200E"], "tipo_organo": ["3"], "nombre_organo": ["Junta de Gobierno Local del Ayuntamiento de València"], "ciudad_organo": ["València"]})
+    assert placsp.asignar_municipio(d)["cumun"][0] == "46250"

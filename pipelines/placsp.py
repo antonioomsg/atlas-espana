@@ -54,17 +54,28 @@ def parse_entry(e) -> list[dict]:
             if pid.get("schemeName") == "NIF":
                 nif = (pid.text or "").strip().upper()
     tipo_org = txt(party, "cbc:ContractingPartyTypeCode")
+    nombre_org = txt(party, "cac:Party/cac:PartyName/cbc:Name")
+    ciudad = txt(party, "cac:Party/cac:PostalAddress/cbc:CityName")
+    cp = txt(party, "cac:Party/cac:PostalAddress/cbc:PostalZone")
     proc = txt(cfs, "cac:TenderingProcess/cbc:ProcedureCode")
     tipo_contrato = txt(cfs, "cac:ProcurementProject/cbc:TypeCode")
+    estado = txt(cfs, "cbcx:ContractFolderStatusCode")
+    actualizado = txt(e, "a:updated") or ""
     out = []
     for tr in cfs.findall("cac:TenderResult", NS):
         fecha = txt(tr, "cbc:AwardDate")
+        aprox = False
+        if not fecha and estado in ("ADJ", "RES"):
+            # Las plataformas autonómicas agregadas no informan de la fecha de adjudicación:
+            # se aproxima con la última actualización del expediente adjudicado o resuelto.
+            fecha, aprox = actualizado[:10], True
         if not fecha or not fecha.startswith("2023"):
             continue
         out.append({
             "id": txt(e, "a:id"), "updated": txt(e, "a:updated"), "lote": txt(tr, "cac:AwardedTenderedProject/cbc:ProcurementProjectLotID") or "0",
-            "nif_organo": nif, "tipo_organo": tipo_org, "procedimiento": proc, "tipo_contrato": tipo_contrato, "fecha": fecha,
-            "importe": num(txt(tr, "cac:AwardedTenderedProject/cac:LegalMonetaryTotal/cbc:TaxExclusiveAmount")),
+            "nif_organo": nif, "tipo_organo": tipo_org, "nombre_organo": nombre_org, "ciudad_organo": ciudad, "cp_organo": cp, "procedimiento": proc, "tipo_contrato": tipo_contrato, "fecha": fecha,
+            "importe": (lambda v: v if v and v > 0 else None)(num(txt(tr, "cac:AwardedTenderedProject/cac:LegalMonetaryTotal/cbc:TaxExclusiveAmount"))),
+            "fecha_aproximada": aprox,
             "licitadores": num(txt(tr, "cbc:ReceivedTenderQuantity")),
             "nif_adjudicatario": (txt(tr, "cac:WinningParty/cac:PartyIdentification/cbc:ID") or "").upper() or None,
         })
@@ -83,7 +94,9 @@ def leer_zip(path) -> list[dict]:
     return filas
 
 
-def build() -> None:
+def build(desde_silver: bool = False) -> None:
+    if desde_silver:
+        return agregar(pl.read_parquet(SILVER / "placsp_2023.parquet"))
     filas = []
     for z in ("licitaciones_2023.zip", "agregadas_2023.zip"):
         if (RAW / z).exists():
@@ -94,20 +107,63 @@ def build() -> None:
             print(z, len(filas), flush=True)
     d = pl.DataFrame(filas, infer_schema_length=None)
     d = d.sort("updated").unique(["id", "lote"], keep="last")
-    d = d.with_columns(
-        pl.col("nif_organo").map_elements(lambda s: (lambda m: m.group(1) + m.group(2) if m and m.group(2) != "000" else None)(RE_P.match(s or "")), return_dtype=pl.String).alias("cumun"),
-        # Las personas físicas adjudicatarias no se publican: solo se usa el NIF para medir concentración.
-    )
     d.write_parquet(SILVER / "placsp_2023.parquet")
-    m = d.filter(pl.col("cumun").is_not_null() & pl.col("importe").is_not_null())
+    agregar(d)
+
+
+def asignar_municipio(d: pl.DataFrame) -> pl.DataFrame:
+    """Municipio del ayuntamiento contratante. Los 3 dígitos del NIF (P + prov + 3 dígitos) NO son el código
+    INE del municipio en todos los casos (p. ej. València). Por eso: provincia = NIF; municipio = nombre del
+    órgano («Ayuntamiento de X») o, si no, ciudad de su dirección, buscado dentro de esa provincia."""
+    from pipelines.bdns import norm
+    geo = json.loads((WEB / "geo_meta.json").read_text())
+    idx: dict[tuple[str, str], str] = {}
+    for k, v in geo["municipios"].items():
+        idx.setdefault((k[:2], norm(v)), k)
+        for parte in re.split(r"[/]", v):  # nombres bilingües «Alacant/Alicante»
+            idx.setdefault((k[:2], norm(parte)), k)
+    pat = re.compile(r"(?:AYUNTAMIENTO|AJUNTAMENT|CONCELLO|UDALA|AYTO\.?)\s+(?:DE\s+|DEL\s+|D'|D’)?(.+)$", re.I)
+    excluir = re.compile(r"MANCOMUNIDAD|PATRONATO|ENTIDAD LOCAL MENOR|CONSORCIO|ORGANISMO AUT|FUNDACI|SOCIEDAD|EMPRESA", re.I)
+
+    def resolver(r: dict) -> str | None:
+        m = RE_P.match(r["nif_organo"] or "")
+        if not m or r["tipo_organo"] != "3":
+            return None
+        prov = m.group(1)
+        nombre = (r["nombre_organo"] or "").strip()
+        if excluir.search(nombre):
+            return None  # organismos, empresas municipales, mancomunidades…: no son el ayuntamiento
+        mm = pat.search(nombre)
+        if not mm:
+            return None
+        c = idx.get((prov, norm(mm.group(1))))
+        return c or idx.get((prov, norm(r["ciudad_organo"] or "")))
+
+    d = d.with_columns(pl.struct("nif_organo", "tipo_organo", "nombre_organo", "ciudad_organo").map_elements(resolver, return_dtype=pl.String).alias("cumun"))
+    nif_ine = d["nif_organo"].map_elements(lambda s: (lambda m: m.group(1) + m.group(2) if m else None)(RE_P.match(s or "")), return_dtype=pl.String)
+    ok = d.filter(pl.col("cumun").is_not_null())
+    coinc = (ok["cumun"] == nif_ine.filter(d["cumun"].is_not_null())).mean() if ok.height else 0.0
+    print(f"Ayuntamientos asignados por nombre: {ok.height} lotes; coincidencia NIF-código INE: {coinc:.1%}")
+    return d
+
+
+def agregar(todo: pl.DataFrame) -> None:
+    # Las plataformas autonómicas agregadas NO se incorporan a los indicadores: no informan de la fecha de
+    # adjudicación (la aproximación por fecha de actualización arrastra expedientes antiguos y daría unos
+    # 162.000 M€ «en 2023», un orden de magnitud imposible) ni de un NIF de órgano utilizable.
+    d = asignar_municipio(todo.filter(pl.col("fuente") == "licitaciones"))
+    excluidas = todo.filter(pl.col("fuente") != "licitaciones")
+    m = d.filter(pl.col("cumun").is_not_null())
     conc = (m.filter(pl.col("nif_adjudicatario").is_not_null()).group_by("cumun", "nif_adjudicatario").agg(pl.col("importe").sum().alias("imp"))
             .with_columns((pl.col("imp") / pl.col("imp").sum().over("cumun")).alias("s"))
             .group_by("cumun").agg((pl.col("s") ** 2).sum().alias("hhi"), pl.col("s").max().alias("cuota_max"), pl.len().alias("adjudicatarios")))
     g = m.group_by("cumun").agg(
         pl.len().alias("lotes"), pl.col("importe").sum().alias("importe"),
         (100 * pl.col("importe").filter(pl.col("procedimiento") == "3").sum() / pl.col("importe").sum()).alias("pct_negociado_sin_pub"),
-        (100 * (pl.col("licitadores") == 1).sum() / pl.col("licitadores").is_not_null().sum()).alias("pct_un_licitador"),
-        pl.col("licitadores").mean().alias("licitadores_medios"),
+        # Sin derivados de acuerdo marco (código 7), donde un único licitador es lo normal, ni lotes con 0 ofertas.
+        (100 * ((pl.col("licitadores") == 1) & (pl.col("procedimiento") != "7")).sum()
+         / ((pl.col("licitadores") >= 1) & (pl.col("procedimiento") != "7")).sum()).alias("pct_un_licitador"),
+        pl.col("licitadores").filter((pl.col("licitadores") >= 1) & (pl.col("procedimiento") != "7")).mean().alias("licitadores_medios"),
     ).join(conc, on="cumun", how="left")
     pob = pl.read_parquet(SILVER / "conprel_panel.parquet").filter(pl.col("anio") == 2023).select("cumun", "poblacion_conprel")
     g = g.join(pob, on="cumun", how="left").with_columns((pl.col("importe") / pl.col("poblacion_conprel")).alias("importe_pc"))
@@ -119,11 +175,15 @@ def build() -> None:
         "lotes_2023": d.height, "importe_2023": float(d["importe"].sum()),
         "por_tipo_organo": d.group_by("tipo_organo").agg(pl.len(), pl.col("importe").sum()).sort("importe", descending=True).to_dicts(),
         "por_procedimiento": d.group_by("procedimiento").agg(pl.len(), pl.col("importe").sum()).sort("importe", descending=True).to_dicts(),
-        "municipios_con_contratos": g.height, "pct_lotes_un_licitador": float(100 * (d["licitadores"] == 1).sum() / d["licitadores"].is_not_null().sum()),
+        "municipios_con_contratos": g.height,
+        "pct_lotes_un_licitador": float(100 * ((d["licitadores"] == 1) & (d["procedimiento"] != "7")).sum() / ((d["licitadores"] >= 1) & (d["procedimiento"] != "7")).sum()),
+        "agregadas_excluidas_lotes": excluidas.height,
+        "nota": "Solo PLACSP con fecha de adjudicación en 2023. Las plataformas autonómicas agregadas (Cataluña, País Vasco, Andalucía, Madrid CCAA, Galicia, Navarra…) se excluyen por falta de fecha de adjudicación y de NIF del órgano fiables: sus municipios quedan infrarrepresentados.",
     }
     (WEB / "contratos" / "resumen.json").write_text(json.dumps(res, ensure_ascii=False, indent=1))
     print(json.dumps(res, ensure_ascii=False)[:1200])
 
 
 if __name__ == "__main__":
-    build()
+    import sys
+    build(desde_silver="--silver" in sys.argv)

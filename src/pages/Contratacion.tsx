@@ -4,10 +4,10 @@ import { TablaOrdenable } from '../components/TablaOrdenable'
 import { getJSON, getGeoMeta, type GeoMeta } from '../lib/data'
 import { fmt, type Variable } from '../lib/vars'
 
-interface Resumen { lotes_2023: number; importe_2023: number; municipios_con_contratos: number; pct_lotes_un_licitador: number; por_tipo_organo: { tipo_organo: string; len: number; importe: number }[]; por_procedimiento: { procedimiento: string; len: number; importe: number }[] }
+interface Resumen { nota: string; agregadas_excluidas_lotes: number; lotes_2023: number; importe_2023: number; municipios_con_contratos: number; pct_lotes_un_licitador: number; por_tipo_organo: { tipo_organo: string; len: number; importe: number }[]; por_procedimiento: { procedimiento: string; len: number; importe: number }[] }
 const ORG: Record<string, string> = { '1': 'Administración General del Estado', '2': 'Comunidad autónoma', '3': 'Entidad local', '4': 'Organismo de derecho público', '5': 'Otras entidades del sector público' }
 const PROC: Record<string, string> = { '1': 'Abierto', '2': 'Restringido', '3': 'Negociado sin publicidad', '4': 'Negociado con publicidad', '9': 'Abierto simplificado' }
-const F = 'Plataforma de Contratación del Sector Público + plataformas autonómicas agregadas · adjudicaciones de 2023 de ayuntamientos (por NIF del órgano)'
+const F = 'Plataforma de Contratación del Sector Público · adjudicaciones de 2023 de ayuntamientos (por NIF del órgano)'
 
 export function Contratacion() {
   const [res, setRes] = useState<Resumen | null>(null)
@@ -36,13 +36,13 @@ export function Contratacion() {
         <select className="sel" value={k} onChange={(e) => setK(e.target.value)}>{vars.map((v) => <option key={v.key} value={v.key.split(':')[2]}>{v.label}</option>)}</select>
       </div>
       <div className="panel p-2 text-xs text-zinc-500">
-        {F}. Se toma la última versión de cada expediente y los lotes con fecha de adjudicación en 2023; los contratos menores no están incluidos.
+        {F}. Se toma la última versión de cada expediente y los lotes con fecha de adjudicación en 2023; los contratos menores no están incluidos. <b>Cobertura:</b> {res.nota}
         <b> Señales de revisión, no pruebas:</b> que haya un solo licitador puede deberse a un mercado pequeño o a una necesidad muy específica; el negociado sin publicidad es legal en los supuestos tasados por la Ley 9/2017. Los nombres de los adjudicatarios no se publican.
       </div>
       <div className="grid grid-cols-2 gap-2 md:grid-cols-4">
         <div className="panel p-2"><div className="kpi-label">Lotes adjudicados en 2023</div><div className="kpi-value">{fmt(res.lotes_2023, 0)}</div></div>
         <div className="panel p-2"><div className="kpi-label">Importe adjudicado (sin IVA)</div><div className="kpi-value">{fmt(res.importe_2023 / 1e9, 1)} mil M€</div></div>
-        <div className="panel p-2"><div className="kpi-label">Lotes con un solo licitador</div><div className="kpi-value">{fmt(res.pct_lotes_un_licitador, 1)} %</div></div>
+        <div className="panel p-2"><div className="kpi-label">Lotes con un solo licitador</div><div className="kpi-value">{fmt(res.pct_lotes_un_licitador, 1)} %</div><div className="text-[10px] text-zinc-500">Sin derivados de acuerdo marco ni lotes con 0 ofertas</div></div>
         <div className="panel p-2 text-xs"><div className="kpi-label">Importe por procedimiento</div>{res.por_procedimiento.slice(0, 5).map((p) => <div key={p.procedimiento} className="flex justify-between"><span>{PROC[p.procedimiento] ?? `Código ${p.procedimiento}`}</span><span className="font-mono">{fmt((100 * p.importe) / res.importe_2023, 1)} %</span></div>)}</div>
       </div>
       <div className="panel relative min-h-[440px] flex-1 overflow-hidden">

@@ -78,6 +78,10 @@ def main() -> int:
     s23 = load("sepe/municipio_2023.json")
     tot = sum(v for v in s23["cols"]["paro_total"] if v)
     check(2.5e6 < tot < 3.1e6, f"SEPE 2023: paro registrado medio nacional plausible ({tot:,.0f})")
+    ct = load("contratos/resumen.json")
+    check(30e9 < ct["importe_2023"] < 90e9, f"PLACSP 2023: importe adjudicado plausible ({ct['importe_2023']/1e9:,.1f} mil M€)")
+    sb = load("subvenciones/resumen.json")
+    check(all(2e9 < a["importe"] < 8e9 for a in sb["por_anio"]), "BDNS: importe local anual plausible (2.000-8.000 M€)")
     eco = load("econometria/resultados.json")
     check(all(r["n"] > 1000 for r in eco["h1"]), "Econometría: todas las regresiones H1 con n > 1.000")
 
