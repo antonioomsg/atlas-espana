@@ -5,17 +5,19 @@ socioeconómicos oficiales, hasta el nivel de **sección censal** (~36.500 secci
 
 **Web:** https://antonioomsg.github.io/atlas-espana/
 
-## Qué incluye (versión 1)
+## Estado por fases
 
-| Módulo | Estado |
-|---|---|
-| Mapa coroplético por CCAA → provincia → municipio → sección (PMTiles, carga por zoom) | ✅ |
-| Buscador de municipios, provincias y CCAA · comparación de dos mapas sincronizados · ficha territorial | ✅ |
-| Renta (media, mediana, por hogar, por unidad de consumo), fuentes de ingreso, demografía, hogares, densidad (INE ADRH 2022) | ✅ |
-| Resultados por mesa → sección (Interior), participación, todas las candidaturas | ✅ pipeline listo · requiere descarga manual del ZIP |
-| Correlaciones de Pearson y Spearman, IC 95 %, MCO/MCP multivariante, deciles, matriz, I de Moran | ✅ |
-| Simulador D'Hondt (barrera del 3 %, Ceuta y Melilla) validado contra el resultado oficial | ✅ (con datos de Interior) |
-| Ocupación/CNAE/situación profesional (Censo 2021), códigos postales (CartoCiudad), histórico 2015-2019 | Fase 2-3 |
+| Fase | Estado | Contenido |
+|---|---|---|
+| 1 · Atlas electoral | ✅ | Generales 2023 por sección; mapa de 4 niveles; buscador; D'Hondt validado contra el reparto oficial |
+| 2 · Atlas socioeconómico | ✅ | ADRH (renta, fuentes de ingreso, demografía) y Censo 2023 por sección: paro, cuenta propia/ajena, sector, ocupación, actividad, estudios |
+| 3 · Prestaciones y empleo | 🟡 | Peso de pensiones, desempleo y otras prestaciones en la renta (sección); pensionistas (Censo); paro registrado SEPE por municipio 2014-2024. Pendiente: pensiones, IMV y BEPSAP (solo existen por provincia) |
+| 4 · Transparencia presupuestaria | 🟡 | CONPREL 2014-2023: gasto, inversión, personal, ingresos propios y transferencias recibidas por origen (Estado, CCAA, EELL, UE), por municipio. Pendiente: BDNS (solo desde 2022) y contratación (PLACSP) |
+| 5 · Histórico político | 🟡 | Plenos municipales 2015-2023 (concejales), mayorías absolutas y alternancias (estimación); Gobierno de España (BOE); gobiernos autonómicos (tabla manual) |
+| 6 · Econometría | ✅ (v1) | Panel con efectos fijos: alineamiento con el Estado y con la CCAA, estudio de eventos de 2018, ciclo electoral con placebo, alternancia, reglado frente a discrecional, señales de revisión |
+| 7 · Consolidación | 🟡 | Histórico de generales 2015-2023, municipales y europeas; simulador; exportación CSV; documentación. Pendiente: códigos postales y comarcas |
+
+**KPI de transparencia** (página «Investigación econométrica» y resumen): prima de alineamiento con la CCAA y con el Estado (€/hab, IC 95 %), ciclo electoral con placebo y señales de revisión. No hay ningún índice que etiquete municipios o partidos como «clientelares».
 
 ## Arquitectura
 
@@ -38,6 +40,9 @@ uv venv --python 3.11 .venv && uv pip install -r requirements.txt   # una vez
 brew install tippecanoe                                               # una vez
 
 scripts/pipeline_ine.sh            # INE: descarga, Silver, Gold y validación
+scripts/descargar_fase34.sh                 # Hacienda (CONPREL) y SEPE
+.venv/bin/python -m pipelines.conprel && .venv/bin/python -m pipelines.sepe   # requiere brew install mdbtools
+.venv/bin/python -m econometrics.panel && .venv/bin/python -m econometrics.modelos
 ```
 
 **Ministerio del Interior.** `infoelectoral.interior.gob.es` tiene un control anti-bots de Cloudflare que

@@ -5,6 +5,7 @@ import { fmt } from '../lib/vars'
 import { colorPartido } from '../lib/colores'
 import { Chart } from '../components/Chart'
 import { Hemiciclo } from '../components/Hemiciclo'
+import { getJSON } from '../lib/data'
 
 export function Resumen() {
   const { eid, meta, geo, catalogo } = useAtlas()
@@ -12,6 +13,9 @@ export function Resumen() {
   const [ccaa, setCcaa] = useState<Columnar | null>(null)
   const [eccaa, setEccaa] = useState<Columnar | null>(null)
   const [sim, setSim] = useState<SimuladorData | null>(null)
+  type C = { b: number; p: number; ic: [number, number] }
+  const [eco, setEco] = useState<{ h1: { hipotesis: string; y: string; coef: Record<string, C>; media_y: number }[]; h1c: { hipotesis: string; y: string; coef: Record<string, C>; media_y: number }[]; anomalias_resumen: { total: number } } | null>(null)
+  useEffect(() => { getJSON<typeof eco>('econometria/resultados.json').then(setEco).catch(() => setEco(null)) }, [])
   useEffect(() => { getSocio('nacional').then(setSocio); getSocio('ccaa').then(setCcaa) }, [])
   useEffect(() => { if (eid) { getElec(eid, 'ccaa').then(setEccaa); setSim(null); if (eid.startsWith('02')) getSimulador(eid).then(setSim) } }, [eid])
   const s = (k: string) => socio?.cols[k]?.[0] ?? null
@@ -72,6 +76,22 @@ export function Resumen() {
           </div>
         </div>
       )}
+      {eco && (() => {
+        const c = eco.h1c.find((x) => x.hipotesis === 'H1c' && x.y === 'i_tk_ccaa_pc')!
+        const e = eco.h1c.find((x) => x.hipotesis === 'H1-conjunto' && x.y === 'i_tk_estado_pc')!
+        const p = (q: number) => (q < 0.001 ? 'p < 0,001' : `p = ${fmt(q, 3)}`)
+        return (
+          <a href="#/econometria" className="panel block p-3 hover:border-sky-500">
+            <div className="kpi-label mb-2">KPI de transparencia · reparto de transferencias a ayuntamientos (2015-2023)</div>
+            <div className="grid grid-cols-1 gap-3 md:grid-cols-3">
+              <div><div className="text-xs text-zinc-500">Prima de alineamiento con la CCAA (transferencias de capital)</div><div className="kpi-value">+{fmt(c.coef.alineado_ccaa_f.b, 1)} €/hab</div><div className="text-[11px] text-zinc-500">IC 95 % {fmt(c.coef.alineado_ccaa_f.ic[0], 1)} a {fmt(c.coef.alineado_ccaa_f.ic[1], 1)} · {p(c.coef.alineado_ccaa_f.p)} · media {fmt(c.media_y, 1)} €/hab</div></div>
+              <div><div className="text-xs text-zinc-500">Prima de alineamiento con el Estado (descontada la CCAA)</div><div className="kpi-value">{e.coef.alineado_estado_f.b >= 0 ? '+' : ''}{fmt(e.coef.alineado_estado_f.b, 1)} €/hab</div><div className="text-[11px] text-zinc-500">IC 95 % {fmt(e.coef.alineado_estado_f.ic[0], 1)} a {fmt(e.coef.alineado_estado_f.ic[1], 1)} · {p(e.coef.alineado_estado_f.p)}</div></div>
+              <div><div className="text-xs text-zinc-500">Señales de revisión (transferencias &gt; 3σ de lo esperado)</div><div className="kpi-value">{fmt(eco.anomalias_resumen.total, 0)}</div><div className="text-[11px] text-zinc-500">Señales para investigar, no pruebas</div></div>
+            </div>
+            <div className="mt-2 text-[11px] text-zinc-500">Misma metodología para todos los partidos. Son asociaciones condicionadas, no pruebas de favoritismo. Detalle, sensibilidad y placebos en «Investigación econométrica» →</div>
+          </a>
+        )
+      })()}
       <div className="panel p-3">
         <div className="kpi-label mb-2">Comunidades autónomas: renta neta media por persona{eccaa ? ' y participación' : ''}</div>
         <Chart height={360} option={{
