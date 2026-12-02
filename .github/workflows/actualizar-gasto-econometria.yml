@@ -1,0 +1,38 @@
+name: Hacienda, SEPE y econometría (reproducción completa)
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '0 6 15 * *'   # día 15 de cada mes, 06:00 UTC
+
+permissions:
+  contents: write
+
+jobs:
+  reproducir:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11', cache: pip }
+      - name: Dependencias (mdbtools para las bases Access de CONPREL)
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq mdbtools
+          pip install -r requirements.txt statsmodels linearmodels scipy
+      - name: Descargar CONPREL y SEPE
+        run: bash scripts/descargar_fase34.sh 2>&1 | tee -a informe_actualizacion.log
+      - name: Pipelines (requiere Silver/Gold de INE e Interior, regenerados si faltan)
+        env: { PYTHON: python, SKIP_GEO: '1' }
+        run: |
+          set -o pipefail
+          python -m pipelines.ine_adrh --download 2>&1 | tee -a informe_actualizacion.log
+          python -m pipelines.conprel 2>&1 | tee -a informe_actualizacion.log
+          python -m pipelines.sepe 2>&1 | tee -a informe_actualizacion.log
+      - name: Registrar el error si falla
+        if: failure()
+        run: |
+          echo "Fallo de actualización $(date -u)" >> informe_actualizacion.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: informe-actualizacion, path: informe_actualizacion.log }

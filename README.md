@@ -73,3 +73,13 @@ No se construyen perfiles individuales y se suprime el desglose por candidatura 
 ## Licencias
 
 Código: MIT. Datos: © INE y Ministerio del Interior, reutilización conforme a la Ley 37/2007 citando la fuente.
+
+## Automatización (GitHub Actions)
+
+| Workflow | Cuándo | Qué hace |
+|---|---|---|
+| `deploy.yml` | Cada push a `main` | Tests (Python y TypeScript), validación de datasets (`pipelines.calidad`), build y publicación en Pages |
+| `actualizar-ine.yml` | Lunes | Comprueba si el INE ha publicado versiones nuevas y, si las hay, regenera los datos y los publica |
+| `actualizar-gasto-econometria.yml` | Día 15 de cada mes o manual | Descarga CONPREL y SEPE, ejecuta los pipelines y guarda un informe de errores como artefacto |
+
+Interior (control anti-bots) y la tabla de gobiernos autonómicos (manual) se actualizan a mano, como se describe arriba.
