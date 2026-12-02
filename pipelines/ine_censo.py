@@ -130,6 +130,7 @@ def build(ids: dict[str, list[str]] | None = None) -> None:
         "tasa_paro": pl.when((pl.col("act_ocupado") + pl.col("act_parado")) > 0)
                        .then(100 * pl.col("act_parado") / (pl.col("act_ocupado") + pl.col("act_parado"))).otherwise(None),
         "tasa_empleo": pct("act_ocupado", "pob16"),
+        "pct_parados": pct("act_parado", "pob16"),
         "pct_pensionistas": pct("act_pensionista", "pob16"),
         "pct_estudiantes": pct("act_estudiante", "pob16"),
         "pct_otra_inactividad": pct("act_otra_inactividad", "pob16"),

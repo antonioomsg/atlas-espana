@@ -7,7 +7,7 @@ import { fmt } from '../lib/vars'
 type Bloque = { titulo: string; nota: string; series: [string, string, string][] }
 const BLOQUES: Bloque[] = [
   { titulo: 'Relación con la actividad (población de 16 y más años)', nota: 'Censo de Población 2023. Denominador: población de 16 y más años.',
-    series: [['tasa_empleo', 'Ocupados', '#3b82f6'], ['pct_pensionistas', 'Pensionistas', '#a855f7'], ['pct_estudiantes', 'Estudiantes', '#10b981'], ['pct_otra_inactividad', 'Otra inactividad', '#94a3b8']] },
+    series: [['tasa_empleo', 'Ocupados', '#3b82f6'], ['pct_parados', 'Parados', '#ef4444'], ['pct_pensionistas', 'Pensionistas', '#a855f7'], ['pct_estudiantes', 'Estudiantes', '#10b981'], ['pct_otra_inactividad', 'Otra inactividad', '#94a3b8']] },
   { titulo: 'Sector de actividad de los ocupados', nota: 'Censo de Población 2023 (CNAE agregada). Denominador: ocupados. «Administración pública» no figura como sector a este nivel; además, no equivale al conjunto de empleados públicos.',
     series: [['pct_agricultura', 'Agricultura, ganadería y pesca', '#65a30d'], ['pct_industria', 'Industria', '#f59e0b'], ['pct_construccion', 'Construcción', '#ef4444'], ['pct_servicios', 'Servicios', '#3b82f6']] },
   { titulo: 'Ocupación de los ocupados', nota: 'Censo de Población 2023 (CNO agregada en 3 grupos). Denominador: ocupados.',
@@ -52,7 +52,7 @@ export function Laboral() {
             <Chart height={Math.max(420, filas.length * 13)} option={{
               legend: { top: 0, textStyle: { fontSize: 10 } }, tooltip: { trigger: 'axis', valueFormatter: (v) => fmt(v as number) + ' %' },
               grid: { left: 120, right: 10, top: 40, bottom: 10 },
-              xAxis: { type: 'value', max: b.series.length > 2 && b.titulo.startsWith('Relación') ? 100 : undefined }, yAxis: { type: 'category', inverse: true, data: filas.map((f) => f.nombre), axisLabel: { fontSize: 9 } },
+              xAxis: { type: 'value', max: 100 }, yAxis: { type: 'category', inverse: true, data: filas.map((f) => f.nombre), axisLabel: { fontSize: 9 } },
               series: b.series.map(([k, nm, c]) => ({ name: nm, type: 'bar', stack: 'a', itemStyle: { color: c }, data: filas.map((f) => { const v = f.v(k); return v == null ? null : +v.toFixed(1) }) })),
             }} />
             <div className="text-[10px] text-zinc-500">{b.nota}</div>
