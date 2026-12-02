@@ -4,6 +4,7 @@ import { Buscador } from '../components/Buscador'
 import { Ficha } from '../components/Ficha'
 import { AvisoSinElecciones, SelectorVariable, useAtlas } from '../estado'
 import type { Nivel } from '../lib/data'
+import { exportarCSV } from '../lib/exportar'
 
 export function Explorador({ modo }: { modo: 'electoral' | 'socio' }) {
   const { vars, eid, meta } = useAtlas()
@@ -32,6 +33,10 @@ export function Explorador({ modo }: { modo: 'electoral' | 'socio' }) {
         <select className="sel" value={bloqueo ?? ''} onChange={(e) => setBloqueo((e.target.value || null) as never)} aria-label="Nivel territorial">
           <option value="">Nivel según zoom</option>
           {NIVELES_MAPA.map((n) => <option key={n.nivel} value={n.nivel}>Solo {n.label.toLowerCase()}</option>)}
+        </select>
+        <select className="sel" defaultValue="" aria-label="Exportar CSV" onChange={(e) => { const n = e.target.value as Nivel; if (n) { exportarCSV(comparar ? [v1, v2] : [v1], n, eid); e.target.value = '' } }}>
+          <option value="">⇩ Exportar CSV…</option>
+          {(['ccaa', 'provincia', 'municipio', 'seccion'] as Nivel[]).map((n) => <option key={n} value={n}>{NIVELES_MAPA.find((x) => x.nivel === n)?.label}</option>)}
         </select>
         <div className="ml-auto w-80"><Buscador onPick={(r) => { setBbox(r.bbox); setSel({ nivel: r.tipo === 'c' ? 'ccaa' : r.tipo === 'p' ? 'provincia' : 'municipio', id: r.id, nombre: r.nombre }) }} /></div>
       </div>
