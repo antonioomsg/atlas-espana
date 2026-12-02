@@ -7,10 +7,8 @@ import certifi
 import requests
 
 DEST = Path(__file__).resolve().parents[1] / "data" / "bronze" / "placsp"
-URLS = {
-    "licitaciones_2023.zip": "https://contrataciondelsectorpublico.gob.es/sindicacion/sindicacion_643/licitacionesPerfilesContratanteCompleto3_2023.zip",
-    "agregadas_2023.zip": "https://contrataciondelsectorpublico.gob.es/sindicacion/sindicacion_1044/PlataformasAgregadasSinMenores_2023.zip",
-}
+ANIOS = [int(a) for a in sys.argv[1:]] or [2023]
+URLS = {f"licitaciones_{a}.zip": f"https://contrataciondelsectorpublico.gob.es/sindicacion/sindicacion_643/licitacionesPerfilesContratanteCompleto3_{a}.zip" for a in ANIOS}
 for nombre, url in URLS.items():
     dest = DEST / nombre
     if dest.exists() and dest.stat().st_size > 1_000_000 and __import__("zipfile").is_zipfile(dest):

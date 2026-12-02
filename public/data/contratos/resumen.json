@@ -1,16 +1,17 @@
 {
+ "anio": 2023,
  "lotes_2023": 164951,
  "importe_2023": 51676051144.15,
  "por_tipo_organo": [
   {
    "tipo_organo": "1",
    "len": 24173,
-   "importe": 14454144723.929993
+   "importe": 14454144723.929998
   },
   {
    "tipo_organo": "3",
    "len": 62249,
-   "importe": 11996413432.509998
+   "importe": 11996413432.509996
   },
   {
    "tipo_organo": "5",
@@ -20,27 +21,27 @@
   {
    "tipo_organo": "2",
    "len": 25697,
-   "importe": 7134562011.46
+   "importe": 7134562011.459999
   },
   {
    "tipo_organo": "4",
    "len": 6565,
-   "importe": 5381421111.08
+   "importe": 5381421111.079999
   },
   {
    "tipo_organo": "6",
    "len": 2900,
-   "importe": 2651517003.5899997
+   "importe": 2651517003.59
   },
   {
    "tipo_organo": "9",
    "len": 3581,
-   "importe": 825086395.8100002
+   "importe": 825086395.81
   },
   {
    "tipo_organo": "7",
    "len": 1650,
-   "importe": 660481799.71
+   "importe": 660481799.7099999
   },
   {
    "tipo_organo": "12",
@@ -50,29 +51,29 @@
   {
    "tipo_organo": "8",
    "len": 1081,
-   "importe": 171297614.84999996
+   "importe": 171297614.85000002
   },
   {
    "tipo_organo": "11",
    "len": 448,
-   "importe": 83897487.03000002
+   "importe": 83897487.03
   },
   {
    "tipo_organo": "10",
    "len": 306,
-   "importe": 26733535.96
+   "importe": 26733535.959999997
   }
  ],
  "por_procedimiento": [
   {
    "procedimiento": "1",
    "len": 60206,
-   "importe": 31208899167.210003
+   "importe": 31208899167.21
   },
   {
    "procedimiento": "3",
    "len": 12566,
-   "importe": 7111540703.770001
+   "importe": 7111540703.770002
   },
   {
    "procedimiento": "7",
@@ -82,7 +83,7 @@
   {
    "procedimiento": "9",
    "len": 56364,
-   "importe": 3164268043.909999
+   "importe": 3164268043.9100003
   },
   {
    "procedimiento": "13",
@@ -97,7 +98,7 @@
   {
    "procedimiento": "4",
    "len": 450,
-   "importe": 1086500185.13
+   "importe": 1086500185.1299999
   },
   {
    "procedimiento": "2",
@@ -112,7 +113,7 @@
   {
    "procedimiento": "999",
    "len": 197,
-   "importe": 9128090.43
+   "importe": 9128090.429999998
   },
   {
    "procedimiento": "8",

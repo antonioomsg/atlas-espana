@@ -43,7 +43,7 @@ def num(s):
         return None
 
 
-def parse_entry(e) -> list[dict]:
+def parse_entry(e, anio: str = "2023") -> list[dict]:
     cfs = e.find("cacx:ContractFolderStatus", NS)
     if cfs is None:
         return []
@@ -69,7 +69,7 @@ def parse_entry(e) -> list[dict]:
             # Las plataformas autonómicas agregadas no informan de la fecha de adjudicación:
             # se aproxima con la última actualización del expediente adjudicado o resuelto.
             fecha, aprox = actualizado[:10], True
-        if not fecha or not fecha.startswith("2023"):
+        if not fecha or not fecha.startswith(anio):
             continue
         out.append({
             "id": txt(e, "a:id"), "updated": txt(e, "a:updated"), "lote": txt(tr, "cac:AwardedTenderedProject/cbc:ProcurementProjectLotID") or "0",
@@ -82,33 +82,33 @@ def parse_entry(e) -> list[dict]:
     return out
 
 
-def leer_zip(path) -> list[dict]:
+def leer_zip(path, anio: str = "2023") -> list[dict]:
     filas = []
     with zipfile.ZipFile(path) as zf:
         for n in sorted(x for x in zf.namelist() if x.endswith(".atom")):
             with zf.open(n) as fh:
                 for _, el in ET.iterparse(fh, events=("end",)):
                     if el.tag == "{http://www.w3.org/2005/Atom}entry":
-                        filas += parse_entry(el)
+                        filas += parse_entry(el, anio)
                         el.clear()
     return filas
 
 
-def build(desde_silver: bool = False) -> None:
+def build(desde_silver: bool = False, anio: int = 2023) -> None:
     if desde_silver:
-        return agregar(pl.read_parquet(SILVER / "placsp_2023.parquet"))
+        return agregar(pl.read_parquet(SILVER / f"placsp_{anio}.parquet"), anio)
     filas = []
-    for z in ("licitaciones_2023.zip", "agregadas_2023.zip"):
+    for z in (f"licitaciones_{anio}.zip", f"agregadas_{anio}.zip"):
         if (RAW / z).exists():
-            f = leer_zip(RAW / z)
+            f = leer_zip(RAW / z, str(anio))
             for r in f:
                 r["fuente"] = z.split("_")[0]
             filas += f
             print(z, len(filas), flush=True)
     d = pl.DataFrame(filas, infer_schema_length=None)
     d = d.sort("updated").unique(["id", "lote"], keep="last")
-    d.write_parquet(SILVER / "placsp_2023.parquet")
-    agregar(d)
+    d.write_parquet(SILVER / f"placsp_{anio}.parquet")
+    agregar(d, anio)
 
 
 def asignar_municipio(d: pl.DataFrame) -> pl.DataFrame:
@@ -147,7 +147,7 @@ def asignar_municipio(d: pl.DataFrame) -> pl.DataFrame:
     return d
 
 
-def agregar(todo: pl.DataFrame) -> None:
+def agregar(todo: pl.DataFrame, anio: int = 2023) -> None:
     # Las plataformas autonómicas agregadas NO se incorporan a los indicadores: no informan de la fecha de
     # adjudicación (la aproximación por fecha de actualización arrastra expedientes antiguos y daría unos
     # 162.000 M€ «en 2023», un orden de magnitud imposible) ni de un NIF de órgano utilizable.
@@ -165,14 +165,14 @@ def agregar(todo: pl.DataFrame) -> None:
          / ((pl.col("licitadores") >= 1) & (pl.col("procedimiento") != "7")).sum()).alias("pct_un_licitador"),
         pl.col("licitadores").filter((pl.col("licitadores") >= 1) & (pl.col("procedimiento") != "7")).mean().alias("licitadores_medios"),
     ).join(conc, on="cumun", how="left")
-    pob = pl.read_parquet(SILVER / "conprel_panel.parquet").filter(pl.col("anio") == 2023).select("cumun", "poblacion_conprel")
+    pob = pl.read_parquet(SILVER / "conprel_panel.parquet").filter(pl.col("anio") == min(anio, 2023)).select("cumun", "poblacion_conprel")
     g = g.join(pob, on="cumun", how="left").with_columns((pl.col("importe") / pl.col("poblacion_conprel")).alias("importe_pc"))
-    g.write_parquet(GOLD / "contratos_municipio_2023.parquet")
+    g.write_parquet(GOLD / f"contratos_municipio_{anio}.parquet")
     (WEB / "contratos").mkdir(exist_ok=True)
     cols = ["lotes", "importe", "importe_pc", "pct_negociado_sin_pub", "pct_un_licitador", "licitadores_medios", "hhi", "cuota_max", "adjudicatarios"]
-    (WEB / "contratos" / "municipio_2023.json").write_text(json.dumps({"ids": g["cumun"].to_list(), "cols": {k: [None if v is None or not math.isfinite(v) else round(float(v), 3 if k in ("hhi", "cuota_max") else 1) for v in g[k].to_list()] for k in cols}}, separators=(",", ":")))
+    (WEB / "contratos" / f"municipio_{anio}.json").write_text(json.dumps({"ids": g["cumun"].to_list(), "cols": {k: [None if v is None or not math.isfinite(v) else round(float(v), 3 if k in ("hhi", "cuota_max") else 1) for v in g[k].to_list()] for k in cols}}, separators=(",", ":")))
     res = {
-        "lotes_2023": d.height, "importe_2023": float(d["importe"].sum()),
+        "anio": anio, "lotes_2023": d.height, "importe_2023": float(d["importe"].sum()),
         "por_tipo_organo": d.group_by("tipo_organo").agg(pl.len(), pl.col("importe").sum()).sort("importe", descending=True).to_dicts(),
         "por_procedimiento": d.group_by("procedimiento").agg(pl.len(), pl.col("importe").sum()).sort("importe", descending=True).to_dicts(),
         "municipios_con_contratos": g.height,
@@ -180,10 +180,20 @@ def agregar(todo: pl.DataFrame) -> None:
         "agregadas_excluidas_lotes": excluidas.height,
         "nota": "Solo PLACSP con fecha de adjudicación en 2023. Las plataformas autonómicas agregadas (Cataluña, País Vasco, Andalucía, Madrid CCAA, Galicia, Navarra…) se excluyen por falta de fecha de adjudicación y de NIF del órgano fiables: sus municipios quedan infrarrepresentados.",
     }
-    (WEB / "contratos" / "resumen.json").write_text(json.dumps(res, ensure_ascii=False, indent=1))
+    (WEB / "contratos" / f"resumen_{anio}.json").write_text(json.dumps(res, ensure_ascii=False, indent=1))
+    if anio == 2023:
+        (WEB / "contratos" / "resumen.json").write_text(json.dumps(res, ensure_ascii=False, indent=1))
+    # Serie anual (años procesados)
+    serie_p = WEB / "contratos" / "serie.json"
+    serie = json.loads(serie_p.read_text()) if serie_p.exists() else {}
+    serie[str(anio)] = {"lotes": res["lotes_2023"], "importe": res["importe_2023"], "pct_un_licitador": res["pct_lotes_un_licitador"],
+                        "pct_negociado_sin_pub": float(100 * d.filter(pl.col("procedimiento") == "3")["importe"].sum() / d["importe"].sum())}
+    serie_p.write_text(json.dumps(dict(sorted(serie.items())), indent=1))
     print(json.dumps(res, ensure_ascii=False)[:1200])
 
 
 if __name__ == "__main__":
     import sys
-    build(desde_silver="--silver" in sys.argv)
+    anios = [int(a) for a in sys.argv[1:] if a.isdigit()] or [2023]
+    for a in anios:
+        build(desde_silver="--silver" in sys.argv, anio=a)
