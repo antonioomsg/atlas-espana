@@ -28,7 +28,7 @@ export function Comparador() {
     <div className="space-y-3 p-3">
       <h1 className="text-lg font-semibold">Comparador territorial</h1>
       <div className="panel flex flex-wrap items-center gap-2 p-2">
-        <div className="w-96"><Buscador placeholder="Añadir territorio…" onPick={(r) => setTs((x) => x.length >= 6 || x.some((t) => t.id === r.id && t.nivel === NIV[r.tipo]) ? x : [...x, { nivel: NIV[r.tipo], id: r.id, nombre: r.nombre }])} /></div>
+        <div className="w-96"><Buscador placeholder="Añadir territorio…" onPick={(r) => r.tipo !== 'cp' && setTs((x) => x.length >= 6 || x.some((t) => t.id === r.id && t.nivel === NIV[r.tipo]) ? x : [...x, { nivel: NIV[r.tipo], id: r.id, nombre: r.nombre }])} /></div>
         {ts.map((t) => (
           <span key={t.nivel + t.id} className="flex items-center gap-1 rounded-full bg-zinc-200 px-2 py-0.5 text-xs dark:bg-zinc-800">
             {t.nombre}<button aria-label={`Quitar ${t.nombre}`} onClick={() => setTs((x) => x.filter((y) => y !== t))}>✕</button>

@@ -38,7 +38,7 @@ export function Explorador({ modo }: { modo: 'electoral' | 'socio' }) {
           <option value="">⇩ Exportar CSV…</option>
           {(['ccaa', 'provincia', 'municipio', 'seccion'] as Nivel[]).map((n) => <option key={n} value={n}>{NIVELES_MAPA.find((x) => x.nivel === n)?.label}</option>)}
         </select>
-        <div className="ml-auto w-80"><Buscador onPick={(r) => { setBbox(r.bbox); setSel({ nivel: r.tipo === 'c' ? 'ccaa' : r.tipo === 'p' ? 'provincia' : 'municipio', id: r.id, nombre: r.nombre }) }} /></div>
+        <div className="ml-auto w-80"><Buscador onPick={(r) => { setBbox(r.bbox); if (r.tipo !== 'cp') setSel({ nivel: r.tipo === 'c' ? 'ccaa' : r.tipo === 'p' ? 'provincia' : 'municipio', id: r.id, nombre: r.nombre }) }} /></div>
       </div>
       <div className="flex min-h-0 flex-1 gap-2">
         <div className={`grid min-h-0 flex-1 gap-2 ${comparar ? 'grid-cols-2' : 'grid-cols-1'}`}>
