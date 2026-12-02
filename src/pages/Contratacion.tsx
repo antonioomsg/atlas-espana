@@ -63,6 +63,10 @@ export function Contratacion() {
               { name: 'Importe adjudicado', type: 'bar', yAxisIndex: 1, data: Object.values(serie).map((s) => +(s.importe / 1e9).toFixed(1)), itemStyle: { color: '#3b82f6', opacity: 0.4 } },
             ],
           }} />
+          <div className="mt-1 text-[11px] text-zinc-500">
+            Cómo leer la serie: el crecimiento de lotes e importe se debe en buena parte a que cada vez más órganos publican en PLACSP (la Ley 9/2017 entró en vigor en marzo de 2018), no solo a que se contrate más.
+            2019: incluye las fragatas F-110 de Defensa (4.318 M€, negociado sin publicidad). 2020: compras de emergencia por la pandemia. Se anulan importes de lote superiores a 10.000 M€ por ser errores de grabación (uno en 2020, de 251.520 M€).
+          </div>
         </div>
       )}
       <div className="panel relative min-h-[440px] flex-1 overflow-hidden">

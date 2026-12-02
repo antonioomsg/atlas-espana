@@ -1,4 +1,16 @@
 {
+ "2018": {
+  "lotes": 69281,
+  "importe": 19661375584.82,
+  "pct_un_licitador": 33.92257001647447,
+  "pct_negociado_sin_pub": 12.632088378788467
+ },
+ "2019": {
+  "lotes": 110571,
+  "importe": 30602089583.0,
+  "pct_un_licitador": 34.08254496309387,
+  "pct_negociado_sin_pub": 22.9186570349633
+ },
  "2020": {
   "lotes": 110199,
   "importe": 24644037964.0,
