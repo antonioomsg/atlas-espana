@@ -30,8 +30,8 @@ import statsmodels.formula.api as smf
 
 from pipelines.paths import WEB
 
-ELECCIONES = ["02202307", "07202406", "04202305", "02201911", "07201905", "02201904"]
-CAMBIOS = [("02201911", "02202307")]  # cambio de voto entre generales consecutivas
+ELECCIONES = ["02202611", "02202307", "07202406", "04202305", "02201911", "07201905", "02201904"]
+CAMBIOS = [("02202307", "02202611"), ("02201911", "02202307")]  # cambio de voto entre generales consecutivas
 UMBRAL_PARTIDO = 5.0  # % nacional de votos válidos para entrar en el análisis
 MIN_VALIDOS = 100
 

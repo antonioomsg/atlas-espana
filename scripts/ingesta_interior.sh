@@ -18,5 +18,6 @@ PY=.venv/bin/python
 $PY -m pipelines.interior "$DEST"
 $PY -m pipelines.gold_electoral "$EID"
 [[ "$EID" == 04* ]] && $PY -m pipelines.gold_plenos
+$PY -m pipelines.perfil_voto
 $PY -m pipelines.calidad
 echo "Elección $EID lista en public/data/elecciones/$EID"
