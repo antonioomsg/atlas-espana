@@ -1,8 +1,26 @@
 {
+ "2021": {
+  "lotes": 138271,
+  "importe": 37441730044.8,
+  "pct_un_licitador": 36.48417681665257,
+  "pct_negociado_sin_pub": 13.374508326560283
+ },
+ "2022": {
+  "lotes": 159606,
+  "importe": 46642673966.21,
+  "pct_un_licitador": 41.58645511730423,
+  "pct_negociado_sin_pub": 7.323933977959236
+ },
  "2023": {
   "lotes": 164951,
   "importe": 51676051144.15,
   "pct_un_licitador": 41.7887814066341,
   "pct_negociado_sin_pub": 13.761772709629854
+ },
+ "2024": {
+  "lotes": 180678,
+  "importe": 48355363311.17,
+  "pct_un_licitador": 44.285804575906965,
+  "pct_negociado_sin_pub": 10.707910791880922
  }
 }

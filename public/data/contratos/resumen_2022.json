@@ -1,0 +1,103 @@
+{
+ "anio": 2022,
+ "lotes_2023": 159606,
+ "importe_2023": 46642673966.21,
+ "por_tipo_organo": [
+  {
+   "tipo_organo": "3",
+   "len": 66235,
+   "importe": 13245349850.730005
+  },
+  {
+   "tipo_organo": "1",
+   "len": 23046,
+   "importe": 9997288760.899998
+  },
+  {
+   "tipo_organo": "2",
+   "len": 24391,
+   "importe": 8469647786.760003
+  },
+  {
+   "tipo_organo": "5",
+   "len": 37618,
+   "importe": 8111415192.02
+  },
+  {
+   "tipo_organo": "4",
+   "len": 8316,
+   "importe": 6818972375.8
+  }
+ ],
+ "por_procedimiento": [
+  {
+   "procedimiento": "1",
+   "len": 62510,
+   "importe": 33459088454.04
+  },
+  {
+   "procedimiento": "7",
+   "len": 22898,
+   "importe": 3994148078.0099993
+  },
+  {
+   "procedimiento": "3",
+   "len": 12152,
+   "importe": 3416078646.840001
+  },
+  {
+   "procedimiento": "9",
+   "len": 57037,
+   "importe": 3253396576.4600005
+  },
+  {
+   "procedimiento": "4",
+   "len": 895,
+   "importe": 1510470039.7700002
+  },
+  {
+   "procedimiento": "2",
+   "len": 1407,
+   "importe": 533550104.00999993
+  },
+  {
+   "procedimiento": "100",
+   "len": 2425,
+   "importe": 337869866.3499999
+  },
+  {
+   "procedimiento": "13",
+   "len": 141,
+   "importe": 118460235.59000002
+  },
+  {
+   "procedimiento": "999",
+   "len": 107,
+   "importe": 12413080.690000001
+  },
+  {
+   "procedimiento": "5",
+   "len": 3,
+   "importe": 5845565.34
+  },
+  {
+   "procedimiento": "8",
+   "len": 10,
+   "importe": 1084553.19
+  },
+  {
+   "procedimiento": "12",
+   "len": 20,
+   "importe": 134665.92
+  },
+  {
+   "procedimiento": "10",
+   "len": 1,
+   "importe": 134100.0
+  }
+ ],
+ "municipios_con_contratos": 2941,
+ "pct_lotes_un_licitador": 41.58645511730423,
+ "agregadas_excluidas_lotes": 0,
+ "nota": "Solo PLACSP con fecha de adjudicación en 2023. Las plataformas autonómicas agregadas (Cataluña, País Vasco, Andalucía, Madrid CCAA, Galicia, Navarra…) se excluyen por falta de fecha de adjudicación y de NIF del órgano fiables: sus municipios quedan infrarrepresentados."
+}

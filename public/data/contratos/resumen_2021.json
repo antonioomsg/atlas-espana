@@ -1,0 +1,88 @@
+{
+ "anio": 2021,
+ "lotes_2023": 138271,
+ "importe_2023": 37441730044.8,
+ "por_tipo_organo": [
+  {
+   "tipo_organo": "3",
+   "len": 55927,
+   "importe": 10390265654.209995
+  },
+  {
+   "tipo_organo": "5",
+   "len": 31126,
+   "importe": 9072639408.130001
+  },
+  {
+   "tipo_organo": "1",
+   "len": 19956,
+   "importe": 7650479896.240002
+  },
+  {
+   "tipo_organo": "2",
+   "len": 23240,
+   "importe": 5640609905.430001
+  },
+  {
+   "tipo_organo": "4",
+   "len": 8022,
+   "importe": 4687735180.79
+  }
+ ],
+ "por_procedimiento": [
+  {
+   "procedimiento": "1",
+   "len": 57743,
+   "importe": 23099767587.709995
+  },
+  {
+   "procedimiento": "3",
+   "len": 11365,
+   "importe": 5007647302.450001
+  },
+  {
+   "procedimiento": "4",
+   "len": 1020,
+   "importe": 3532193234.67
+  },
+  {
+   "procedimiento": "9",
+   "len": 48753,
+   "importe": 2558968557.5
+  },
+  {
+   "procedimiento": "7",
+   "len": 16078,
+   "importe": 2267837941.4900002
+  },
+  {
+   "procedimiento": "100",
+   "len": 2229,
+   "importe": 420624189.64
+  },
+  {
+   "procedimiento": "2",
+   "len": 873,
+   "importe": 252274786.35000005
+  },
+  {
+   "procedimiento": "13",
+   "len": 160,
+   "importe": 244689892.77
+  },
+  {
+   "procedimiento": "5",
+   "len": 4,
+   "importe": 55883689.28
+  },
+  {
+   "procedimiento": "999",
+   "len": 46,
+   "importe": 1842862.94
+  }
+ ],
+ "municipios_con_contratos": 2731,
+ "pct_lotes_un_licitador": 36.48417681665257,
+ "agregadas_excluidas_lotes": 0,
+ "nota": "Solo PLACSP con fecha de adjudicación en 2023. Las plataformas autonómicas agregadas (Cataluña, País Vasco, Andalucía, Madrid CCAA, Galicia, Navarra…) se excluyen por falta de fecha de adjudicación y de NIF del órgano fiables: sus municipios quedan infrarrepresentados."
+}

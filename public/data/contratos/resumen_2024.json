@@ -1,0 +1,138 @@
+{
+ "anio": 2024,
+ "lotes_2023": 180678,
+ "importe_2023": 48355363311.17,
+ "por_tipo_organo": [
+  {
+   "tipo_organo": "1",
+   "len": 25517,
+   "importe": 12421445594.3
+  },
+  {
+   "tipo_organo": "3",
+   "len": 71040,
+   "importe": 11964671509.230001
+  },
+  {
+   "tipo_organo": "2",
+   "len": 25725,
+   "importe": 8527430923.120001
+  },
+  {
+   "tipo_organo": "6",
+   "len": 11117,
+   "importe": 6460970839.769999
+  },
+  {
+   "tipo_organo": "9",
+   "len": 24459,
+   "importe": 4392500029.630001
+  },
+  {
+   "tipo_organo": "7",
+   "len": 7376,
+   "importe": 2263148510.07
+  },
+  {
+   "tipo_organo": "8",
+   "len": 7410,
+   "importe": 1117305192.8600001
+  },
+  {
+   "tipo_organo": "11",
+   "len": 2847,
+   "importe": 647031048.68
+  },
+  {
+   "tipo_organo": "10",
+   "len": 1601,
+   "importe": 224295376.94000003
+  },
+  {
+   "tipo_organo": "12",
+   "len": 1300,
+   "importe": 170666673.34000003
+  },
+  {
+   "tipo_organo": "5",
+   "len": 2025,
+   "importe": 129987826.51000004
+  },
+  {
+   "tipo_organo": "4",
+   "len": 261,
+   "importe": 35909786.72
+  }
+ ],
+ "por_procedimiento": [
+  {
+   "procedimiento": "1",
+   "len": 82671,
+   "importe": 35397306223.02999
+  },
+  {
+   "procedimiento": "3",
+   "len": 14427,
+   "importe": 5177849166.45
+  },
+  {
+   "procedimiento": "9",
+   "len": 60675,
+   "importe": 3237870509.0099998
+  },
+  {
+   "procedimiento": "4",
+   "len": 672,
+   "importe": 1321839944.5
+  },
+  {
+   "procedimiento": "7",
+   "len": 7903,
+   "importe": 1161753852.4099998
+  },
+  {
+   "procedimiento": "2",
+   "len": 6622,
+   "importe": 936273904.5000002
+  },
+  {
+   "procedimiento": "100",
+   "len": 6782,
+   "importe": 659178019.0200001
+  },
+  {
+   "procedimiento": "13",
+   "len": 674,
+   "importe": 443151938.4099999
+  },
+  {
+   "procedimiento": "999",
+   "len": 217,
+   "importe": 13503564.030000001
+  },
+  {
+   "procedimiento": "5",
+   "len": 2,
+   "importe": 3793795.0
+  },
+  {
+   "procedimiento": "8",
+   "len": 28,
+   "importe": 2698664.2899999996
+  },
+  {
+   "procedimiento": "10",
+   "len": 1,
+   "importe": 130000.0
+  },
+  {
+   "procedimiento": "12",
+   "len": 4,
+   "importe": 13730.52
+  }
+ ],
+ "municipios_con_contratos": 3170,
+ "pct_lotes_un_licitador": 44.285804575906965,
+ "agregadas_excluidas_lotes": 0,
+ "nota": "Solo PLACSP con fecha de adjudicación en 2023. Las plataformas autonómicas agregadas (Cataluña, País Vasco, Andalucía, Madrid CCAA, Galicia, Navarra…) se excluyen por falta de fecha de adjudicación y de NIF del órgano fiables: sus municipios quedan infrarrepresentados."
+}
