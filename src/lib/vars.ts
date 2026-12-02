@@ -1,5 +1,5 @@
 import type { Columnar, EleccionMeta, Nivel } from './data'
-import { getElec, getElecMeta, getSocio } from './data'
+import { getElec, getElecMeta, getJSON, getSocio } from './data'
 
 export interface Variable {
   key: string
@@ -10,6 +10,7 @@ export interface Variable {
   denominador?: string
   digits?: number
   categorica?: boolean
+  categorias?: string[]
 }
 
 const ADRH = 'INE · Atlas de Distribución de Renta de los Hogares (ingresos 2022)'
@@ -74,7 +75,22 @@ export function elecVars(meta: EleccionMeta): Variable[] {
 export interface Serie { ids: string[]; values: (number | null)[]; pesos: (number | null)[] }
 
 /** Devuelve la serie de una variable para un nivel, alineada con `ids`. */
+export const PLENOS = ['04201505', '04201905', '04202305']
+export const FAMILIAS_PLENO = ['PP', 'PSOE', 'JUNTS', 'CiU', 'CM', 'ERC', 'EH Bildu', 'EAJ-PNV', 'BNG', 'Cs', 'CCa', 'Otra candidatura', 'Sin mayoría absoluta']
+
 export async function serie(key: string, nivel: Nivel, eid: string | null): Promise<Serie> {
+  if (key.startsWith('pol:')) {
+    // Partido con mayoría absoluta de concejales (estimación del gobierno municipal). Solo nivel municipio.
+    const e = key.slice(4)
+    const d = await getJSON<{ ids: string[]; cols: Record<string, number[]>; primera: string[] }>(`politica/plenos_${e}.json`)
+    if (nivel !== 'municipio') return { ids: [], values: [], pesos: [] }
+    const values = d.ids.map((_, i) => {
+      if (!d.cols.mayoria_absoluta[i]) return FAMILIAS_PLENO.length - 1
+      const k = FAMILIAS_PLENO.indexOf(d.primera[i])
+      return k >= 0 && k < FAMILIAS_PLENO.length - 2 ? k : FAMILIAS_PLENO.length - 2
+    })
+    return { ids: d.ids, values, pesos: d.cols.concejales }
+  }
   const socio = await getSocio(nivel)
   if (!key.startsWith('e:')) {
     return { ids: socio.ids, values: socio.cols[key] ?? socio.ids.map(() => null), pesos: socio.cols.poblacion }

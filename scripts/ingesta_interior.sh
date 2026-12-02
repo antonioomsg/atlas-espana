@@ -17,5 +17,6 @@ EID=$(basename "$ZIP" | sed -E 's/^([0-9]{8})_MESA.*/\1/')
 PY=.venv/bin/python
 $PY -m pipelines.interior "$DEST"
 $PY -m pipelines.gold_electoral "$EID"
+[[ "$EID" == 04* ]] && $PY -m pipelines.gold_plenos
 $PY -m pipelines.calidad
 echo "Elección $EID lista en public/data/elecciones/$EID"

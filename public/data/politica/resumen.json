@@ -1,0 +1,343 @@
+{
+ "legislaturas": [
+  {
+   "eleccion": "04201505",
+   "municipios": 5385,
+   "concejales": 56669,
+   "con_mayoria_absoluta": 3691,
+   "mayorias_por_partido": [
+    {
+     "primera": "PP",
+     "len": 1341
+    },
+    {
+     "primera": "PSOE",
+     "len": 1280
+    },
+    {
+     "primera": "CiU",
+     "len": 230
+    },
+    {
+     "primera": "EH Bildu",
+     "len": 82
+    },
+    {
+     "primera": "EAJ-PNV",
+     "len": 64
+    },
+    {
+     "primera": "ERC",
+     "len": 60
+    },
+    {
+     "primera": "PAR",
+     "len": 38
+    },
+    {
+     "primera": "IULV-CA",
+     "len": 28
+    },
+    {
+     "primera": "P.R.C.",
+     "len": 21
+    },
+    {
+     "primera": "Cs",
+     "len": 15
+    },
+    {
+     "primera": "COMPROMÍS",
+     "len": 14
+    },
+    {
+     "primera": "BNG",
+     "len": 13
+    }
+   ]
+  },
+  {
+   "eleccion": "04201905",
+   "municipios": 5291,
+   "concejales": 55830,
+   "con_mayoria_absoluta": 3868,
+   "mayorias_por_partido": [
+    {
+     "primera": "PSOE",
+     "len": 1487
+    },
+    {
+     "primera": "PP",
+     "len": 1185
+    },
+    {
+     "primera": "JUNTS",
+     "len": 202
+    },
+    {
+     "primera": "EH Bildu",
+     "len": 92
+    },
+    {
+     "primera": "ERC",
+     "len": 81
+    },
+    {
+     "primera": "EAJ-PNV",
+     "len": 72
+    },
+    {
+     "primera": "Cs",
+     "len": 45
+    },
+    {
+     "primera": "P.R.C.",
+     "len": 29
+    },
+    {
+     "primera": "PAR",
+     "len": 28
+    },
+    {
+     "primera": "ADELANTE",
+     "len": 22
+    },
+    {
+     "primera": "BNG",
+     "len": 14
+    },
+    {
+     "primera": "NA+",
+     "len": 14
+    }
+   ]
+  },
+  {
+   "eleccion": "04202305",
+   "municipios": 5272,
+   "concejales": 55880,
+   "con_mayoria_absoluta": 3902,
+   "mayorias_por_partido": [
+    {
+     "primera": "PP",
+     "len": 1469
+    },
+    {
+     "primera": "PSOE",
+     "len": 1261
+    },
+    {
+     "primera": "CM",
+     "len": 195
+    },
+    {
+     "primera": "EH Bildu",
+     "len": 112
+    },
+    {
+     "primera": "ERC",
+     "len": 59
+    },
+    {
+     "primera": "EAJ-PNV",
+     "len": 52
+    },
+    {
+     "primera": "CON ANDALUCÍA",
+     "len": 25
+    },
+    {
+     "primera": "P.R.C.",
+     "len": 24
+    },
+    {
+     "primera": "Cs",
+     "len": 21
+    },
+    {
+     "primera": "ACORD PER GUANYAR",
+     "len": 19
+    },
+    {
+     "primera": "BNG",
+     "len": 18
+    },
+    {
+     "primera": "PAR",
+     "len": 16
+    }
+   ]
+  }
+ ],
+ "transiciones": [
+  {
+   "de": "04201505",
+   "a": "04201905",
+   "municipios_comparables": 5249,
+   "con_mayoria_en_ambas": 3123,
+   "alternancias": 850,
+   "flujos": [
+    {
+     "antes": "CiU",
+     "despues": "JUNTS",
+     "len": 152
+    },
+    {
+     "antes": "PP",
+     "despues": "PSOE",
+     "len": 121
+    },
+    {
+     "antes": "PSOE",
+     "despues": "PP",
+     "len": 78
+    },
+    {
+     "antes": "PSOE",
+     "despues": "Cs",
+     "len": 10
+    },
+    {
+     "antes": "IULV-CA",
+     "despues": "ADELANTE",
+     "len": 10
+    },
+    {
+     "antes": "PAR",
+     "despues": "PSOE",
+     "len": 9
+    },
+    {
+     "antes": "CiU",
+     "despues": "ERC",
+     "len": 8
+    },
+    {
+     "antes": "UPN",
+     "despues": "NA+",
+     "len": 7
+    },
+    {
+     "antes": "COMPROMÍS",
+     "despues": "COMPROMÍS M",
+     "len": 7
+    },
+    {
+     "antes": "PP",
+     "despues": "Cs",
+     "len": 7
+    },
+    {
+     "antes": "COMPROMÍS",
+     "despues": "COMPROMIS MUNICIPAL",
+     "len": 6
+    },
+    {
+     "antes": "IULV-CA",
+     "despues": "IU ANDALUCÍ",
+     "len": 6
+    },
+    {
+     "antes": "CIU",
+     "despues": "JUNTS",
+     "len": 6
+    },
+    {
+     "antes": "EAJ-PNV",
+     "despues": "EH Bildu",
+     "len": 4
+    },
+    {
+     "antes": "PA",
+     "despues": "AxSI",
+     "len": 4
+    }
+   ]
+  },
+  {
+   "de": "04201905",
+   "a": "04202305",
+   "municipios_comparables": 5216,
+   "con_mayoria_en_ambas": 3301,
+   "alternancias": 962,
+   "flujos": [
+    {
+     "antes": "PSOE",
+     "despues": "PP",
+     "len": 173
+    },
+    {
+     "antes": "JUNTS",
+     "despues": "CM",
+     "len": 130
+    },
+    {
+     "antes": "PP",
+     "despues": "PSOE",
+     "len": 71
+    },
+    {
+     "antes": "Cs",
+     "despues": "PP",
+     "len": 17
+    },
+    {
+     "antes": "EAJ-PNV",
+     "despues": "EH Bildu",
+     "len": 13
+    },
+    {
+     "antes": "ADELANTE",
+     "despues": "CON ANDALUCÍA",
+     "len": 12
+    },
+    {
+     "antes": "COMPROMIS MUNICIPAL",
+     "despues": "ACORD PER GUANYAR",
+     "len": 8
+    },
+    {
+     "antes": "COMPROMÍS M",
+     "despues": "ACORD PER GUANYAR",
+     "len": 8
+    },
+    {
+     "antes": "NA+",
+     "despues": "UPN",
+     "len": 7
+    },
+    {
+     "antes": "PAR",
+     "despues": "CS-TÚ ARAGÓN",
+     "len": 6
+    },
+    {
+     "antes": "PAR",
+     "despues": "PP",
+     "len": 5
+    },
+    {
+     "antes": "IU ANDALUCÍ",
+     "despues": "CON ANDALUCÍA",
+     "len": 5
+    },
+    {
+     "antes": "ERC",
+     "despues": "CM",
+     "len": 5
+    },
+    {
+     "antes": "IU-IAS",
+     "despues": "IU-MÁS PAÍS-IAS",
+     "len": 4
+    },
+    {
+     "antes": "EH Bildu",
+     "despues": "EAJ-PNV",
+     "len": 4
+    }
+   ]
+  }
+ ],
+ "nota": "Gobierno inferido solo con mayoría absoluta de concejales (estimación). Sin investiduras oficiales."
+}

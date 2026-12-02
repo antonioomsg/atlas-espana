@@ -9,12 +9,13 @@ import { Comparador } from './pages/Comparador'
 import { Historico } from './pages/Historico'
 import { Simulador } from './pages/Simulador'
 import { Metodologia } from './pages/Metodologia'
+import { Politica } from './pages/Politica'
 import { ErrorBoundary } from './components/ErrorBoundary'
 
 const RUTAS = [
   ['resumen', 'Resumen nacional', '◎'], ['electoral', 'Explorador electoral', '▦'], ['socio', 'Explorador socioeconómico', '◫'],
   ['laboral', 'Mercado laboral', '⚒'], ['correlaciones', 'Correlaciones', '∿'], ['comparador', 'Comparador territorial', '⇄'],
-  ['historico', 'Histórico electoral', '⟲'], ['simulador', 'Simulador de escaños', '◐'], ['metodologia', 'Metodología y fuentes', 'ⓘ'],
+  ['historico', 'Histórico electoral', '⟲'], ['politica', 'Gobiernos municipales', '⚑'], ['simulador', 'Simulador de escaños', '◐'], ['metodologia', 'Metodología y fuentes', 'ⓘ'],
 ] as const
 type Ruta = (typeof RUTAS)[number][0]
 
@@ -71,6 +72,7 @@ export default function App() {
               {ruta === 'correlaciones' && <Correlaciones />}
               {ruta === 'comparador' && <Comparador />}
               {ruta === 'historico' && <Historico />}
+              {ruta === 'politica' && <Politica />}
               {ruta === 'simulador' && <Simulador />}
               {ruta === 'metodologia' && <Metodologia />}
             </ErrorBoundary>

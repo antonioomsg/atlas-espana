@@ -131,7 +131,10 @@ export function MapView({ variable, eid, diverge, onSelect, onLeyenda, onCamara,
         const s = await serie(variable.key, lvl, eid)
         if (cancel) return
         let breaks: number[] = [], colores: string[] = [], etiquetas: string[] | undefined
-        if (variable.categorica && eid) {
+        if (variable.categorias) {
+          etiquetas = variable.categorias
+          colores = variable.categorias.map((c, i) => (c.startsWith('Sin mayor') ? '#3f3f46' : c.startsWith('Otra') ? '#a1a1aa' : colorPartido(c, i)))
+        } else if (variable.categorica && eid) {
           const meta = await getElecMeta(eid)
           etiquetas = meta.partidos.map((p) => p.siglas)
           colores = meta.partidos.map((p, i) => colorPartido(p.siglas, i))
