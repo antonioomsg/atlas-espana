@@ -5,7 +5,7 @@ export interface Columnar {
   cols: Record<string, (number | null)[]>
   index?: Map<string, number>
 }
-export interface PartidoMeta { id: string; siglas: string; nombre: string; votos: number; escanos: number }
+export interface PartidoMeta { id: string; siglas: string; familia?: string; nombre: string; votos: number; escanos: number }
 export interface EleccionMeta {
   id: string
   tipo?: string

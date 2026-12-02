@@ -23,7 +23,13 @@ export function EstadoProvider({ children }: { children: ReactNode }) {
     })
   }, [])
   useEffect(() => { if (eid) getElecMeta(eid).then(setMeta).catch(() => setMeta(null)) }, [eid])
-  const vars = useMemo(() => [...(meta ? elecVars(meta) : []), ...SOCIO_VARS], [meta])
+  const anterior = useMemo(() => {
+    if (!eid) return null
+    const mismos = catalogo.elecciones.filter((e) => e.id.slice(0, 2) === eid.slice(0, 2))
+    const i = mismos.findIndex((e) => e.id === eid)
+    return i > 0 ? mismos[i - 1] : null
+  }, [catalogo, eid])
+  const vars = useMemo(() => [...(meta ? elecVars(meta, anterior) : []), ...SOCIO_VARS], [meta, anterior])
   return <Ctx.Provider value={{ catalogo, eid, setEid, meta, geo, vars, cargando }}>{children}</Ctx.Provider>
 }
 export const useAtlas = () => useContext(Ctx)

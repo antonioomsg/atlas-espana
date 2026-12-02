@@ -139,8 +139,16 @@ export function MapView({ variable, eid, diverge, onSelect, onLeyenda, onCamara,
           etiquetas = meta.partidos.map((p) => p.siglas)
           colores = meta.partidos.map((p, i) => colorPartido(p.siglas, i))
         } else {
-          breaks = cuantiles(s.values, 7)
-          colores = diverge ? DIVERGENTE : SECUENCIAL
+          if (variable.divergente) {
+            // Escala simétrica alrededor de 0 (p95 del valor absoluto)
+            const abs = s.values.filter((x): x is number => x != null && Number.isFinite(x)).map(Math.abs).sort((p, q) => p - q)
+            const a = abs.length ? Math.max(0.5, abs[Math.floor(abs.length * 0.95)]) : 1
+            breaks = [-a, (-2 * a) / 3, -a / 3, a / 3, (2 * a) / 3, a].map((x) => Math.round(x * 10) / 10)
+            colores = DIVERGENTE
+          } else {
+            breaks = cuantiles(s.values, 7)
+            colores = diverge ? DIVERGENTE : SECUENCIAL
+          }
         }
         const valores = new Map<string, number | null>()
         s.ids.forEach((id, i) => {
@@ -202,7 +210,7 @@ export function LeyendaView({ l, variable }: { l: Leyenda | null; variable: Vari
           <div className="mt-0.5 flex justify-between font-mono text-[10px] text-zinc-500">
             {l.breaks.filter((_, i) => i % 2 === 0).map((b, i) => <span key={i}>{fmt(b, b > 100 ? 0 : 1)}</span>)}
           </div>
-          <div className="mt-0.5 text-[10px] text-zinc-500">Septiles · {variable.unidad}</div>
+          <div className="mt-0.5 text-[10px] text-zinc-500">{variable.divergente ? 'Escala simétrica en torno a 0' : 'Septiles'} · {variable.unidad}</div>
         </div>
       )}
       <div className="mt-1 flex items-center gap-1 text-[10px] text-zinc-500"><span className="inline-block h-2.5 w-2.5" style={{ background: SIN_DATO }} />Sin dato</div>

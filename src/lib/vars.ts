@@ -11,6 +11,7 @@ export interface Variable {
   digits?: number
   categorica?: boolean
   categorias?: string[]
+  divergente?: boolean
 }
 
 const ADRH = 'INE · Atlas de Distribución de Renta de los Hogares (ingresos 2022)'
@@ -56,7 +57,7 @@ export const SOCIO_VARS: Variable[] = [
   { key: 'pct_unipersonal', label: 'Hogares unipersonales', grupo: 'Hogares', unidad: '%', fuente: ADRH, denominador: 'Hogares' },
 ]
 
-export function elecVars(meta: EleccionMeta): Variable[] {
+export function elecVars(meta: EleccionMeta, anterior?: { id: string; nombre: string } | null): Variable[] {
   const f = 'Ministerio del Interior · resultados por mesa'
   const v: Variable[] = [
     { key: 'e:participacion', label: 'Participación', grupo: 'Electoral', unidad: '%', fuente: f, denominador: 'Censo de escrutinio (residentes)' },
@@ -66,6 +67,10 @@ export function elecVars(meta: EleccionMeta): Variable[] {
     { key: 'e:censo', label: 'Electores (censo)', grupo: 'Electoral', unidad: 'electores', fuente: f, digits: 0 },
     { key: 'e:ganador', label: 'Candidatura más votada', grupo: 'Electoral', unidad: '', fuente: f, categorica: true },
   ]
+  if (anterior) {
+    v.push({ key: `e:dpart:${anterior.id}`, label: `Variación de la participación vs ${anterior.nombre}`, grupo: 'Variación vs elección anterior', unidad: 'pp', fuente: f, divergente: true, denominador: 'Censo de escrutinio en cada elección' })
+    for (const p of meta.partidos) if (p.id !== 'OTROS') v.push({ key: `e:dp:${anterior.id}:${p.id}`, label: `Variación de ${p.siglas} vs ${anterior.nombre}`, grupo: 'Variación vs elección anterior', unidad: 'pp', fuente: f + ' · emparejado por familia de partido', divergente: true, denominador: 'Votos válidos en cada elección' })
+  }
   for (const p of meta.partidos) {
     v.push({ key: `e:p:${p.id}`, label: `Voto a ${p.siglas}`, grupo: 'Voto por candidatura', unidad: '% válidos', fuente: f, denominador: 'Votos válidos (candidaturas + blancos)' })
   }
@@ -96,6 +101,17 @@ export async function serie(key: string, nivel: Nivel, eid: string | null): Prom
     return { ids: socio.ids, values: socio.cols[key] ?? socio.ids.map(() => null), pesos: socio.cols.poblacion }
   }
   if (!eid) throw new Error('Sin elección cargada')
+  if (key.startsWith('e:dp:') || key.startsWith('e:dpart:')) {
+    // Variación en puntos porcentuales respecto a otra elección, en el mismo territorio (ids iguales).
+    const partes = key.split(':'), prev = partes[2], pid = partes[3]
+    const [a, b, ma, mb] = await Promise.all([getElec(eid, nivel), getElec(prev, nivel), getElecMeta(eid), getElecMeta(prev)])
+    const fam = ma.partidos.find((p) => p.id === pid)?.familia
+    const pidPrev = pid ? mb.partidos.find((p) => p.familia === fam)?.id : undefined
+    const va = elecValues(a, pid ? `e:p:${pid}` : 'e:participacion', ma)
+    const vb = pid && !pidPrev ? null : elecValues(b, pid ? `e:p:${pidPrev}` : 'e:participacion', mb)
+    const mapB = new Map(b.ids.map((id, i) => [id, vb ? vb[i] : null]))
+    return { ids: a.ids, values: a.ids.map((id, i) => { const x = va[i], y = mapB.get(id); return x == null || y == null ? null : x - y }), pesos: a.cols.censo }
+  }
   const e = await getElec(eid, nivel)
   return { ids: e.ids, values: elecValues(e, key, await getElecMeta(eid)), pesos: e.cols.censo }
 }

@@ -5,6 +5,7 @@
   {
    "id": "004253",
    "siglas": "P.P.",
+   "familia": "PP",
    "nombre": "PARTIDO POPULAR",
    "votos": 5977941,
    "escanos": 17370
@@ -12,6 +13,7 @@
   {
    "id": "004319",
    "siglas": "P.S.O.E.",
+   "familia": "PSOE",
    "nombre": "PARTIDO SOCIALISTA OBRERO ESPAÑOL",
    "votos": 5548507,
    "escanos": 17945
@@ -19,6 +21,7 @@
   {
    "id": "001456",
    "siglas": "C's",
+   "familia": "Cs",
    "nombre": "CIUDADANOS-PARTIDO DE LA CIUDADANIA",
    "votos": 1466090,
    "escanos": 1348
@@ -26,6 +29,7 @@
   {
    "id": "003201",
    "siglas": "IULV-CA",
+   "familia": "IULV-CA",
    "nombre": "IZQUIERDA UNIDA LOS VERDES-CONVOCATORIA POR ANDALU",
    "votos": 998688,
    "escanos": 1970
@@ -33,6 +37,7 @@
   {
    "id": "001883",
    "siglas": "CiU",
+   "familia": "CiU",
    "nombre": "CONVERGÈNCIA I UNIÓ",
    "votos": 661365,
    "escanos": 2878
@@ -40,6 +45,7 @@
   {
    "id": "000806",
    "siglas": "AhoraMadrid",
+   "familia": "AhoraMadrid",
    "nombre": "AHORA MADRID",
    "votos": 519210,
    "escanos": 20
@@ -47,6 +53,7 @@
   {
    "id": "002115",
    "siglas": "ERC-AM",
+   "familia": "ERC",
    "nombre": "ESQUERRA REPUBLICANA DE CATALUNYA-ACORD MUNICIPAL",
    "votos": 507740,
    "escanos": 2149
@@ -54,6 +61,7 @@
   {
    "id": "001551",
    "siglas": "COMPROMÍS",
+   "familia": "COMPROMÍS",
    "nombre": "COMPROMÍS PER VALÈNCIA: COMPROMÍS",
    "votos": 382703,
    "escanos": 717
@@ -61,6 +69,7 @@
   {
    "id": "005426",
    "siglas": "BARCELONA E",
+   "familia": "BARCELONA E",
    "nombre": "BARCELONA EN COMÚ (GUANYEM BARCELONA)-ENTESA",
    "votos": 366793,
    "escanos": 354
@@ -68,6 +77,7 @@
   {
    "id": "002243",
    "siglas": "EAJ-PNV",
+   "familia": "EAJ-PNV",
    "nombre": "EUZKO ALDERDI JELTZALEA-PARTIDO NACIONALISTA VASCO",
    "votos": 359728,
    "escanos": 990
@@ -75,6 +85,7 @@
   {
    "id": "002240",
    "siglas": "EH BILDU",
+   "familia": "EH Bildu",
    "nombre": "EUSKAL HERRIA BILDU",
    "votos": 308626,
    "escanos": 1156
@@ -82,6 +93,7 @@
   {
    "id": "005163",
    "siglas": "UPyD",
+   "familia": "UPyD",
    "nombre": "UNIÓN PROGRESO Y DEMOCRACIA",
    "votos": 232863,
    "escanos": 115
@@ -89,6 +101,7 @@
   {
    "id": "001294",
    "siglas": "CUP Capgire",
+   "familia": "CUP",
    "nombre": "CANDIDATURA D'UNITAT POPULAR CAPGIREM BARCELONA-PO",
    "votos": 221736,
    "escanos": 358
@@ -96,6 +109,7 @@
   {
    "id": "001182",
    "siglas": "B.N.G.",
+   "familia": "BNG",
    "nombre": "BLOQUE NACIONALISTA GALEGO-ASEMBLEAS ABERTAS",
    "votos": 190051,
    "escanos": 468
@@ -103,6 +117,7 @@
   {
    "id": "001508",
    "siglas": "CCa-PNC",
+   "familia": "CCa",
    "nombre": "COALICION CANARIA-PARTIDO NACIONALISTA CANARIO",
    "votos": 151387,
    "escanos": 300
@@ -110,6 +125,7 @@
   {
    "id": "004100",
    "siglas": "PA",
+   "familia": "PA",
    "nombre": "PARTIDO ANDALUCISTA",
    "votos": 151110,
    "escanos": 317
@@ -117,6 +133,7 @@
   {
    "id": "003648",
    "siglas": "ZGZ",
+   "familia": "ZGZ",
    "nombre": "ZARAGOZA EN COMUN - ZGZ",
    "votos": 87326,
    "escanos": 39
@@ -124,6 +141,7 @@
   {
    "id": "005109",
    "siglas": "UPN",
+   "familia": "UPN",
    "nombre": "UNIÓN DEL PUEBLO NAVARRO",
    "votos": 81055,
    "escanos": 261
@@ -131,6 +149,7 @@
   {
    "id": "004036",
    "siglas": "NC-FA",
+   "familia": "NC-FA",
    "nombre": "NUEVA CANARIAS-FRENTE AMPLIO",
    "votos": 75010,
    "escanos": 90
@@ -138,6 +157,7 @@
   {
    "id": "004277",
    "siglas": "P.R.C.",
+   "familia": "P.R.C.",
    "nombre": "PARTIDO REGIONALISTA DE CANTABRIA",
    "votos": 71732,
    "escanos": 314
@@ -145,6 +165,7 @@
   {
    "id": "002305",
    "siglas": "FAC",
+   "familia": "FAC",
    "nombre": "Foro de Ciudadanos",
    "votos": 65557,
    "escanos": 83
@@ -152,6 +173,7 @@
   {
    "id": "005373",
    "siglas": "VOX",
+   "familia": "VOX",
    "nombre": "VOX",
    "votos": 60668,
    "escanos": 14
@@ -159,6 +181,7 @@
   {
    "id": "003302",
    "siglas": "TOMA LA PAL",
+   "familia": "TOMA LA PAL",
    "nombre": "VALLADOLID TOMA LA PALABRA",
    "votos": 55840,
    "escanos": 66
@@ -166,6 +189,7 @@
   {
    "id": "004103",
    "siglas": "PACMA",
+   "familia": "PACMA",
    "nombre": "PARTIDO ANIMALISTA CONTRA EL MALTRATO ANIMAL",
    "votos": 55707,
    "escanos": 0
@@ -173,6 +197,7 @@
   {
    "id": "OTROS",
    "siglas": "Otros",
+   "familia": "OTROS",
    "nombre": "Resto de candidaturas",
    "votos": 3251900,
    "escanos": 0

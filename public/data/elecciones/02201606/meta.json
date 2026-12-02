@@ -5,6 +5,7 @@
   {
    "id": "000068",
    "siglas": "PP",
+   "familia": "PP",
    "nombre": "PARTIDO POPULAR",
    "votos": 7941236,
    "escanos": 137
@@ -12,6 +13,7 @@
   {
    "id": "000077",
    "siglas": "PSOE",
+   "familia": "PSOE",
    "nombre": "PARTIDO SOCIALISTA OBRERO ESPAÑOL",
    "votos": 5443846,
    "escanos": 85
@@ -19,6 +21,7 @@
   {
    "id": "000059",
    "siglas": "PODEMOS-IU-",
+   "familia": "PODEMOS-IU-",
    "nombre": "UNIDOS PODEMOS POR ANDALUCÍA",
    "votos": 3227123,
    "escanos": 45
@@ -26,6 +29,7 @@
   {
    "id": "000013",
    "siglas": "C's",
+   "familia": "Cs",
    "nombre": "CIUDADANOS-PARTIDO DE LA CIUDADANÍA",
    "votos": 3141570,
    "escanos": 32
@@ -33,6 +37,7 @@
   {
    "id": "000022",
    "siglas": "ECP",
+   "familia": "ECP",
    "nombre": "EN COMÚ PODEM-GUANYEM EL CANVI",
    "votos": 853102,
    "escanos": 12
@@ -40,6 +45,7 @@
   {
    "id": "000055",
    "siglas": "PODEMOS-COM",
+   "familia": "PODEMOS-COM",
    "nombre": "COMPROMÍS-PODEMOS-EUPV: A LA VALENCIANA",
    "votos": 659771,
    "escanos": 9
@@ -47,6 +53,7 @@
   {
    "id": "000025",
    "siglas": "ERC-CATSÍ",
+   "familia": "ERC",
    "nombre": "ESQUERRA REPUBLICANA/CATALUNYA SÍ",
    "votos": 632234,
    "escanos": 9
@@ -54,6 +61,7 @@
   {
    "id": "000010",
    "siglas": "CDC",
+   "familia": "CDC",
    "nombre": "CONVERGÈNCIA DEMOCRÀTICA DE CATALUNYA",
    "votos": 483488,
    "escanos": 8
@@ -61,6 +69,7 @@
   {
    "id": "000056",
    "siglas": "PODEMOS-EN MAREA-ANOVA-EU",
+   "familia": "PODEMOS-EN MAREA-ANOVA-EU",
    "nombre": "EN MAREA",
    "votos": 347542,
    "escanos": 5
@@ -68,6 +77,7 @@
   {
    "id": "000016",
    "siglas": "EAJ-PNV",
+   "familia": "EAJ-PNV",
    "nombre": "EUZKO ALDERDI JELTZALEA-PARTIDO NACIONALISTA VASCO",
    "votos": 287014,
    "escanos": 5
@@ -75,6 +85,7 @@
   {
    "id": "000041",
    "siglas": "PACMA",
+   "familia": "PACMA",
    "nombre": "PARTIDO ANIMALISTA CONTRA EL MALTRATO ANIMAL",
    "votos": 286702,
    "escanos": 0
@@ -82,6 +93,7 @@
   {
    "id": "000023",
    "siglas": "EH Bildu",
+   "familia": "EH Bildu",
    "nombre": "EUSKAL HERRIA BILDU",
    "votos": 184713,
    "escanos": 2
@@ -89,6 +101,7 @@
   {
    "id": "000007",
    "siglas": "CCa-PNC",
+   "familia": "CCa",
    "nombre": "COALICIÓN CANARIA-PARTIDO NACIONALISTA CANARIO",
    "votos": 78253,
    "escanos": 1
@@ -96,6 +109,7 @@
   {
    "id": "000081",
    "siglas": "RECORTES CERO-GRUPO VERDE",
+   "familia": "RECORTES CERO-GRUPO VERDE",
    "nombre": "RECORTES CERO-GRUPO VERDE",
    "votos": 51907,
    "escanos": 0
@@ -103,6 +117,7 @@
   {
    "id": "000093",
    "siglas": "UPyD",
+   "familia": "UPyD",
    "nombre": "UNIÓN PROGRESO Y DEMOCRACIA",
    "votos": 50247,
    "escanos": 0
@@ -110,6 +125,7 @@
   {
    "id": "000094",
    "siglas": "VOX",
+   "familia": "VOX",
    "nombre": "VOX",
    "votos": 47182,
    "escanos": 0
@@ -117,6 +133,7 @@
   {
    "id": "000005",
    "siglas": "BNG-NÓS",
+   "familia": "BNG-NÓS",
    "nombre": "BNG-NÓS CANDIDATURA GALEGA",
    "votos": 45252,
    "escanos": 0
@@ -124,6 +141,7 @@
   {
    "id": "000049",
    "siglas": "PCPE",
+   "familia": "PCPE",
    "nombre": "PARTIDO COMUNISTA DE LOS PUEBLOS DE ESPAÑA",
    "votos": 26627,
    "escanos": 0
@@ -131,6 +149,7 @@
   {
    "id": "000030",
    "siglas": "GBAI",
+   "familia": "GBAI",
    "nombre": "GEROA BAI",
    "votos": 14343,
    "escanos": 0
@@ -138,6 +157,7 @@
   {
    "id": "000017",
    "siglas": "EB",
+   "familia": "EB",
    "nombre": "ESCAÑOS EN BLANCO",
    "votos": 11669,
    "escanos": 0
@@ -145,6 +165,7 @@
   {
    "id": "000028",
    "siglas": "FE de las J",
+   "familia": "FE de las J",
    "nombre": "FALANGE ESPAÑOLA DE LAS JONS",
    "votos": 9909,
    "escanos": 0
@@ -152,6 +173,7 @@
   {
    "id": "000085",
    "siglas": "SI",
+   "familia": "SI",
    "nombre": "SOBIRANIA PER A LES ILLES",
    "votos": 7418,
    "escanos": 0
@@ -159,6 +181,7 @@
   {
    "id": "000086",
    "siglas": "SOMVAL",
+   "familia": "SOMVAL",
    "nombre": "SOM VALENCIANS",
    "votos": 6647,
    "escanos": 0
@@ -166,6 +189,7 @@
   {
    "id": "000008",
    "siglas": "CCD",
+   "familia": "CCD",
    "nombre": "CIUDADANOS DE CENTRO DEMOCRÁTICO",
    "votos": 6273,
    "escanos": 0
@@ -173,6 +197,7 @@
   {
    "id": "OTROS",
    "siglas": "Otros",
+   "familia": "OTROS",
    "nombre": "Resto de candidaturas",
    "votos": 30606,
    "escanos": 0

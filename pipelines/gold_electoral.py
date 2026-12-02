@@ -15,6 +15,7 @@ import sys
 import polars as pl
 
 from pipelines.dhondt import ESCANOS_2023, dhondt
+from pipelines.partidos import familia
 from pipelines.paths import GOLD, SILVER, WEB
 
 MAX_PARTIDOS = 24
@@ -80,7 +81,8 @@ def build(eid: str) -> None:
     meta_p = []
     for p in partidos:
         row = nombres.filter(pl.col("partido") == p)
-        meta_p.append({"id": p, "siglas": row["siglas"][0] if row.height else "Otros",
+        sig = row["siglas"][0] if row.height else "Otros"
+        meta_p.append({"id": p, "siglas": sig, "familia": familia(sig) if row.height else "OTROS",
                        "nombre": row["denominacion"][0] if row.height else "Resto de candidaturas",
                        "votos": int(cera["nacional"][p][0]) if p in cera["nacional"].columns else 0})
 
