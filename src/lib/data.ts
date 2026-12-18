@@ -10,9 +10,17 @@ export interface EleccionMeta {
   id: string
   tipo?: string
   partidos: PartidoMeta[]
-  totales_con_cera: Record<string, number>
-  totales_residentes: Record<string, number>
+  totales_con_cera: Record<string, number | null>
+  totales_residentes: Record<string, number | null>
+  /** Solo en avances: de dónde salen los datos y qué les falta. */
+  provisional?: { etiqueta: string; nota: string; fuente: string; oficial: Record<string, { escanos: number; pct: number }> }
 }
+/** Participación (%): la publicada si la fuente la da directamente; si no, votantes / censo. */
+export function participacion(c: Record<string, number | null | undefined>): number | null {
+  if (c.participacion != null) return c.participacion
+  return c.censo && c.votantes != null ? (100 * c.votantes) / c.censo : null
+}
+export const fila = (e: Columnar, i: number) => Object.fromEntries(Object.keys(e.cols).map((k) => [k, e.cols[k][i]]))
 export interface GeoMeta {
   provincias: Record<string, { nombre: string; ccaa: string }>
   ccaa: Record<string, string>

@@ -1,6 +1,13 @@
 {
  "elecciones": [
   {
+   "id": "02202611",
+   "nombre": "Generales noviembre 2026 (provisional)",
+   "tipo": "nivel",
+   "secciones": 34188,
+   "cobertura_pct": 98.4
+  },
+  {
    "id": "02202307",
    "nombre": "Generales julio 2023",
    "tipo": "nivel",
@@ -41,6 +48,13 @@
    "tipo": "nivel",
    "secciones": 34077,
    "cobertura_pct": 99.2
+  },
+  {
+   "id": "02202307-02202611",
+   "nombre": "Cambio Generales julio 2023 → Generales noviembre 2026 (provisional)",
+   "tipo": "cambio",
+   "secciones": 34119,
+   "cobertura_pct": 98.2
   },
   {
    "id": "02201911-02202307",

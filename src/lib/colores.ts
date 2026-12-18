@@ -1,6 +1,7 @@
 // Colores habituales de cada candidatura (convención de prensa; sin valoración política).
 const COLORES: [RegExp, string][] = [
   [/^PP$/, '#1d84ce'], [/^PSOE|PSC|PSdeG/, '#e30613'], [/^VOX/, '#5ac035'], [/SUMAR/, '#e51c55'],
+  [/^FA$|FRENTE AMPLIO/, '#d6287b'], [/ADELANTE ANDALUC/, '#00a14b'], [/COMPROM.S/, '#e2711d'],
   [/^ERC/, '#ffb232'], [/JUNTS|JxCAT/, '#00c3b2'], [/BILDU/, '#00d0b6'], [/PNV/, '#2e8b57'],
   [/^BNG/, '#76b3dd'], [/^CCa|COALICI.N CANARIA|^CC$/, '#ffd700'], [/^UPN/, '#2a52be'],
   [/^PACMA/, '#9acd32'], [/^C'?s$|CIUDADANOS/, '#eb6109'], [/PODEMOS|^UP$|UNIDAS|ECP|EN COM. PODEM|EN MAREA|COMPROM.S-PODEMOS/, '#6b2e68'], [/M.S PA.S|MÁS MADRID|MAS MADRID/, '#0fdea0'], [/^IU|IZQUIERDA UNIDA/, '#a5182b'], [/^CDC|DL$|CONVERG|^CIU$/i, '#18307b'], [/^CM$/, '#20b2aa'], [/^CS$/i, '#eb6109'], [/CUP/, '#ffed00'], [/^NC|NUEVA CANARIAS/, '#8fbc8f'], [/^FO$|FRENTE OBRERO/, '#8b0000'],

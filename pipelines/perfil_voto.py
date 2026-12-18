@@ -2,7 +2,7 @@
 
 Unidad: sección censal (unos 36.000 barrios de 1.000-2.500 habitantes). Cruza el voto de
 cada elección (Interior, por mesa agregada a sección) con:
-  * Censo 2021 (INE): situación profesional, ocupación, rama de actividad, paro, estudios.
+  * Censo 2023 (INE): situación profesional, ocupación, rama de actividad, paro, estudios.
   * ADRH 2022 (INE): renta, edad, nacionalidad, densidad.
 
 Dos lecturas, con la misma metodología para todos los partidos:
@@ -16,7 +16,7 @@ Dos lecturas, con la misma metodología para todos los partidos:
 Límite (falacia ecológica): describe barrios, no personas. Que los barrios con más
 autónomos voten más a un partido no implica que cada autónomo lo vote.
 
-Solo elecciones desde 2019: el Censo es de 2021 y la renta de 2022; las secciones que han
+Solo elecciones desde 2019: el Censo es de 2023 y la renta de 2022; las secciones que han
 cambiado de código desde entonces se descartan (se informa de la cobertura).
 """
 from __future__ import annotations
@@ -83,7 +83,9 @@ def _voto(eid: str) -> tuple[pd.DataFrame, list[dict], str]:
             fams.setdefault(p["familia"], []).append(p["id"])
     out = pd.DataFrame(index=s.index)
     out["validos"] = s["validos"]
-    out["participacion"] = 100 * s["votantes"] / s["censo"]
+    con_part = s["censo"].notna().any()  # el avance provisional de 2026 no trae participación por sección
+    if con_part:
+        out["participacion"] = 100 * s["votantes"] / s["censo"]
     partidos = []
     for fam, ids in fams.items():
         votos = sum(p["votos"] for p in meta["partidos"] if p["familia"] == fam and p["id"] != "OTROS")
@@ -95,7 +97,13 @@ def _voto(eid: str) -> tuple[pd.DataFrame, list[dict], str]:
         out[fam] = 100 * s[cols].sum(axis=1) / s["validos"]
         partidos.append({"id": fam, "siglas": fam if len(fam) <= 12 else siglas, "pct_nacional": round(pct, 1)})
     partidos.sort(key=lambda p: -p["pct_nacional"])
-    return out, [{"id": "participacion", "siglas": "Participación", "pct_nacional": None}] + partidos, NOMBRES.get(eid, eid)
+    # Donde un partido no se presenta no hay voto que explicar: esas provincias quedan sin dato para él
+    # (p. ej. el PP en Navarra en 2026, que concurre dentro de UPN-PP).
+    for p in partidos:
+        presente = out[p["id"]].groupby(out.index.str[:2]).transform("max") > 0
+        out[p["id"]] = out[p["id"]].where(presente)
+    cab = [{"id": "participacion", "siglas": "Participación", "pct_nacional": None}] if con_part else []
+    return out, cab + partidos, NOMBRES.get(eid, eid)
 
 
 def _r(x: float, n: int = 2):
@@ -107,7 +115,8 @@ def _cuantiles(d: pd.DataFrame, ys: list[str]) -> dict:
     for x in TODOS:
         q = d[x].rank(pct=True)
         hi, lo = d[q >= 0.8], d[q <= 0.2]
-        res[x] = {y: _r(np.average(hi[y], weights=hi.validos) - np.average(lo[y], weights=lo.validos), 1) for y in ys}
+        media = lambda g, y: np.average(g[y].dropna(), weights=g.validos[g[y].notna()])
+        res[x] = {y: _r(media(hi, y) - media(lo, y), 1) for y in ys}
     return res
 
 
@@ -117,8 +126,9 @@ def _modelo(d: pd.DataFrame, ys: list[str], xs: list[str]) -> dict:
         z[x] = (z[x] - z[x].mean()) / z[x].std()
     res: dict = {"r2": {}, "coef": {x: {} for x in xs}}
     for y in ys:
-        m = smf.wls(f"Q('{y}') ~ " + " + ".join(xs) + " + C(prov)", data=z, weights=z.validos).fit(
-            cov_type="cluster", cov_kwds={"groups": z.prov})
+        zy = z.dropna(subset=[y])
+        m = smf.wls(f"Q('{y}') ~ " + " + ".join(xs) + " + C(prov)", data=zy, weights=zy.validos).fit(
+            cov_type="cluster", cov_kwds={"groups": zy.prov})
         ci = m.conf_int()
         res["r2"][y] = _r(m.rsquared, 3)
         for x in xs:
@@ -129,7 +139,7 @@ def _modelo(d: pd.DataFrame, ys: list[str], xs: list[str]) -> dict:
 def analizar(eid: str, rasgos: pd.DataFrame) -> dict:
     v, partidos, nombre = _voto(eid)
     ys = [p["id"] for p in partidos]
-    d = v.join(rasgos, how="inner").dropna(subset=TODOS + ys)
+    d = v.join(rasgos, how="inner").dropna(subset=TODOS)
     d["prov"] = d.index.str[:2]
     return {
         "id": eid, "nombre": nombre, "tipo": "nivel", "partidos": partidos,
@@ -147,7 +157,7 @@ def analizar_cambio(a: str, b: str, rasgos: pd.DataFrame) -> dict:
     ys = [p["id"] for p in comunes]
     d = (vb[ys + ["validos"]] - va[ys].reindex(vb.index).assign(validos=0)).join(rasgos, how="inner")
     d["validos"] = vb["validos"]
-    d = d.dropna(subset=TODOS + ys)
+    d = d.dropna(subset=TODOS).dropna(subset=ys, how="all")
     d["prov"] = d.index.str[:2]
     return {
         "id": f"{a}-{b}", "nombre": f"Cambio {na} → {nb}", "tipo": "cambio", "partidos": comunes,

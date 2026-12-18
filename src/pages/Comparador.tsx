@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { Buscador } from '../components/Buscador'
 import { Chart } from '../components/Chart'
 import { useAtlas } from '../estado'
-import { getElec, getSocio, type Nivel } from '../lib/data'
+import { getElec, getSocio, participacion, type Nivel } from '../lib/data'
 import { fmt, SOCIO_VARS } from '../lib/vars'
 import { colorPartido } from '../lib/colores'
 
@@ -51,7 +51,7 @@ export function Comparador() {
         <table className="tabla w-full">
           <thead><tr><th>Indicador</th>{filas.map((f) => <th key={f.nivel + f.id} className="!text-right">{f.nombre}</th>)}</tr></thead>
           <tbody>
-            {eid && <tr><td>Participación (%)</td>{filas.map((f) => <td key={f.id} className="text-right font-mono">{f.elec ? fmt(100 * (f.elec.votantes ?? 0) / (f.elec.censo || 1)) : '—'}</td>)}</tr>}
+            {eid && <tr><td>Participación (%)</td>{filas.map((f) => <td key={f.id} className="text-right font-mono">{f.elec ? fmt(participacion(f.elec)) : '—'}</td>)}</tr>}
             {SOCIO_VARS.map((v) => <tr key={v.key}><td>{v.label} <span className="text-zinc-500">({v.unidad})</span></td>{filas.map((f) => <td key={f.id} className="text-right font-mono">{fmt(f.socio[v.key], v.digits ?? 1)}</td>)}</tr>)}
           </tbody>
         </table>

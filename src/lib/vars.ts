@@ -57,19 +57,25 @@ export const SOCIO_VARS: Variable[] = [
   { key: 'pct_unipersonal', label: 'Hogares unipersonales', grupo: 'Hogares', unidad: '%', fuente: ADRH, denominador: 'Hogares' },
 ]
 
-export function elecVars(meta: EleccionMeta, anterior?: { id: string; nombre: string } | null): Variable[] {
-  const f = 'Ministerio del Interior · resultados por mesa'
+export function elecVars(meta: EleccionMeta, anterior?: { id: string; nombre: string } | null, metaAnt?: EleccionMeta | null): Variable[] {
+  const prov = !!meta.provisional
+  const f = prov ? 'Ministerio del Interior · datos provisionales vía RTVE' : 'Ministerio del Interior · resultados por mesa'
   const v: Variable[] = [
     { key: 'e:participacion', label: 'Participación', grupo: 'Electoral', unidad: '%', fuente: f, denominador: 'Censo de escrutinio (residentes)' },
     { key: 'e:abstencion', label: 'Abstención', grupo: 'Electoral', unidad: '%', fuente: f, denominador: 'Censo de escrutinio (residentes)' },
     { key: 'e:blancos', label: 'Voto en blanco', grupo: 'Electoral', unidad: '% válidos', fuente: f, denominador: 'Votos válidos' },
-    { key: 'e:nulos', label: 'Voto nulo', grupo: 'Electoral', unidad: '% votantes', fuente: f, denominador: 'Votantes' },
-    { key: 'e:censo', label: 'Electores (censo)', grupo: 'Electoral', unidad: 'electores', fuente: f, digits: 0 },
+    // El avance provisional no trae votos nulos ni censo: no se ofrecen como variables vacías.
+    ...(prov ? [] : [
+      { key: 'e:nulos', label: 'Voto nulo', grupo: 'Electoral', unidad: '% votantes', fuente: f, denominador: 'Votantes' },
+      { key: 'e:censo', label: 'Electores (censo)', grupo: 'Electoral', unidad: 'electores', fuente: f, digits: 0 },
+    ] as Variable[]),
     { key: 'e:ganador', label: 'Candidatura más votada', grupo: 'Electoral', unidad: '', fuente: f, categorica: true },
   ]
   if (anterior) {
+    // Solo partidos que también existían en la elección anterior: sin pareja no hay variación que medir.
+    const previas = new Set(metaAnt?.partidos.map((p) => p.familia))
     v.push({ key: `e:dpart:${anterior.id}`, label: `Variación de la participación vs ${anterior.nombre}`, grupo: 'Variación vs elección anterior', unidad: 'pp', fuente: f, divergente: true, denominador: 'Censo de escrutinio en cada elección' })
-    for (const p of meta.partidos) if (p.id !== 'OTROS') v.push({ key: `e:dp:${anterior.id}:${p.id}`, label: `Variación de ${p.siglas} vs ${anterior.nombre}`, grupo: 'Variación vs elección anterior', unidad: 'pp', fuente: f + ' · emparejado por familia de partido', divergente: true, denominador: 'Votos válidos en cada elección' })
+    for (const p of meta.partidos) if (p.id !== 'OTROS' && previas.has(p.familia)) v.push({ key: `e:dp:${anterior.id}:${p.id}`, label: `Variación de ${p.siglas} vs ${anterior.nombre}`, grupo: 'Variación vs elección anterior', unidad: 'pp', fuente: f + ' · emparejado por familia de partido', divergente: true, denominador: 'Votos válidos en cada elección' })
   }
   for (const p of meta.partidos) {
     v.push({ key: `e:p:${p.id}`, label: `Voto a ${p.siglas}`, grupo: 'Voto por candidatura', unidad: '% válidos', fuente: f, denominador: 'Votos válidos (candidaturas + blancos)' })
@@ -140,12 +146,19 @@ export async function serie(key: string, nivel: Nivel, eid: string | null): Prom
     const pidPrev = pid ? mb.partidos.find((p) => p.familia === fam)?.id : undefined
     const va = elecValues(a, pid ? `e:p:${pid}` : 'e:participacion', ma)
     const vb = pid && !pidPrev ? null : elecValues(b, pid ? `e:p:${pidPrev}` : 'e:participacion', mb)
+    // Donde el partido no se presenta en una de las dos (p. ej. el PP en Navarra en 2026, dentro de UPN-PP) no hay variación.
+    const zonas = (e: Columnar, p?: string) => new Set(e.ids.filter((_, i) => p && e.cols[p]?.[i]).map((id) => id.slice(0, 2)))
+    const za = zonas(a, pid), zb = zonas(b, pidPrev)
+    const comparable = (id: string) => !pid || (za.has(id.slice(0, 2)) && zb.has(id.slice(0, 2)))
     const mapB = new Map(b.ids.map((id, i) => [id, vb ? vb[i] : null]))
-    return { ids: a.ids, values: a.ids.map((id, i) => { const x = va[i], y = mapB.get(id); return x == null || y == null ? null : x - y }), pesos: a.cols.censo }
+    return { ids: a.ids, values: a.ids.map((id, i) => { const x = va[i], y = mapB.get(id); return x == null || y == null || !comparable(id) ? null : x - y }), pesos: pesosElec(a) }
   }
   const e = await getElec(eid, nivel)
-  return { ids: e.ids, values: elecValues(e, key, await getElecMeta(eid)), pesos: e.cols.censo }
+  return { ids: e.ids, values: elecValues(e, key, await getElecMeta(eid)), pesos: pesosElec(e) }
 }
+
+// Sin censo (avance provisional) se pondera por votos válidos.
+const pesosElec = (e: Columnar) => (e.cols.censo.some((v) => v != null) ? e.cols.censo : e.cols.validos)
 
 export function elecValues(e: Columnar, key: string, meta: EleccionMeta): (number | null)[] {
   const c = e.cols
@@ -154,8 +167,8 @@ export function elecValues(e: Columnar, key: string, meta: EleccionMeta): (numbe
   const pct = (a: number | null, b: number | null) => (a == null || !b ? null : (100 * a) / b)
   for (let i = 0; i < n; i++) {
     switch (key) {
-      case 'e:participacion': out[i] = pct(c.votantes[i], c.censo[i]); break
-      case 'e:abstencion': { const p = pct(c.votantes[i], c.censo[i]); out[i] = p == null ? null : 100 - p; break }
+      case 'e:participacion': out[i] = c.participacion?.[i] ?? pct(c.votantes[i], c.censo[i]); break
+      case 'e:abstencion': { const p = c.participacion?.[i] ?? pct(c.votantes[i], c.censo[i]); out[i] = p == null ? null : 100 - p; break }
       case 'e:blancos': out[i] = pct(c.blancos[i], c.validos[i]); break
       case 'e:nulos': out[i] = pct(c.nulos[i], c.votantes[i]); break
       case 'e:censo': out[i] = c.censo[i]; break
@@ -167,7 +180,8 @@ export function elecValues(e: Columnar, key: string, meta: EleccionMeta): (numbe
       }
       default: {
         const pid = key.slice(4)
-        out[i] = pct(c[pid]?.[i] ?? 0, c.validos[i])
+        // Columna ausente = no se presentó (0); celda vacía = dato suprimido.
+        out[i] = pct(c[pid] ? c[pid][i] : 0, c.validos[i])
       }
     }
   }

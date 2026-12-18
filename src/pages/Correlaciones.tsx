@@ -27,7 +27,9 @@ export function Correlaciones() {
   const [datos, setDatos] = useState<Record<string, Serie> | null>(null)
   const [moranRes, setMoran] = useState<ReturnType<typeof moran> | null>(null)
   const [error, setError] = useState<string | null>(null)
-  const yKey = ky ?? (meta ? 'e:participacion' : 'pct_65mas')
+  // El avance provisional no da participación por sección: se parte del voto a la primera fuerza.
+  const defecto = meta ? (meta.provisional ? `e:p:${meta.partidos[0].id}` : 'e:participacion') : 'pct_65mas'
+  const yKey = ky && vars.some((v) => v.key === ky) ? ky : defecto
   const claves = useMemo(() => [...new Set([yKey, kx, ...controles, ...matriz])], [yKey, kx, controles, matriz])
 
   useEffect(() => {
@@ -197,7 +199,7 @@ export function Correlaciones() {
               <ul className="list-disc pl-4 text-xs text-zinc-500">
                 <li>Son asociaciones ecológicas entre territorios. No indican cómo vota ninguna persona ni ningún grupo profesional (falacia ecológica).</li>
                 <li>Correlación no implica causalidad. Los controles reducen la confusión observada, pero no eliminan la no observada.</li>
-                <li>Los datos socioeconómicos (2022) y electorales (2023) tienen fechas distintas. El CERA queda fuera del análisis por sección.</li>
+                <li>Los datos socioeconómicos (2022-2023) y los electorales tienen fechas distintas: más de tres años de diferencia en las generales de 2026. El CERA queda fuera del análisis por sección.</li>
                 <li>El tamaño de la muestra y los datos ausentes se indican arriba. Las secciones sin dato del INE se excluyen.</li>
               </ul>
             </div>

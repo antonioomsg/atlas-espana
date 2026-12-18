@@ -12,7 +12,7 @@ socioeconómicos oficiales, hasta el nivel de **sección censal** (~36.500 secci
 | 1 · Atlas electoral | ✅ | Generales 2023 por sección; mapa de 4 niveles; buscador; D'Hondt validado contra el reparto oficial |
 | 2 · Atlas socioeconómico | ✅ | ADRH (renta, fuentes de ingreso, demografía) y Censo 2023 por sección: paro, cuenta propia/ajena, sector, ocupación, actividad, estudios |
 | 3 · Prestaciones y empleo | 🟡 | Peso de pensiones, desempleo y otras prestaciones en la renta (sección); pensionistas (Censo); paro registrado SEPE por municipio 2014-2024; empleo público BEPSAP por provincia y administración. Pendiente: pensiones e IMV (solo por provincia, enlaces cambiantes) |
-| — · Perfil social del voto | ✅ | Voto por sección 2019-2024 según trabajo, renta, estudios y edad (Censo 2021 + ADRH 2022), comparación por quintiles y regresión con efectos fijos de provincia; cambio 2019→2023. Análisis ecológico: describe barrios, no personas |
+| — · Perfil social del voto | ✅ | Voto por sección 2019-2024 según trabajo, renta, estudios y edad (Censo 2023 + ADRH 2022), comparación por quintiles y regresión con efectos fijos de provincia; cambios 2019→2023 y 2023→2026 (provisional). Análisis ecológico: describe barrios, no personas |
 | 4 · Transparencia presupuestaria | ✅ | CONPREL 2014-2023 (gasto y transferencias por origen); BDNS 2022-2024 (652.418 concesiones locales, concentración, tipo de beneficiario, sin nombres); PLACSP 2018-2024 (licitador único, negociado sin publicidad, concentración; filtro de errores de grabación). Límite: plataformas autonómicas de contratación excluidas |
 | 5 · Histórico político | 🟡 | Plenos municipales 2015-2023 (concejales), mayorías absolutas y alternancias (estimación); Gobierno de España (BOE); gobiernos autonómicos (tabla verificada con el BOE) |
 | 6 · Econometría | ✅ (v1) | Panel con efectos fijos: alineamiento con el Estado y con la CCAA, estudio de eventos de 2018, ciclo electoral con placebo, alternancia, reglado frente a discrecional, señales de revisión |
@@ -53,6 +53,11 @@ impide la descarga automática, y el proyecto no intenta saltárselo. Para añad
    (p. ej. `02202307_MESA.zip`, generales de julio de 2023).
 2. `scripts/ingesta_interior.sh ~/Downloads/02202307_MESA.zip`
 3. `git add public/data && git commit -m "datos: generales 2023" && git push`. El despliegue es automático.
+
+**Avance provisional de noviembre de 2026.** Mientras Interior no publique `02202611_MESA.zip`, la elección `02202611` sale de los
+datos provisionales de Interior que recoge el [mapa de RTVE](https://www.rtve.es/noticias/20261130/resultados-elecciones-2026-mapa-calle/17321482.shtml),
+guardados a mano en `data/bronze/rtve/` y procesados con `python -m pipelines.avance_2026` (ahí se explica qué se deduce y qué falta). Cuando salga el
+fichero oficial, `scripts/ingesta_interior.sh` lo sustituye.
 
 Cada lunes, el workflow `actualizar-ine.yml` comprueba si el INE ha publicado tablas nuevas y, si es así, regenera los datos.
 

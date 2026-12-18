@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import { AvisoSinElecciones, useAtlas } from '../estado'
-import { getSimulador, type SimuladorData } from '../lib/data'
+import { getElecMeta, getSimulador, type EleccionMeta, type SimuladorData } from '../lib/data'
 import { dhondt } from '../lib/dhondt'
 import { fmt } from '../lib/vars'
 import { Hemiciclo } from '../components/Hemiciclo'
@@ -12,10 +12,11 @@ export function Simulador() {
   const [eidSel, setEidSel] = useState<string | null>(null)
   const eid = eidSel ?? (eidGlobal?.startsWith('02') ? eidGlobal : generales[generales.length - 1]?.id ?? null)
   const [sim, setSim] = useState<SimuladorData | null>(null)
+  const [meta, setMeta] = useState<EleccionMeta | null>(null)
   const [ajuste, setAjuste] = useState<Record<string, number>>({})
   const [umbral, setUmbral] = useState(3)
   const [prov, setProv] = useState<string>('28')
-  useEffect(() => { if (eid) { setSim(null); getSimulador(eid).then(setSim) } }, [eid])
+  useEffect(() => { if (eid) { setSim(null); setMeta(null); getSimulador(eid).then(setSim); getElecMeta(eid).then(setMeta) } }, [eid])
   const principales = useMemo(() => {
     if (!sim) return []
     const tot: Record<string, number> = {}
@@ -44,7 +45,7 @@ export function Simulador() {
     <div className="space-y-3 p-3">
       <div className="flex items-center gap-3"><h1 className="text-lg font-semibold">Simulador de escaños · Congreso</h1>
         <select className="sel" value={eid ?? ''} onChange={(e) => { setEidSel(e.target.value); setAjuste({}) }}>{generales.map((g) => <option key={g.id} value={g.id}>{g.nombre}</option>)}</select>
-        <span className="text-xs text-zinc-500">Simulación matemática sobre resultados oficiales. No es una predicción electoral.</span></div>
+        <span className="text-xs text-zinc-500">Simulación matemática sobre resultados {meta?.provisional ? 'provisionales' : 'oficiales'}. No es una predicción electoral.</span></div>
       <div className="grid gap-3 lg:grid-cols-3">
         <div className="panel space-y-2 p-3">
           <div className="kpi-label">Variación de votos por candidatura (en todas las provincias)</div>
@@ -57,13 +58,13 @@ export function Simulador() {
           ))}
           <label className="flex items-center gap-2 text-xs">Barrera electoral
             <input type="number" min={0} max={10} step={0.5} value={umbral} onChange={(e) => setUmbral(+e.target.value)} className="sel w-16" /> % de los votos válidos de la provincia</label>
-          <button className="btn" onClick={() => { setAjuste({}); setUmbral(3) }}>Restablecer el resultado oficial</button>
-          <p className="text-[10px] text-zinc-500">D'Hondt por provincia (LOREG art. 163). Ceuta y Melilla eligen un diputado cada una, por mayoría. Los votos incluyen el CERA. Las variaciones son multiplicativas: +10 % equivale a ×1,1 de los votos de esa candidatura en cada provincia.</p>
+          <button className="btn" onClick={() => { setAjuste({}); setUmbral(3) }}>Restablecer el resultado {meta?.provisional ? 'provisional' : 'oficial'}</button>
+          <p className="text-[10px] text-zinc-500">D'Hondt por provincia (LOREG art. 163). Ceuta y Melilla eligen un diputado cada una, por mayoría. {meta?.provisional ? 'Datos provisionales, sin voto exterior (CERA): el reparto definitivo puede variar.' : 'Los votos incluyen el CERA.'} Las variaciones son multiplicativas: +10 % equivale a ×1,1 de los votos de esa candidatura en cada provincia.</p>
         </div>
         <div className="panel p-3 lg:col-span-2">
           <Hemiciclo escanos={resultado.total} siglas={sim.partidos} height={280} />
           <table className="tabla mt-2 w-full">
-            <thead><tr><th>Candidatura</th><th className="!text-right">Simulado</th><th className="!text-right">Oficial (Junta Electoral)</th><th className="!text-right">Diferencia</th></tr></thead>
+            <thead><tr><th>Candidatura</th><th className="!text-right">Simulado</th><th className="!text-right">{meta?.provisional ? 'Provisional (sin CERA)' : 'Oficial (Junta Electoral)'}</th><th className="!text-right">Diferencia</th></tr></thead>
             <tbody>{filas.map((k) => (
               <tr key={k}><td>{sim.partidos[k] ?? k}</td><td className="text-right font-mono">{resultado.total[k] ?? 0}</td><td className="text-right font-mono">{resultado.oficial[k] ?? 0}</td>
                 <td className="text-right font-mono">{((resultado.total[k] ?? 0) - (resultado.oficial[k] ?? 0)) || ''}</td></tr>

@@ -208,7 +208,9 @@ export function LeyendaView({ l, variable }: { l: Leyenda | null; variable: Vari
         <div>
           <div className="flex">{l.colores.map((c) => <span key={c} className="h-2.5 flex-1" style={{ background: c }} />)}</div>
           <div className="mt-0.5 flex justify-between font-mono text-[10px] text-zinc-500">
-            {l.breaks.filter((_, i) => i % 2 === 0).map((b, i) => <span key={i}>{fmt(b, b > 100 ? 0 : 1)}</span>)}
+            {variable.divergente && l.breaks.length === 6
+              ? [`< ${fmt(l.breaks[0])}`, '0', `> +${fmt(l.breaks[5])}`].map((t) => <span key={t}>{t}</span>)
+              : l.breaks.filter((_, i) => i % 2 === 0).map((b, i) => <span key={i}>{fmt(b, b > 100 ? 0 : 1)}</span>)}
           </div>
           <div className="mt-0.5 text-[10px] text-zinc-500">{variable.divergente ? 'Escala simétrica en torno a 0' : 'Septiles'} · {variable.unidad}</div>
         </div>

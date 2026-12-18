@@ -81,7 +81,7 @@ export default function App() {
             </label>
           )}
           <button className="btn w-full" onClick={alternar}>{oscuro ? '☀ Modo claro' : '☾ Modo oscuro'}</button>
-          <div className="text-[10px] text-zinc-500">Datos: INE · Ministerio del Interior. Código abierto (MIT).</div>
+          <div className="text-[10px] text-zinc-500">Datos: INE · Ministerio del Interior (2026, provisional vía RTVE). Código abierto (MIT).</div>
         </div>
       </aside>
       <main className="flex min-w-0 flex-1 flex-col">

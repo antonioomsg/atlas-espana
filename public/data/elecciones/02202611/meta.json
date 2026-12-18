@@ -1,0 +1,255 @@
+{
+ "id": "02202611",
+ "tipo": "02",
+ "provisional": {
+  "etiqueta": "Provisional · Interior vía RTVE",
+  "nota": "Datos provisionales del Ministerio del Interior (30/11/2026, 99,99 % escrutado), recogidos por RTVE. Solo residentes, sin voto exterior (CERA). No incluyen censo, nulos ni participación por sección. Los escaños se calculan con D'Hondt. Se sustituirán por los datos definitivos por mesa.",
+  "fuente": "https://www.rtve.es/noticias/20261130/resultados-elecciones-2026-mapa-calle/17321482.shtml",
+  "oficial": {
+   "PP": {
+    "escanos": 132,
+    "pct": 32.53
+   },
+   "PSOE": {
+    "escanos": 116,
+    "pct": 28.87
+   },
+   "VOX": {
+    "escanos": 52,
+    "pct": 16.1
+   },
+   "ERC": {
+    "escanos": 11,
+    "pct": 3.0
+   },
+   "FA": {
+    "escanos": 9,
+    "pct": 4.8
+   },
+   "EH Bildu": {
+    "escanos": 7,
+    "pct": 1.81
+   }
+  }
+ },
+ "partidos": [
+  {
+   "id": "PP",
+   "siglas": "PP",
+   "familia": "PP",
+   "nombre": "Partido Popular",
+   "votos": 9203551,
+   "escanos": 132
+  },
+  {
+   "id": "PSOE",
+   "siglas": "PSOE",
+   "familia": "PSOE",
+   "nombre": "Partido Socialista Obrero Español (incluye PSC, PSdeG, PSE-EE, PSIB y PSN)",
+   "votos": 8168941,
+   "escanos": 116
+  },
+  {
+   "id": "VOX",
+   "siglas": "VOX",
+   "familia": "VOX",
+   "nombre": "Vox",
+   "votos": 4555225,
+   "escanos": 52
+  },
+  {
+   "id": "FA",
+   "siglas": "FA",
+   "familia": "FA",
+   "nombre": "Frente Amplio (incluye Comuns y CHA-IU-MS)",
+   "votos": 1358628,
+   "escanos": 9
+  },
+  {
+   "id": "ERC",
+   "siglas": "ERC",
+   "familia": "ERC",
+   "nombre": "Esquerra Republicana de Catalunya",
+   "votos": 849520,
+   "escanos": 11
+  },
+  {
+   "id": "ADELANTE ANDALUCÍA",
+   "siglas": "ADELANTE ANDALUCÍA",
+   "familia": "ADELANTE ANDALUCÍA",
+   "nombre": "ADELANTE ANDALUCÍA",
+   "votos": 541427,
+   "escanos": 4
+  },
+  {
+   "id": "EH Bildu",
+   "siglas": "EH Bildu",
+   "familia": "EH Bildu",
+   "nombre": "EH Bildu",
+   "votos": 514281,
+   "escanos": 7
+  },
+  {
+   "id": "SALF",
+   "siglas": "SALF",
+   "familia": "SALF",
+   "nombre": "SALF",
+   "votos": 462618,
+   "escanos": 0
+  },
+  {
+   "id": "JUNTS",
+   "siglas": "JUNTS",
+   "familia": "JUNTS",
+   "nombre": "JUNTS",
+   "votos": 428895,
+   "escanos": 5
+  },
+  {
+   "id": "COMPROMIS-EUPV-PODEM-ERPV",
+   "siglas": "COMPROMIS-EUPV-PODEM-ERPV",
+   "familia": "COMPROMIS-EUPV-PODEM-ERPV",
+   "nombre": "COMPROMIS-EUPV-PODEM-ERPV",
+   "votos": 395727,
+   "escanos": 3
+  },
+  {
+   "id": "BNG",
+   "siglas": "BNG",
+   "familia": "BNG",
+   "nombre": "BNG",
+   "votos": 287072,
+   "escanos": 3
+  },
+  {
+   "id": "EAJ-PNV",
+   "siglas": "EAJ-PNV",
+   "familia": "EAJ-PNV",
+   "nombre": "EAJ-PNV",
+   "votos": 257067,
+   "escanos": 3
+  },
+  {
+   "id": "CCa",
+   "siglas": "CCa",
+   "familia": "CCa",
+   "nombre": "CCa",
+   "votos": 129066,
+   "escanos": 2
+  },
+  {
+   "id": "UPN-PP",
+   "siglas": "UPN-PP",
+   "familia": "UPN-PP",
+   "nombre": "UPN-PP",
+   "votos": 118540,
+   "escanos": 2
+  },
+  {
+   "id": "PODEMOS",
+   "siglas": "PODEMOS",
+   "familia": "PODEMOS",
+   "nombre": "PODEMOS",
+   "votos": 91671,
+   "escanos": 0
+  },
+  {
+   "id": "FO",
+   "siglas": "FO",
+   "familia": "FO",
+   "nombre": "FO",
+   "votos": 89676,
+   "escanos": 0
+  },
+  {
+   "id": "PACMA",
+   "siglas": "PACMA",
+   "familia": "PACMA",
+   "nombre": "PACMA",
+   "votos": 83764,
+   "escanos": 0
+  },
+  {
+   "id": "NC-BC, PODEMOS, IU, SUMAR",
+   "siglas": "NC-BC, PODEMOS, IU, SUMAR",
+   "familia": "NC-BC, PODEMOS, IU, SUMAR",
+   "nombre": "NC-BC, PODEMOS, IU, SUMAR",
+   "votos": 77357,
+   "escanos": 0
+  },
+  {
+   "id": "ARAMÉS-EU-MS",
+   "siglas": "ARAMÉS-EU-MS",
+   "familia": "ARAMÉS-EU-MS",
+   "nombre": "ARAMÉS-EU-MS",
+   "votos": 76139,
+   "escanos": 1
+  },
+  {
+   "id": "ALHORA",
+   "siglas": "ALHORA",
+   "familia": "ALHORA",
+   "nombre": "ALHORA",
+   "votos": 54128,
+   "escanos": 0
+  },
+  {
+   "id": "D21",
+   "siglas": "D21",
+   "familia": "D21",
+   "nombre": "D21",
+   "votos": 53262,
+   "escanos": 0
+  },
+  {
+   "id": "PCTE",
+   "siglas": "PCTE",
+   "familia": "PCTE",
+   "nombre": "PCTE",
+   "votos": 31586,
+   "escanos": 0
+  },
+  {
+   "id": "MUNDO+JUSTO",
+   "siglas": "MUNDO+JUSTO",
+   "familia": "MUNDO+JUSTO",
+   "nombre": "MUNDO+JUSTO",
+   "votos": 21420,
+   "escanos": 0
+  },
+  {
+   "id": "ESCAÑOS EN BLANCO",
+   "siglas": "ESCAÑOS EN BLANCO",
+   "familia": "ESCAÑOS EN BLANCO",
+   "nombre": "ESCAÑOS EN BLANCO",
+   "votos": 14097,
+   "escanos": 0
+  },
+  {
+   "id": "OTROS",
+   "siglas": "Otros",
+   "familia": "OTROS",
+   "nombre": "Resto de candidaturas",
+   "votos": 67649,
+   "escanos": 0
+  }
+ ],
+ "totales_con_cera": {
+  "censo": null,
+  "votantes": null,
+  "validos": 28290539,
+  "blancos": 359232,
+  "nulos": null,
+  "mesas": null,
+  "participacion": 79.52
+ },
+ "totales_residentes": {
+  "censo": null,
+  "votantes": null,
+  "validos": 28290539,
+  "blancos": 359232,
+  "nulos": null,
+  "mesas": null,
+  "participacion": 79.52
+ }
+}

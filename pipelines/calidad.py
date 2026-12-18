@@ -29,6 +29,24 @@ def load(p: str) -> dict:
     return json.loads((WEB / p).read_text())
 
 
+def avance(eid: str, meta: dict, es: dict) -> None:
+    """Controles de un avance provisional: sin censo ni nulos, se contrasta con lo publicado por Interior."""
+    val = meta["totales_con_cera"]["validos"]
+    por_id = {p["id"]: p for p in meta["partidos"]}
+    for p, o in meta["provisional"]["oficial"].items():
+        check(por_id[p]["escanos"] == o["escanos"], f"[{eid}] {p}: {por_id[p]['escanos']} escaños = escrutinio de Interior")
+        check(abs(100 * por_id[p]["votos"] / val - o["pct"]) < 0.02, f"[{eid}] {p}: {100 * por_id[p]['votos'] / val:.2f} % ≈ {o['pct']} %")
+    check(sum(p["escanos"] for p in meta["partidos"]) == 350, f"[{eid}] 350 escaños")
+    sim = load(f"elecciones/{eid}/simulador.json")
+    check(sum(sim["escanos"].values()) == 350, f"[{eid}] 350 diputados en el Real Decreto de convocatoria")
+    check(all(b is None or b >= 0 for b in es["cols"]["blancos"]), f"[{eid}] votos a candidaturas ≤ válidos en todas las secciones")
+    sec = sum(es["cols"]["validos"])
+    check(abs(sec - val) / val < 0.0005, f"[{eid}] suma de secciones ≈ total nacional (desviación {abs(sec - val):,} votos)")
+    for n in ("municipio", "provincia", "ccaa", "nacional"):
+        v = load(f"elecciones/{eid}/{n}.json")["cols"]["participacion"]
+        check(all(x is None or 0 < x <= 100 for x in v), f"[{eid}] participación en (0, 100] por {n}")
+
+
 def main() -> int:
     geo = load("geo_meta.json")
     secc = load("socio_seccion.json")
@@ -91,6 +109,9 @@ def main() -> int:
         meta = load(f"elecciones/{eid}/meta.json")
         es = load(f"elecciones/{eid}/seccion.json")
         t = meta["totales_con_cera"]
+        if "provisional" in meta:
+            avance(eid, meta, es)
+            continue
         check(t["votantes"] == t["validos"] + t["nulos"], f"[{eid}] votantes = válidos + nulos")
         check(t["votantes"] <= t["censo"], f"[{eid}] votantes ≤ censo")
         sec_ids = set(es["ids"])

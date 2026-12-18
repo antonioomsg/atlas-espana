@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { getElec, getSocio, type Nivel } from '../lib/data'
+import { getElec, getSocio, participacion, type Nivel } from '../lib/data'
 import { fmt, SOCIO_VARS } from '../lib/vars'
 import { colorPartido } from '../lib/colores'
 import { useAtlas } from '../estado'
@@ -55,8 +55,9 @@ export function Ficha({ sel, onClose }: { sel: { nivel: Nivel; id: string; nombr
         {yo?.elec && (
           <div>
             <div className="mb-1 grid grid-cols-3 gap-2">
-              <div><div className="kpi-label">Electores</div><div className="font-mono">{fmt(yo.elec.censo, 0)}</div></div>
-              <div><div className="kpi-label">Participación</div><div className="font-mono">{fmt(100 * (yo.elec.votantes ?? 0) / (yo.elec.censo || 1))} %</div></div>
+              {yo.elec.censo != null ? <div><div className="kpi-label">Electores</div><div className="font-mono">{fmt(yo.elec.censo, 0)}</div></div>
+                : <div><div className="kpi-label">Votos válidos</div><div className="font-mono">{fmt(yo.elec.validos, 0)}</div></div>}
+              <div><div className="kpi-label">Participación</div><div className="font-mono">{participacion(yo.elec) == null ? '—' : `${fmt(participacion(yo.elec))} %`}</div></div>
               <div><div className="kpi-label">Blancos/nulos</div><div className="font-mono">{fmt(yo.elec.blancos, 0)}/{fmt(yo.elec.nulos, 0)}</div></div>
             </div>
             <Chart height={Math.max(160, top.length * 24)} option={{
@@ -66,7 +67,7 @@ export function Ficha({ sel, onClose }: { sel: { nivel: Nivel; id: string; nombr
               series: [{ type: 'bar', data: top.map((p, i) => ({ value: pct(yo.elec, p.id), itemStyle: { color: colorPartido(p.siglas, i) } })),
                 label: { show: true, position: 'right', formatter: (d) => `${fmt(d.value as number)} %  (${(((d.value as number) - (pct(nac?.elec ?? null, top[d.dataIndex].id) ?? 0)) >= 0 ? '+' : '')}${fmt((d.value as number) - (pct(nac?.elec ?? null, top[d.dataIndex].id) ?? 0))})`, fontSize: 10 } }],
             }} />
-            <div className="text-[10px] text-zinc-500">% sobre votos válidos. Entre paréntesis, diferencia en puntos con España.</div>
+            <div className="text-[10px] text-zinc-500">% sobre votos válidos. Entre paréntesis, diferencia en puntos con España.{meta?.provisional && ` ${meta.provisional.etiqueta}. «—»: la fuente provisional no da ese dato.`}</div>
           </div>
         )}
         {sel.nivel === 'municipio' && <FichaMunicipal id={sel.id} />}
@@ -74,7 +75,7 @@ export function Ficha({ sel, onClose }: { sel: { nivel: Nivel; id: string; nombr
           <thead><tr><th>Indicador</th>{filas.map((f) => <th key={f.nivel} className="!text-right">{ETQ[f.nivel]}</th>)}</tr></thead>
           <tbody>
             {yo?.elec && (
-              <tr><td>Participación (%)</td>{filas.map((f) => <td key={f.nivel} className="text-right font-mono">{f.elec ? fmt(100 * (f.elec.votantes ?? 0) / (f.elec.censo || 1)) : '—'}</td>)}</tr>
+              <tr><td>Participación (%)</td>{filas.map((f) => <td key={f.nivel} className="text-right font-mono">{f.elec ? fmt(participacion(f.elec)) : '—'}</td>)}</tr>
             )}
             {SOCIO_VARS.map((v) => (
               <tr key={v.key}><td title={v.fuente}>{v.label} <span className="text-zinc-500">({v.unidad})</span></td>

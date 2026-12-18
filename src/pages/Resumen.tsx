@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { AvisoSinElecciones, useAtlas } from '../estado'
-import { getElec, getSocio, getSimulador, type Columnar, type SimuladorData } from '../lib/data'
+import { fila, getElec, getSocio, getSimulador, participacion, type Columnar, type SimuladorData } from '../lib/data'
 import { fmt } from '../lib/vars'
 import { colorPartido } from '../lib/colores'
 import { Chart } from '../components/Chart'
@@ -31,15 +31,24 @@ export function Resumen() {
     ['Renta neta media / hogar', fmt(s('renta_neta_hogar'), 0) + ' €'],
     ['Población ≥ 65 años', fmt(s('pct_65mas')) + ' %'],
   ]
-  if (t && tr) kpis.push(
+  if (t && tr && meta?.provisional) {
+    const [a, b] = [...partidos].sort((x, y) => y.votos - x.votos)
+    const pv = (n: number) => fmt((100 * n) / (t.validos || 1), 2)
+    kpis.push(
+      ['Participación residentes', fmt(participacion(tr)) + ' %'],
+      ['Votos válidos (sin CERA)', fmt(t.validos, 0)],
+      [`1.ª fuerza · ${a.siglas}`, `${pv(a.votos)} %`],
+      [`2.ª fuerza · ${b.siglas}`, `${pv(b.votos)} %`],
+    )
+  } else if (t && tr) kpis.push(
     ['Electores (incl. CERA)', fmt(t.censo, 0)],
-    ['Participación residentes', fmt((100 * tr.votantes) / tr.censo) + ' %'],
+    ['Participación residentes', fmt(participacion(tr)) + ' %'],
     ['Votos válidos', fmt(t.validos, 0)],
     ['Mesas electorales', fmt(t.mesas, 0)],
   )
   const ccaaRows = ccaa && geo ? ccaa.ids.map((id, i) => {
     const j = eccaa?.index?.get(id)
-    return { id, nombre: geo.ccaa[id], renta: ccaa.cols.renta_neta_persona[i], part: eccaa && j != null ? (100 * (eccaa.cols.votantes[j] ?? 0)) / (eccaa.cols.censo[j] || 1) : null }
+    return { id, nombre: geo.ccaa[id], renta: ccaa.cols.renta_neta_persona[i], part: eccaa && j != null ? participacion(fila(eccaa, j)) : null }
   }).sort((a, b) => (b.renta ?? 0) - (a.renta ?? 0)) : []
   return (
     <div className="space-y-3 p-3">
@@ -54,7 +63,7 @@ export function Resumen() {
       {meta && (
         <div className="grid gap-3 lg:grid-cols-2">
           <div className="panel p-3">
-            <div className="kpi-label mb-2">{meta.tipo === '04' ? 'Concejales electos por candidatura (municipios con datos por mesa)' : meta.tipo === '07' ? 'Escaños en el Parlamento Europeo (circunscripción única)' : 'Escaños en el Congreso (D\'Hondt, igual al reparto oficial)'}</div>
+            <div className="kpi-label mb-2">{meta.tipo === '04' ? 'Concejales electos por candidatura (municipios con datos por mesa)' : meta.tipo === '07' ? 'Escaños en el Parlamento Europeo (circunscripción única)' : meta.provisional ? 'Escaños en el Congreso (provisional, sin voto exterior)' : 'Escaños en el Congreso (D\'Hondt, igual al reparto oficial)'}</div>
             {meta.tipo !== '04' ? <Hemiciclo escanos={escanos} siglas={siglas} /> : (
               <Chart height={260} option={{ grid: { left: 90, right: 60, top: 4, bottom: 4 }, xAxis: { type: 'value', show: false }, yAxis: { type: 'category', inverse: true, data: partidos.filter((p) => p.escanos).sort((a, b) => b.escanos - a.escanos).slice(0, 10).map((p) => p.siglas) }, series: [{ type: 'bar', data: partidos.filter((p) => p.escanos).sort((a, b) => b.escanos - a.escanos).slice(0, 10).map((p, i) => ({ value: p.escanos, itemStyle: { color: colorPartido(p.siglas, i) } })), label: { show: true, position: 'right' } }] }} />
             )}
@@ -66,12 +75,12 @@ export function Resumen() {
             {sim && <div className="mt-1 text-[10px] text-zinc-500">Total: {Object.values(escanos).reduce((a, b) => a + b, 0)} escaños en {Object.keys(sim.escanos).length} circunscripciones.</div>}
           </div>
           <div className="panel p-3">
-            <div className="kpi-label mb-2">Votos por candidatura (% válidos, incl. CERA)</div>
+            <div className="kpi-label mb-2">Votos por candidatura (% válidos, {meta.provisional ? 'sin' : 'incl.'} CERA)</div>
             <Chart height={330} option={{
               grid: { left: 90, right: 60, top: 4, bottom: 4 },
               xAxis: { type: 'value', show: false }, yAxis: { type: 'category', inverse: true, data: partidos.slice(0, 14).map((p) => p.siglas) },
               tooltip: { trigger: 'axis' },
-              series: [{ type: 'bar', data: partidos.slice(0, 14).map((p, i) => ({ value: +((100 * p.votos) / (t?.validos || 1)).toFixed(2), itemStyle: { color: colorPartido(p.siglas, i) } })), label: { show: true, position: 'right', formatter: '{c} %', fontSize: 10 } }],
+              series: [{ type: 'bar', data: partidos.slice(0, 14).map((p, i) => ({ value: +((100 * p.votos) / (t?.validos || 1)).toFixed(2), itemStyle: { color: colorPartido(p.siglas, i) } })), label: { show: true, position: 'right', formatter: (d) => `${fmt(d.value as number, 2)} %`, fontSize: 10 } }],
             }} />
           </div>
         </div>
@@ -95,10 +104,10 @@ export function Resumen() {
       <div className="panel p-3">
         <div className="kpi-label mb-2">Comunidades autónomas: renta neta media por persona{eccaa ? ' y participación' : ''}</div>
         <Chart height={360} option={{
-          grid: { left: 150, right: 50, top: 24, bottom: 20 },
+          grid: { left: 150, right: 50, top: 50, bottom: 20 },
           legend: { top: 0 },
           tooltip: { trigger: 'axis' },
-          xAxis: [{ type: 'value', name: '€', position: 'bottom' }, ...(eccaa ? [{ type: 'value' as const, name: '%', position: 'top' as const, min: 40, max: 90 }] : [])],
+          xAxis: [{ type: 'value', name: '€', position: 'bottom', axisLabel: { formatter: (v: number) => fmt(v, 0) } }, ...(eccaa ? [{ type: 'value' as const, name: '%', position: 'top' as const, min: 40, max: 90 }] : [])],
           yAxis: { type: 'category', inverse: true, data: ccaaRows.map((r) => r.nombre) },
           series: [
             { name: 'Renta neta / persona (€)', type: 'bar', data: ccaaRows.map((r) => Math.round(r.renta ?? 0)), itemStyle: { color: '#3b82f6' } },
